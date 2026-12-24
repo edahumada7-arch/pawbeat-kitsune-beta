@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.0</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.1</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -49,7 +49,7 @@
       padding-top: max(0.5rem, env(safe-area-inset-top));
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
-    /* Hybrid Anti-Stretch Stage: natural 16:9 on desktop, adaptive 100dvh on mobile portrait & short landscape */
+    /* Hybrid Anti-Stretch Stage: natural 16:9 on desktop, exact 100% locked flexbox fit on mobile & iOS PWA */
     #gameStage {
       position: relative;
       width: 100%;
@@ -64,32 +64,53 @@
       outline: none;
       touch-action: none;
     }
-    @media (max-width: 767px) {
+    /* Mobile Portrait, Short Landscape & Standalone PWA: EXACT 0px overflow fit respecting iPhone Notch & Home Bar */
+    @media (max-width: 767px), (max-height: 540px) {
+      html, body {
+        height: var(--app-h, 100dvh);
+        max-height: var(--app-h, 100dvh);
+        overflow: hidden;
+      }
+      #appShell {
+        height: var(--app-h, 100dvh);
+        max-height: var(--app-h, 100dvh);
+        overflow: hidden;
+        padding-top: max(0.35rem, env(safe-area-inset-top)) !important;
+        padding-bottom: max(0.35rem, env(safe-area-inset-bottom)) !important;
+        gap: 0.35rem !important;
+      }
+      #appHeader {
+        flex-shrink: 0;
+        padding-bottom: 0.3rem !important;
+        gap: 0.3rem !important;
+      }
       #gameStage {
-        aspect-ratio: auto;
-        height: calc(100dvh - 108px);
-        min-height: 380px;
-        max-height: none;
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+      }
+      #appFooter {
+        display: none !important;
       }
     }
     @media (max-height: 540px) {
-      #appShell { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; gap: 0.35rem !important; }
-      #appHeader { padding-bottom: 0.25rem !important; gap: 0.35rem !important; flex-wrap: nowrap !important; }
+      #appHeader { flex-wrap: nowrap !important; }
       #appHeader p, #bestBadge { display: none !important; }
-      #gameStage {
-        aspect-ratio: auto;
-        height: calc(100dvh - 50px);
-        min-height: 250px;
-        max-height: none;
-      }
-      #appFooter { display: none !important; }
     }
     /* Immersive full-viewport combat mode on mobile or fullscreen */
+    body.mobile-playing,
+    body.is-fullscreen-fallback {
+      height: var(--app-h, 100dvh) !important;
+      overflow: hidden !important;
+    }
     body.mobile-playing #appShell,
     body.is-fullscreen-fallback #appShell {
       max-width: none;
-      padding: 0;
-      gap: 0;
+      height: var(--app-h, 100dvh) !important;
+      padding: 0 !important;
+      gap: 0 !important;
     }
     body.mobile-playing #appHeader,
     body.mobile-playing #appFooter,
@@ -101,13 +122,28 @@
     body.is-fullscreen-fallback #gameStage,
     #gameStage:fullscreen {
       width: 100vw !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
+      height: var(--app-h, 100dvh) !important;
+      max-height: var(--app-h, 100dvh) !important;
+      flex: none !important;
       aspect-ratio: auto !important;
       border-radius: 0 !important;
       border: 0 !important;
     }
-    /* Compact short-landscape Title Screen tuning (e.g. 844x390 phones) */
+    /* Protect HUD, Boss Bar, Casino Slots & Pause from iPhone Notch & Landscape Safe Areas */
+    body.mobile-playing #hudBar {
+      padding-top: max(0.45rem, env(safe-area-inset-top)) !important;
+      padding-left: max(0.65rem, env(safe-area-inset-left)) !important;
+      padding-right: max(0.65rem, env(safe-area-inset-right)) !important;
+    }
+    body.mobile-playing #casinoSlot,
+    body.mobile-playing #bossHud {
+      top: calc(max(0.45rem, env(safe-area-inset-top)) + 86px) !important;
+    }
+    #menuOverlay, #pauseOverlay, #gameOverOverlay {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    /* Compact short-landscape Title Screen tuning (e.g. 844x390 / 926x428 phones) */
     @media (max-height: 460px) {
       #titleOverlay { padding: 0.45rem 0.9rem !important; }
       #titleLogoWrap { margin-top: -0.25rem !important; }
@@ -200,7 +236,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.0</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.1</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -299,7 +335,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.0</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.1</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -342,7 +378,7 @@
             </span>
             <span class="text-slate-500">•</span>
             <span id="titleMetaLine" class="text-teal-300 font-mono">
-              Beta v0.9.0 • Santuarios: 0/3 • 🪙 80
+              Beta v0.9.1 • Santuarios: 0/3 • 🪙 80
             </span>
           </div>
         </div>
@@ -505,9 +541,9 @@
       </button>
 
       <!-- SANCTUARY HUB OVERLAY (4 TABS: ROUTE MAP • GUARDIANS • WARDROBE • JUKEBOX) -->
-      <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between p-3 sm:p-5 bg-slate-950/94 text-amber-50 backdrop-blur-md overflow-y-auto">
-        <!-- Hub Header, Golden Coins Wallet & Tabs -->
-        <div class="flex flex-col gap-2.5">
+      <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between p-2.5 sm:p-5 bg-slate-950/94 text-amber-50 backdrop-blur-md overflow-hidden">
+        <!-- Hub Header, Golden Coins Wallet & Tabs (Scrollable inside exact screen height!) -->
+        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10.5px] sm:text-xs font-extrabold">
@@ -576,15 +612,15 @@
             </div>
           </div>
 
-          <!-- TAB 3: JUKEBOX MUSIC STORE (5 Tracks + Live Preview) -->
+          <!-- TAB 3: JUKEBOX MUSIC STORE (9 Tracks + Live Preview) -->
           <div id="tab-jukebox" class="hub-panel is-hidden">
             <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 max-h-[305px] overflow-y-auto pr-1"></div>
           </div>
         </div>
 
-        <!-- Hub Footer Launch Bar -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-2.5 mt-2 border-t border-white/15">
-          <div id="hubLoadoutText" class="text-xs text-slate-300">
+        <!-- Hub Footer Launch Bar (Always pinned and visible at bottom of mobile viewport!) -->
+        <div class="shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 mt-1.5 border-t border-white/15 bg-slate-950/90">
+          <div id="hubLoadoutText" class="text-[11px] sm:text-xs text-slate-300 text-center sm:text-left">
             Listo para jugar • <strong>ESC:</strong> Menú en partida • <strong>ESPACIO:</strong> Dash al Ritmo
           </div>
           <button id="startBtn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow cursor-pointer">
@@ -594,7 +630,7 @@
       </div>
 
       <!-- ESC PAUSE & SETTINGS MENU OVERLAY -->
-      <div id="pauseOverlay" class="is-hidden absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+      <div id="pauseOverlay" class="is-hidden absolute inset-0 z-40 flex items-start sm:items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
         <div class="modal-enter w-full max-w-2xl rounded-xl border border-amber-500/40 bg-slate-950/95 text-amber-50 p-4 sm:p-5 shadow-2xl flex flex-col gap-3.5">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div>
@@ -1359,10 +1395,40 @@
           };
           this.introChimes = [N.D5, N.F5, N.A5, N.C6, N.D6, N.A5, N.G5, N.F5];
           this.N = N;
+          this.iosUnlocker = null;
+          this.iosAudioUnlocked = false;
+        }
+
+        ensureIosPlaybackSession() {
+          try {
+            if (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type !== 'playback') {
+              navigator.audioSession.type = 'playback';
+            }
+          } catch (_err) {}
+          if (!this.iosAudioUnlocked && typeof document !== 'undefined') {
+            try {
+              if (!this.iosUnlocker) {
+                const el = document.createElement('audio');
+                el.setAttribute('playsinline', '');
+                el.setAttribute('webkit-playsinline', '');
+                el.preload = 'auto';
+                el.src = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+                el.volume = 0.01;
+                this.iosUnlocker = el;
+              }
+              const p = this.iosUnlocker.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => { this.iosAudioUnlocked = true; }).catch(() => {});
+              } else {
+                this.iosAudioUnlocked = true;
+              }
+            } catch (_err) {}
+          }
         }
 
         unlock() {
           try {
+            this.ensureIosPlaybackSession();
             if (!this.ctx) {
               const AC = window.AudioContext || window.webkitAudioContext;
               if (!AC) return;
@@ -1373,6 +1439,11 @@
 
               this.musicGain = this.ctx.createGain();
               this.sfxGain = this.ctx.createGain();
+              const m = profile.settings.muted ? 0 : profile.settings.musicVol;
+              const s = profile.settings.muted ? 0 : profile.settings.sfxVol;
+              this.musicGain.gain.value = m * 0.85;
+              this.sfxGain.gain.value = s * 0.9;
+
               this.musicFilter.connect(this.musicGain);
               this.musicGain.connect(this.ctx.destination);
               this.sfxGain.connect(this.ctx.destination);
@@ -1381,9 +1452,31 @@
               this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
               const data = this.noiseBuf.getChannelData(0);
               for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+              this.ctx.onstatechange = () => {
+                if (this.ctx && this.ctx.state === 'running') {
+                  this.applyVolumes();
+                  const btn = document.getElementById('titleAudioBtn');
+                  if (btn && !profile.settings.muted) btn.textContent = '🎵 Música activa';
+                }
+              };
+            }
+            // Resume BOTH 'suspended' and iOS PWA 'interrupted' states + synchronous silent node wake-up
+            if (this.ctx.state !== 'running') {
+              const res = this.ctx.resume();
+              if (res && typeof res.then === 'function') {
+                res.then(() => this.applyVolumes()).catch(() => {});
+              }
+              try {
+                const wakeBuf = this.ctx.createBuffer(1, 1, 22050);
+                const wakeSrc = this.ctx.createBufferSource();
+                wakeSrc.buffer = wakeBuf;
+                wakeSrc.connect(this.ctx.destination);
+                wakeSrc.start(0);
+              } catch (_err) {}
+            } else {
               this.applyVolumes();
             }
-            if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
           } catch (_err) {}
         }
 
@@ -1391,8 +1484,14 @@
           if (!this.ctx || !this.musicGain || !this.sfxGain) return;
           const m = profile.settings.muted ? 0 : profile.settings.musicVol;
           const s = profile.settings.muted ? 0 : profile.settings.sfxVol;
-          this.musicGain.gain.setTargetAtTime(m * 0.85, this.ctx.currentTime, 0.03);
-          this.sfxGain.gain.setTargetAtTime(s * 0.9, this.ctx.currentTime, 0.03);
+          const now = this.ctx.currentTime || 0;
+          try {
+            this.musicGain.gain.setTargetAtTime(m * 0.85, now, 0.03);
+            this.sfxGain.gain.setTargetAtTime(s * 0.9, now, 0.03);
+          } catch (_err) {
+            this.musicGain.gain.value = m * 0.85;
+            this.sfxGain.gain.value = s * 0.9;
+          }
         }
 
         setMuffled(muffled) {
@@ -2311,7 +2410,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.0';
+      const GAME_VERSION = 'v0.9.1';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2914,16 +3013,41 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         resizeRouteMapCanvas();
       }
-      window.addEventListener('resize', () => {
+      function syncViewportHeight() {
+        const vv = window.visualViewport;
+        const h = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 0);
+        if (h > 180) {
+          document.documentElement.style.setProperty('--app-h', `${h}px`);
+        }
+      }
+      const handleViewportChange = () => {
+        syncViewportHeight();
         if (mode === 'playing') syncMobileImmersiveMode(true);
         else resizeCanvas();
-      });
+      };
+      syncViewportHeight();
+      window.addEventListener('resize', handleViewportChange);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportChange);
+      }
       window.addEventListener('orientationchange', () => {
-        setTimeout(() => {
-          if (mode === 'playing') syncMobileImmersiveMode(true);
-          else resizeCanvas();
-        }, 120);
+        setTimeout(handleViewportChange, 60);
+        setTimeout(handleViewportChange, 260);
       });
+      // Global iOS Safari / Standalone PWA audio unlock & interrupted-state recovery
+      const wakeIosAudio = () => {
+        if (!audio.ctx || audio.ctx.state !== 'running' || !audio.iosAudioUnlocked) {
+          audio.unlock();
+        }
+      };
+      window.addEventListener('touchstart', wakeIosAudio, { passive: true });
+      window.addEventListener('touchend', wakeIosAudio, { passive: true });
+      window.addEventListener('click', wakeIosAudio, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) wakeIosAudio();
+      });
+      window.addEventListener('pageshow', wakeIosAudio);
+      window.addEventListener('focus', wakeIosAudio);
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(resizeCanvas).observe(canvas);
         if (routeMapCanvas) new ResizeObserver(resizeRouteMapCanvas).observe(routeMapCanvas);
@@ -6966,8 +7090,7 @@
           if (gateEl) gateEl.classList.add('is-hidden');
           if (viaMagicLink) {
             try {
-              const cleanUrl = window.location.pathname;
-              window.history.replaceState(null, '', cleanUrl);
+              window.history.replaceState(null, '', window.location.pathname);
             } catch (_err) {}
             showBetaToast(`✨ Pase Beta ${GAME_VERSION} activado por enlace mágico`);
           } else {
