@@ -1,0 +1,32 @@
+{
+  "name": "PawBeat: Kitsune Survivors (Beta)",
+  "short_name": "PawBeat Beta",
+  "description": "Beta cerrada móvil y web — Roguelite furry sincronizado al ritmo con 3 Santuarios, Jefes de 3 Fases, Vestidor y Jukebox.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e1c",
+  "theme_color": "#f59e0b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
