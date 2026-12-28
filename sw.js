@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pawbeat-beta-v0.9.4';
+const CACHE_NAME = 'pawbeat-beta-v0.9.5';
 const APP_SHELL = [
   './',
   './index.html',

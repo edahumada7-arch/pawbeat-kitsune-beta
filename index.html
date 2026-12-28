@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.4</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.5</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -269,7 +269,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.4</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.5</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -326,7 +326,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.4</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.5</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -376,13 +376,13 @@
         </div>
       </div>
 
-      <!-- MANUAL STORY INTRO OVERLAY (Spacebar / Click to advance each act!) -->
-      <div id="introOverlay" class="is-hidden absolute inset-0 z-25 pointer-events-none flex flex-col justify-between p-3 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- MANUAL STORY INTRO OVERLAY (Spacebar / Tap anywhere on screen to advance each act!) -->
+      <div id="introOverlay" class="is-hidden absolute inset-0 z-25 flex flex-col justify-between cursor-pointer">
+        <div class="flex flex-wrap items-center justify-between gap-2 w-full max-w-6xl mx-auto">
           <span id="introSceneBadge" class="px-2.5 py-1 rounded-full bg-black/70 border border-amber-400/40 text-amber-300 text-[10px] sm:text-xs font-extrabold tracking-wider">
             ACTO I / III • EL SANTUARIO DE KIBO
           </span>
-          <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+          <div class="flex items-center gap-1.5 sm:gap-2">
             <button id="introAudioHint" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 text-[11px] sm:text-xs font-bold cursor-pointer">
               🔊 Música
             </button>
@@ -392,20 +392,27 @@
           </div>
         </div>
 
-        <div class="max-w-2xl mx-auto w-full text-center flex flex-col items-center gap-2 pb-1">
+        <div class="max-w-2xl mx-auto w-full text-center flex flex-col items-center gap-2.5 pb-0.5">
           <div id="introCaption" class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-amber-500/35 text-amber-50 text-xs sm:text-sm font-medium leading-relaxed shadow-lg">
             Durante siglos, el Latido de las Tres Campanas Sagradas mantuvo viva la música y las linternas del Santuario Otoñal...
           </div>
-          <div class="flex items-center gap-3 pointer-events-auto">
-            <div class="flex items-center gap-1.5">
-              <span id="dotAct1" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span id="dotAct2" class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
-              <span id="dotAct3" class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
-            </div>
-            <button id="introNextBtn" type="button" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow cursor-pointer">
-              Continuar [ESPACIO] →
+          <div class="flex items-center gap-1.5">
+            <span id="dotAct1" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="dotAct2" class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+            <span id="dotAct3" class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+          </div>
+          <div class="spacekey-wrap">
+            <span class="spacekey-ripple" aria-hidden="true"></span>
+            <button id="introNextBtn" type="button" aria-label="Presiona Espacio o toca para continuar" class="spacekey-cap text-xs sm:text-sm">
+              <svg width="24" height="10" viewBox="0 0 24 10" fill="none" aria-hidden="true">
+                <path d="M2 2V7C2 7.55 2.45 8 3 8H21C21.55 8 22 7.55 22 7V2" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>ESPACIO</span>
             </button>
           </div>
+          <span id="introActionHint" class="title-prompt-blink text-[10.5px] sm:text-[11px] font-bold text-amber-200 tracking-wider uppercase">
+            Toca cualquier lugar o presiona ESPACIO para continuar
+          </span>
         </div>
       </div>
 
@@ -2406,7 +2413,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.4';
+      const GAME_VERSION = 'v0.9.5';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2428,9 +2435,11 @@
       const introSceneBadge = document.getElementById('introSceneBadge');
       const introCaption = document.getElementById('introCaption');
       const introNextBtn = document.getElementById('introNextBtn');
+      const introActionHint = document.getElementById('introActionHint');
       const introAudioHint = document.getElementById('introAudioHint');
       const skipIntroBtn = document.getElementById('skipIntroBtn');
       const replayIntroBtn = document.getElementById('replayIntroBtn');
+      let introEnteredAt = 0;
 
       const menuOverlay = document.getElementById('menuOverlay');
       const hubMissionBadge = document.getElementById('hubMissionBadge');
@@ -3436,15 +3445,15 @@
         if (introAct === 1) {
           introSceneBadge.textContent = 'ACTO I / III • EL SANTUARIO DE KIBO';
           introCaption.textContent = 'Durante siglos, el Latido de las Tres Campanas Sagradas mantuvo viva la música y las linternas del Santuario Otoñal...';
-          introNextBtn.textContent = 'Continuar [ESPACIO] →';
+          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para continuar';
         } else if (introAct === 2) {
           introSceneBadge.textContent = 'ACTO II / III • EL ROBO DEL RITMO';
           introCaption.textContent = '...hasta que el Cuervo Alfa del Silencio descendió, apagó las linternas y corrompió a las criaturas del bosque.';
-          introNextBtn.textContent = 'Continuar [ESPACIO] →';
+          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para continuar';
         } else {
           introSceneBadge.textContent = 'ACTO III / III • EL DESPERTAR DE LA MANADA';
           introCaption.textContent = 'Solo la Manada puede encender las 5 Campanas Sagradas de cada santuario, derrotar a los Mini-Jefes y vencer al Cuervo Alfa.';
-          introNextBtn.textContent = 'Entrar al Santuario [ESPACIO] →';
+          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para entrar al Santuario';
         }
       }
 
@@ -3754,6 +3763,7 @@
 
       function startIntro() {
         mode = 'intro';
+        introEnteredAt = performance.now();
         pointerDrag = null;
         syncMobileImmersiveMode(false);
         introAct = 1;
@@ -3784,6 +3794,8 @@
 
       function advanceIntroAct() {
         if (mode !== 'intro') return;
+        if (performance.now() - introEnteredAt < 160) return;
+        introEnteredAt = performance.now();
         audio.unlock();
         introAudioHint.classList.add('is-hidden');
         if (introAct < 3) {
@@ -6986,14 +6998,31 @@
         setTimeout(() => { resizeCanvas(); resizeRouteMapCanvas(); }, 60);
       });
 
-      // Intro buttons
-      introNextBtn.addEventListener('click', advanceIntroAct);
-      introAudioHint.addEventListener('click', () => {
+      // Intro interactions (Tap anywhere on screen or press Spacebar to advance each act!)
+      if (introOverlay) {
+        introOverlay.addEventListener('pointerdown', (ev) => {
+          if (ev.pointerType === 'touch') isTouchDevice = true;
+          audio.unlock();
+        });
+        introOverlay.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest('#skipIntroBtn, #introAudioHint')) return;
+          advanceIntroAct();
+        });
+      }
+      introNextBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        advanceIntroAct();
+      });
+      introAudioHint.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         audio.unlock();
         introAudioHint.classList.add('is-hidden');
         audio.playIntroActSfx(introAct);
       });
-      skipIntroBtn.addEventListener('click', openSanctuaryHub);
+      skipIntroBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openSanctuaryHub();
+      });
       if (replayIntroBtn) replayIntroBtn.addEventListener('click', startIntro);
 
       // Hub & Combat buttons
