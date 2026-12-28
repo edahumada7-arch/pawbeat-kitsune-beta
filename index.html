@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.10</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.11</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -98,16 +98,27 @@
       html.is-standalone #titleOverlay,
       html.is-standalone #introOverlay,
       html.is-standalone #menuOverlay {
-        padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
-        padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
+        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 18px)) !important;
+        padding-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 6px)) !important;
       }
       html.is-standalone #hudBar {
         padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
       }
       html.is-standalone #pauseOverlay,
       html.is-standalone #gameOverOverlay {
-        padding-top: max(62px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
-        padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 16px)) !important;
+        padding-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 6px)) !important;
+      }
+      /* When iOS WebView already trims the bottom safe area (~47px), avoid double-padding bottom! */
+      html.ios-trimmed-bottom #titleOverlay,
+      html.ios-trimmed-bottom #introOverlay,
+      html.ios-trimmed-bottom #menuOverlay,
+      html.ios-trimmed-bottom #pauseOverlay,
+      html.ios-trimmed-bottom #gameOverOverlay {
+        padding-bottom: 8px !important;
+      }
+      html.ios-trimmed-bottom #mobileDashBtn {
+        bottom: 12px !important;
       }
     }
     #menuOverlay, #pauseOverlay, #gameOverOverlay {
@@ -371,7 +382,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.10</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.11</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -428,7 +439,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.10</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.11</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -2539,7 +2550,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.10';
+      const GAME_VERSION = 'v0.9.11';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -3375,6 +3386,14 @@
             audio.unlock();
             audio.sfx(shrineDetailsOpen ? 540 : 420, shrineDetailsOpen ? 680 : 340, 0.06, 'sine', 0.06);
             renderMapTab(false);
+            if (shrineDetailsOpen) {
+              requestAnimationFrame(() => {
+                const body = document.getElementById('shrineDetailsBody');
+                if (body && typeof body.scrollIntoView === 'function') {
+                  body.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                }
+              });
+            }
           });
         }
 
@@ -3460,14 +3479,22 @@
       }
       function syncViewportHeight() {
         const innerH = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 0);
-        // Always clamp #gameStage to the actual visible WebView height so Beat Bar & Dash Pad NEVER get clipped on iOS Standalone!
+        // Always clamp #gameStage to the actual visible WebView height so nothing is ever clipped
         if (innerH > 0) {
           document.documentElement.style.setProperty('--stage-h', `${innerH}px`);
         } else {
           document.documentElement.style.setProperty('--stage-h', '100%');
         }
+        // Detect when iOS Standalone WebView already trims ~47px at the bottom so we don't double-pad safe-area-inset-bottom!
+        const isPort = window.innerHeight >= window.innerWidth;
+        const scrAxis = window.screen
+          ? Math.round(isPort ? Math.max(window.screen.height, window.screen.width) : Math.min(window.screen.height, window.screen.width))
+          : 0;
+        const trimmedBottom = Boolean(isIosStandalone && scrAxis > innerH && (scrAxis - innerH) >= 20);
+        document.documentElement.classList.toggle('ios-trimmed-bottom', trimmedBottom);
         try {
-          cachedSab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
+          const rawSab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
+          cachedSab = trimmedBottom ? 0 : rawSab;
         } catch (_err) {
           cachedSab = 0;
         }
