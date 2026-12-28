@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.9</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.10</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -371,7 +371,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.9</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.10</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -428,7 +428,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.9</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.10</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -652,12 +652,12 @@
         <span class="text-[9px] sm:hidden font-extrabold opacity-85">RITMO</span>
       </button>
 
-      <!-- SANCTUARY HUB OVERLAY (COMPACT 4-TAB INTERACTIVE HUB v0.9.7) -->
+      <!-- SANCTUARY HUB OVERLAY (FULL-HEIGHT FLEX INTERACTIVE HUB v0.9.10) -->
       <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between bg-slate-950/95 text-amber-50 backdrop-blur-md overflow-hidden">
-        <!-- Hub Header, Sliding 4-Tab Bar & Active Panel (Scrollable inside exact fullscreen height!) -->
-        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5 w-full max-w-4xl mx-auto">
-          <!-- A) Compact 1-Row Top Bar (Never truncates on iPhone!) -->
-          <div class="flex items-center justify-between gap-2">
+        <!-- Main Column: Pinned Header + Pinned 4-Tab Bar + Full-Height Active Panel (Zero black voids!) -->
+        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden w-full max-w-4xl mx-auto">
+          <!-- A) Compact 1-Row Top Bar with Crisp SVG Coin -->
+          <div class="shrink-0 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] sm:text-xs font-black tracking-wide whitespace-nowrap shadow-sm">
                 🦊 Campaña 0/3
@@ -666,9 +666,9 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-              <!-- Single In-Game Golden Coins Wallet -->
-              <div id="hubCoinBadge" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/70 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-sm">
-                <span>🪙</span>
+              <!-- Single In-Game Golden Coins Wallet (Crisp SVG Coin!) -->
+              <div id="hubCoinBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/70 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-sm">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.5" stroke="#b45309" stroke-width="1.5"/></svg>
                 <span id="hubCoinAmount">80</span>
               </div>
 
@@ -688,7 +688,7 @@
           </div>
 
           <!-- B) Single-Row 4-Column Segmented Tab Bar with Animated Sliding Pill -->
-          <div id="hubTabsBar" class="relative grid grid-cols-4 items-center bg-slate-900/90 p-1 rounded-xl border border-white/15 w-full shadow-inner">
+          <div id="hubTabsBar" class="shrink-0 relative grid grid-cols-4 items-center bg-slate-900/90 p-1 rounded-xl border border-white/15 w-full shadow-inner">
             <div id="hubTabSlider" class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 shadow-[0_0_16px_rgba(245,158,11,0.45)]"></div>
             <button data-hub-tab="map" data-tab-idx="0" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
               <span class="tab-ico inline-block">🗺️</span><span>Mapa</span>
@@ -700,13 +700,13 @@
               <span class="tab-ico inline-block">🎩</span><span>Ropa</span>
             </button>
             <button data-hub-tab="jukebox" data-tab-idx="3" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
-              <span class="tab-ico inline-block">🎵</span><span>Música</span>
+              <span class="tab-ico inline-flex items-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span><span>Música</span>
             </button>
           </div>
 
           <!-- TAB 0: INTERACTIVE 3-SANCTUARY ROUTE MAP + SINGLE SELECTED SANCTUARY CARD -->
-          <div id="tab-map" class="hub-panel flex flex-col gap-2.5">
-            <div class="relative rounded-2xl overflow-hidden border border-amber-500/40 bg-slate-950 shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+          <div id="tab-map" class="hub-panel flex-1 min-h-0 overflow-y-auto flex flex-col gap-2.5 pr-0.5 pb-1">
+            <div class="shrink-0 relative rounded-2xl overflow-hidden border border-amber-500/40 bg-slate-950 shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
               <canvas id="routeMapCanvas" width="760" height="172" class="w-full h-[156px] sm:h-[184px] block cursor-pointer"></canvas>
               <div class="absolute top-2 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-400/35 text-[9.5px] sm:text-[10px] font-extrabold text-amber-200/90 pointer-events-none backdrop-blur-sm">
                 ✨ Toca un santuario
@@ -715,42 +715,45 @@
                 ✨ ¡FORMANDO CAMINO SAGRADO AL SIGUIENTE TEMPLO!...
               </div>
             </div>
-            <!-- Single Focused Selected Sanctuary Card (No stacked clutter!) -->
+            <!-- Single Focused Selected Sanctuary Card -->
             <div id="shrineCardsGrid" class="w-full"></div>
           </div>
 
           <!-- TAB 1: GUARDIANS (Unlockable Characters) -->
-          <div id="tab-guardians" class="hub-panel is-hidden">
+          <div id="tab-guardians" class="hub-panel is-hidden flex-1 min-h-0 overflow-y-auto pr-0.5 pb-1">
             <div id="charGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
           </div>
 
-          <!-- TAB 2: FURRY DRESS-UP WARDROBE + LIVE ANIMATED PREVIEW -->
-          <div id="tab-wardrobe" class="hub-panel is-hidden">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <!-- Live Animated Preview Panel -->
-              <div class="md:col-span-4 rounded-2xl border border-white/15 bg-slate-900/90 p-3 flex flex-col items-center justify-between gap-2">
-                <div class="text-[11px] font-extrabold text-amber-400 tracking-wider uppercase">Vista previa en vivo</div>
-                <canvas id="wardrobePreview" width="180" height="156" class="rounded-xl bg-slate-950/85 border border-white/15"></canvas>
-                <div id="wardrobeCharMeta" class="text-center text-xs text-slate-300"></div>
-                <div id="wardrobeStatus" class="text-xs font-semibold text-teal-300 text-center min-h-[16px]"></div>
+          <!-- TAB 2: FURRY DRESS-UP WARDROBE (1A Compact Pinned Preview + 5A 2-Col Full-Height Store!) -->
+          <div id="tab-wardrobe" class="hub-panel is-hidden flex-1 min-h-0 overflow-hidden flex flex-col md:grid md:grid-cols-12 gap-2.5">
+            <!-- Pinned Live Preview Card (Horizontal compact on mobile, side column on desktop; fixed Retina CSS canvas!) -->
+            <div class="shrink-0 md:col-span-4 rounded-2xl border border-amber-400/25 bg-slate-900/90 p-2.5 md:p-3 flex flex-row md:flex-col items-center gap-3 md:gap-2">
+              <canvas id="wardrobePreview" width="180" height="156" class="w-[116px] h-[100px] md:w-[180px] md:h-[156px] shrink-0 rounded-xl bg-slate-950/90 border border-white/15"></canvas>
+              <div class="flex-1 min-w-0 flex flex-col items-start md:items-center text-left md:text-center gap-1">
+                <span class="text-[10px] font-black text-amber-400 tracking-wider uppercase">Vista previa en vivo</span>
+                <div id="wardrobeCharMeta" class="text-xs sm:text-sm font-extrabold text-amber-50 leading-tight"></div>
+                <div id="wardrobeStatus" class="text-[11px] font-semibold text-teal-300 leading-snug min-h-[16px]">Toca una prenda para probar</div>
+                <button id="wardrobeResetPreviewBtn" type="button" class="is-hidden mt-0.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer active:scale-95 transition-transform">
+                  ✕ Quitar prueba
+                </button>
               </div>
+            </div>
 
-              <!-- Cosmetics Store Slots -->
-              <div class="md:col-span-8 flex flex-col gap-2">
-                <div class="grid grid-cols-4 gap-1.5 text-[11px] sm:text-xs font-bold">
-                  <button data-slot="head" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Cabeza</button>
-                  <button data-slot="face" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Rostro</button>
-                  <button data-slot="scarf" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Capa</button>
-                  <button data-slot="fur" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Pelaje</button>
-                </div>
-                <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[300px] sm:max-h-[340px] overflow-y-auto pr-1"></div>
+            <!-- Cosmetics Store Slots + Full-Height 2-Column Scrollable Grid -->
+            <div class="flex-1 min-h-0 md:col-span-8 flex flex-col gap-2 overflow-hidden">
+              <div class="shrink-0 grid grid-cols-4 gap-1.5 text-[11px] sm:text-xs font-bold">
+                <button data-slot="head" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Cabeza</button>
+                <button data-slot="face" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Rostro</button>
+                <button data-slot="scarf" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Capa</button>
+                <button data-slot="fur" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Pelaje</button>
               </div>
+              <div id="wardrobeGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-2 content-start pr-0.5 pb-1"></div>
             </div>
           </div>
 
-          <!-- TAB 3: JUKEBOX MUSIC STORE (9 Tracks + Live Preview) -->
-          <div id="tab-jukebox" class="hub-panel is-hidden">
-            <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] sm:max-h-[430px] overflow-y-auto pr-1"></div>
+          <!-- TAB 3: JUKEBOX MUSIC STORE (Full-Height Single Scroll — Zero Black Void!) -->
+          <div id="tab-jukebox" class="hub-panel is-hidden flex-1 min-h-0 overflow-hidden flex flex-col">
+            <div id="jukeboxGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start pr-0.5 pb-1"></div>
           </div>
         </div>
 
@@ -2536,11 +2539,13 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.9';
+      const GAME_VERSION = 'v0.9.10';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
       let betaLocked = BETA_GATE_ENABLED;
+      const COIN_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.5" stroke="#b45309" stroke-width="1.5"/></svg>';
+      const NOTE_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
       const isIosStandalone = Boolean(window.navigator && window.navigator.standalone)
         || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       document.documentElement.classList.toggle('is-standalone', isIosStandalone);
@@ -2573,6 +2578,7 @@
       const wardrobeGrid = document.getElementById('wardrobeGrid');
       const wardrobeCharMeta = document.getElementById('wardrobeCharMeta');
       const wardrobeStatus = document.getElementById('wardrobeStatus');
+      const wardrobeResetPreviewBtn = document.getElementById('wardrobeResetPreviewBtn');
       const jukeboxGrid = document.getElementById('jukeboxGrid');
       const hubLoadoutText = document.getElementById('hubLoadoutText');
       const startBtn = document.getElementById('startBtn');
@@ -2695,7 +2701,7 @@
               <span>${chIcon}</span><span>${ch.name}</span>
             </button>
             <button type="button" data-quick-tab="jukebox" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-teal-400/60 text-[11px] font-bold text-slate-200 cursor-pointer transition-all min-w-0 max-w-[230px] sm:max-w-[280px]">
-              <span class="shrink-0">🎵</span><span class="truncate">${tr.name}</span>
+              <span class="text-teal-300 shrink-0">${NOTE_SVG}</span><span class="truncate">${tr.name}</span>
             </button>
           `;
         }
@@ -3317,7 +3323,7 @@
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jefe del Santuario</div>
                 <div class="text-xs sm:text-sm font-extrabold text-amber-100 truncate">👑 ${sh.bossName}</div>
               </div>
-              <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono font-black text-xs shrink-0">🪙 x${sh.coinMult}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono font-black text-xs shrink-0">${COIN_SVG}<span>x${sh.coinMult}</span></span>
             </div>
 
             <div class="px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 flex items-center justify-between gap-2">
@@ -3335,7 +3341,7 @@
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-200">
             <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">🔔 5 Campanas</span>
             <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">⚔️ 2 Mini-Jefes</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 truncate max-w-full">🎵 ${sh.musicName}</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 truncate max-w-full"><span class="text-teal-300">${NOTE_SVG}</span><span class="truncate">${sh.musicName}</span></span>
           </div>
 
           <!-- Collapsible Challenge Details (Zero info lost, zero visual clutter!) -->
@@ -3623,7 +3629,9 @@
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
                 : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-75 cursor-not-allowed'
             }`;
-            actionBtn.textContent = canAfford ? `Desbloquear (🪙 ${ch.cost})` : `Necesitas 🪙 ${ch.cost}`;
+            actionBtn.innerHTML = canAfford
+              ? `<span class="inline-flex items-center justify-center gap-1">Desbloquear (${COIN_SVG} ${ch.cost})</span>`
+              : `<span class="inline-flex items-center justify-center gap-1">Necesitas ${COIN_SVG} ${ch.cost}</span>`;
             actionBtn.addEventListener('click', () => {
               if (profile.coins < ch.cost) {
                 audio.unlock();
@@ -3667,9 +3675,28 @@
         return '';
       }
 
+      function setWardrobePreviewState(gear, labelText) {
+        previewGear = gear;
+        if (wardrobeStatus) {
+          wardrobeStatus.textContent = labelText || 'Toca una prenda para probar';
+        }
+        if (wardrobeResetPreviewBtn) {
+          wardrobeResetPreviewBtn.classList.toggle('is-hidden', !gear);
+        }
+      }
+      if (wardrobeResetPreviewBtn) {
+        wardrobeResetPreviewBtn.addEventListener('click', () => {
+          setWardrobePreviewState(null, 'Toca una prenda para probar');
+          audio.unlock();
+          audio.sfx(420, 340, 0.055, 'sine', 0.06);
+          haptic(8);
+        });
+      }
+
       function renderWardrobeTab() {
         const ch = getCharById(profile.selectedChar);
-        wardrobeCharMeta.textContent = `Editando a ${ch.name} (${ch.species})`;
+        wardrobeCharMeta.textContent = `${ch.name} • ${ch.species}`;
+        if (!previewGear) setWardrobePreviewState(null, 'Toca una prenda para probar');
         document.querySelectorAll('.slot-btn').forEach((b) => {
           const on = b.dataset.slot === activeWardrobeSlot;
           b.className = `slot-btn py-1.5 rounded-lg border text-[11px] sm:text-xs font-extrabold cursor-pointer transition-all active:scale-95 ${
@@ -3684,7 +3711,7 @@
           const canAfford = profile.coins >= it.cost;
           const popCls = lastEquippedItemAnim === it.id ? 'select-spring' : '';
           const tierBorder = equipped
-            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_18px_rgba(245,158,11,0.18)]'
+            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
             : it.tier === 'MÍTICO'
               ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
               : it.tier === 'LEGENDARIO'
@@ -3694,40 +3721,45 @@
                   : 'border-white/15 bg-slate-900/80';
 
           const card = document.createElement('div');
-          card.className = `${popCls} p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 cursor-pointer transition-all ${tierBorder}`;
+          card.className = `${popCls} p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 cursor-pointer transition-all ${tierBorder}`;
+          const statusChip = owned
+            ? `<span class="text-[10px] font-extrabold ${equipped ? 'text-teal-300' : 'text-slate-400'}">${equipped ? 'Puesto' : 'Tuyo'}</span>`
+            : `<span class="inline-flex items-center gap-0.5 text-[10.5px] font-mono font-extrabold text-amber-300">${COIN_SVG}<span>${fmtScore(it.cost)}</span></span>`;
+
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-1.5">
-              <div class="flex flex-wrap items-center gap-1 min-w-0">
-                <span class="font-extrabold text-xs text-amber-50">${it.name}</span>
-                ${getRarityBadgeHtml(it.tier)}
+            <div class="flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-1">
+                <span class="font-extrabold text-[11.5px] sm:text-xs leading-tight text-amber-50">${it.name}</span>
+                <span class="shrink-0">${statusChip}</span>
               </div>
-              <span class="text-xs font-mono shrink-0 ${owned ? 'text-teal-300' : 'text-amber-300 font-bold'}">${owned ? (equipped ? 'Puesto' : 'Tuyo') : `🪙 ${fmtScore(it.cost)}`}</span>
+              ${it.tier ? `<div class="flex">${getRarityBadgeHtml(it.tier)}</div>` : ''}
+              <p class="text-[10px] sm:text-[11px] text-slate-400 leading-snug line-clamp-2">${it.desc}</p>
             </div>
-            <p class="text-[11px] text-slate-300 leading-snug">${it.desc}</p>
           `;
 
           // Live dress-up hover + tap preview (lets desktop & mobile players try on Mythic gear before buying!)
           const showLivePreview = () => {
-            previewGear = { ...profile.equipped, [it.slot]: it.id };
-            wardrobeStatus.textContent = owned
-              ? `Previsualizando: ${it.name}`
-              : `Vista previa: ${it.name} (🪙 ${fmtScore(it.cost)})`;
+            setWardrobePreviewState(
+              { ...profile.equipped, [it.slot]: it.id },
+              owned ? `Probando: ${it.name}` : `Probando: ${it.name} (${fmtScore(it.cost)})`
+            );
           };
           card.addEventListener('mouseenter', showLivePreview);
           card.addEventListener('click', (ev) => {
-            if (ev.target && ev.target.tagName === 'BUTTON') return;
+            if (ev.target && ev.target.closest && ev.target.closest('button')) return;
             showLivePreview();
             spawnWardrobeSparkles(it.tier);
           });
           card.addEventListener('mouseleave', () => {
-            previewGear = null;
-            wardrobeStatus.textContent = '';
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+              setWardrobePreviewState(null, 'Toca una prenda para probar');
+            }
           });
 
           const btn = document.createElement('button');
           btn.type = 'button';
           if (owned) {
-            btn.className = `mt-1 w-full py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-transform active:scale-95 ${
+            btn.className = `mt-1 w-full py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer transition-transform active:scale-95 ${
               equipped ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
             }`;
             btn.textContent = equipped ? '✓ Equipado' : 'Equipar';
@@ -3735,6 +3767,7 @@
               audio.unlock();
               profile.equipped[it.slot] = it.id;
               lastEquippedItemAnim = it.id;
+              setWardrobePreviewState(null, `✓ ${it.name} equipado`);
               saveProfile();
               spawnWardrobeSparkles(it.tier);
               audio.sfx(520, 780, 0.085, 'sine', 0.09);
@@ -3742,12 +3775,14 @@
               renderWardrobeTab();
             });
           } else {
-            btn.className = `mt-1 w-full py-1 rounded-lg text-xs font-extrabold transition-transform active:scale-95 ${
+            btn.className = `mt-1 w-full py-1.5 rounded-lg text-[11px] font-extrabold transition-transform active:scale-95 inline-flex items-center justify-center gap-1 ${
               canAfford
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
-                : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-85 cursor-pointer'
+                : 'bg-slate-800/85 border border-white/10 text-slate-300 cursor-pointer'
             }`;
-            btn.textContent = canAfford ? `Comprar y equipar (🪙 ${fmtScore(it.cost)})` : `Faltan 🪙 ${fmtScore(it.cost - profile.coins)} • Probar`;
+            btn.innerHTML = canAfford
+              ? `<span>Comprar</span>${COIN_SVG}<span>${fmtScore(it.cost)}</span>`
+              : `<span>Probar</span>`;
             btn.addEventListener('click', () => {
               if (profile.coins < it.cost) {
                 showLivePreview();
@@ -3759,6 +3794,7 @@
               profile.unlockedItems.push(it.id);
               profile.equipped[it.slot] = it.id;
               lastEquippedItemAnim = it.id;
+              setWardrobePreviewState(null, `✨ ¡${it.name} comprado!`);
               saveProfile();
               spawnWardrobeSparkles(it.tier);
               audio.playBuy();
@@ -3786,21 +3822,25 @@
       function renderJukeboxTab() {
         jukeboxGrid.innerHTML = '';
         const isAuto = profile.selectedTrack === 'auto_sanctuary';
+        const anyPreview = Boolean(previewTrackId);
         const shNow = getSanctuaryById(profile.selectedShrine);
         const autoPopCls = lastSelectedTrackAnim === 'auto_sanctuary' ? 'select-spring' : '';
         const autoCard = document.createElement('div');
         autoCard.className = `${autoPopCls} p-3 rounded-2xl border flex flex-col justify-between gap-2 text-amber-50 sm:col-span-2 transition-all ${
           isAuto ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/50 shadow-[0_0_20px_rgba(245,158,11,0.16)]' : 'border-white/15 bg-slate-900/80'
         }`;
+        // 3A) Only animate equalizer on Auto card when NO preview track is currently playing!
+        const showAutoEq = isAuto && !anyPreview;
         autoCard.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="font-extrabold text-sm text-amber-300 flex items-center gap-2">
-              <span>🎵 Música Exclusiva por Santuario</span>
-              ${isAuto ? '<span class="eq-bars text-amber-300"><span></span><span></span><span></span></span>' : ''}
+            <div class="font-extrabold text-xs sm:text-sm text-amber-300 flex items-center gap-1.5 min-w-0">
+              <span class="text-amber-300 shrink-0">${NOTE_SVG}</span>
+              <span class="truncate">Música Exclusiva por Santuario</span>
+              ${showAutoEq ? '<span class="eq-bars text-amber-300 shrink-0"><span></span><span></span><span></span></span>' : ''}
             </div>
             <span class="text-xs font-mono text-teal-300 shrink-0">${shNow.shortName}</span>
           </div>
-          <p class="text-xs text-slate-300">Cada Santuario reproduce su propia banda sonora exclusiva y tema de Jefe.</p>
+          <p class="text-[11px] sm:text-xs text-slate-300">Cada Santuario reproduce su propia banda sonora exclusiva y tema de Jefe.</p>
         `;
         const autoBtn = document.createElement('button');
         autoBtn.type = 'button';
@@ -3811,6 +3851,7 @@
         autoBtn.addEventListener('click', () => {
           audio.unlock();
           profile.selectedTrack = 'auto_sanctuary';
+          previewTrackId = null;
           lastSelectedTrackAnim = 'auto_sanctuary';
           saveProfile();
           audio.sfx(587.33, 880, 0.09, 'triangle', 0.08);
@@ -3827,10 +3868,10 @@
           const isPreviewing = previewTrackId === tr.id;
           const canAfford = profile.coins >= tr.cost;
           const popCls = lastSelectedTrackAnim === tr.id ? 'select-spring' : '';
-          const tierBorder = equipped
-            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
-            : isPreviewing
-              ? 'border-teal-400/80 bg-slate-900/95 ring-1 ring-teal-400/40'
+          const tierBorder = isPreviewing
+            ? 'border-teal-400 bg-slate-900/95 ring-1 ring-teal-400/50 shadow-[0_0_20px_rgba(45,212,191,0.18)]'
+            : equipped
+              ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
               : tr.tier === 'MÍTICO'
                 ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
                 : tr.tier === 'LEGENDARIO'
@@ -3839,9 +3880,12 @@
                     ? 'border-purple-400/40 bg-slate-900/85'
                     : 'border-white/15 bg-slate-900/80';
 
-          const eqHtml = (isPreviewing || equipped)
-            ? `<span class="eq-bars ${isPreviewing ? 'text-teal-300' : 'text-amber-300'} ml-0.5"><span></span><span></span><span></span></span>`
-            : '';
+          // 3A) Single live equalizer: previewing track wins exclusively; otherwise equipped track animates
+          const eqHtml = isPreviewing
+            ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/50 text-teal-200 text-[9.5px] font-black"><span class="eq-bars text-teal-300"><span></span><span></span><span></span></span><span>Probando</span></span>'
+            : (!anyPreview && equipped)
+              ? '<span class="eq-bars text-amber-300 ml-0.5"><span></span><span></span><span></span></span>'
+              : '';
 
           const card = document.createElement('div');
           card.className = `${popCls} p-3 rounded-2xl border flex flex-col justify-between gap-2 text-amber-50 transition-all ${tierBorder}`;
@@ -3891,6 +3935,7 @@
             buyBtn.addEventListener('click', () => {
               audio.unlock();
               profile.selectedTrack = tr.id;
+              previewTrackId = null;
               lastSelectedTrackAnim = tr.id;
               saveProfile();
               audio.sfx(587.33, 880, 0.09, 'triangle', 0.08);
@@ -3899,14 +3944,14 @@
               renderJukeboxTab();
             });
           } else {
-            buyBtn.className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition-transform active:scale-95 ${
+            buyBtn.className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition-transform active:scale-95 inline-flex items-center justify-center gap-1 ${
               canAfford
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
                 : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-85 cursor-not-allowed'
             }`;
-            buyBtn.textContent = canAfford
-              ? `Comprar (🪙 ${fmtScore(tr.cost)})`
-              : `🪙 ${fmtScore(tr.cost)} (Faltan ${fmtScore(tr.cost - profile.coins)})`;
+            buyBtn.innerHTML = canAfford
+              ? `<span>Comprar</span>${COIN_SVG}<span>${fmtScore(tr.cost)}</span>`
+              : `${COIN_SVG}<span>${fmtScore(tr.cost)} (Faltan ${fmtScore(tr.cost - profile.coins)})</span>`;
             buyBtn.addEventListener('click', () => {
               if (profile.coins < tr.cost) {
                 audio.unlock();
@@ -3920,6 +3965,7 @@
               profile.coins -= tr.cost;
               profile.unlockedTracks.push(tr.id);
               profile.selectedTrack = tr.id;
+              previewTrackId = null;
               lastSelectedTrackAnim = tr.id;
               saveProfile();
               audio.playBuy();
