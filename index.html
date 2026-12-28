@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.3</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.4</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -189,11 +189,73 @@
     .title-reveal-1 { animation: titleRevealUp 550ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     .title-reveal-2 { animation: titleRevealUp 650ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     .title-reveal-3 { animation: titleRevealUp 650ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes ctaPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6), 0 8px 24px rgba(245, 158, 11, 0.4); transform: scale(1); }
-      50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0), 0 10px 30px rgba(251, 191, 36, 0.65); transform: scale(1.03); }
+    @keyframes spacebarPress {
+      0%, 58%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 7px 0 #92400e, 0 12px 28px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        filter: brightness(1);
+      }
+      72%, 82% {
+        transform: translateY(6px);
+        box-shadow: 0 1px 0 #92400e, 0 0 34px rgba(253, 224, 71, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        filter: brightness(1.08);
+      }
     }
-    .title-cta-pulse { animation: ctaPulse 1.9s ease-in-out infinite; }
+    @keyframes spacebarRipple {
+      0%, 66% {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      74% {
+        opacity: 0.72;
+        transform: scale(1.02);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.24, 1.55);
+      }
+    }
+    .spacekey-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 7px;
+    }
+    .spacekey-ripple {
+      position: absolute;
+      inset: 0 0 7px 0;
+      border-radius: 0.9rem;
+      border: 2px solid rgba(253, 224, 71, 0.85);
+      pointer-events: none;
+      animation: spacebarRipple 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .spacekey-cap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-width: 224px;
+      padding: 0.72rem 1.75rem;
+      border-radius: 0.85rem;
+      border: 2px solid rgba(254, 240, 138, 0.9);
+      background: linear-gradient(180deg, #fde047 0%, #fbbf24 52%, #f59e0b 100%);
+      color: #0f172a;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: spacebarPress 1.65s ease-in-out infinite;
+    }
+    .spacekey-cap:active {
+      animation: none;
+      transform: translateY(6px);
+      box-shadow: 0 1px 0 #92400e, 0 0 36px rgba(253, 224, 71, 0.95);
+    }
+    @media (max-height: 460px) {
+      .spacekey-cap { min-width: 186px; padding: 0.45rem 1.25rem; font-size: 0.76rem; }
+    }
     @keyframes promptFade {
       0%, 100% { opacity: 0.95; }
       50% { opacity: 0.45; }
@@ -207,7 +269,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.3</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.4</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -252,9 +314,9 @@
   </div>
   <!-- PERMANENT FULLSCREEN GAME STAGE (No redundant outer header/footer!) -->
   <section id="gameStage">
-      <!-- ANIMATED TITLE / START SCREEN OVERLAY -->
-      <div id="titleOverlay" class="absolute inset-0 z-30 flex flex-col justify-between bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85">
-        <!-- Top Row: Edition Pill, BETA Version Badge & In-Game Audio / Fullscreen -->
+      <!-- ANIMATED TITLE / START SCREEN OVERLAY (Tap anywhere on mobile or press Space to start!) -->
+      <div id="titleOverlay" class="absolute inset-0 z-30 flex flex-col justify-between bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85 cursor-pointer">
+        <!-- Top Row: Edition Pill, BETA Version Badge & Audio Control -->
         <div class="flex items-center justify-between gap-2 title-reveal-1 w-full max-w-6xl mx-auto">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
             <span class="px-2.5 py-1 rounded-full bg-slate-950/75 border border-amber-400/45 text-amber-200 text-[10px] sm:text-[11px] font-extrabold tracking-wider sm:tracking-widest uppercase shadow whitespace-nowrap">
@@ -264,17 +326,12 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.3</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.4</span>
             </span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
-              🔊 Activar música
-            </button>
-            <button id="fullscreenBtn" type="button" title="Pantalla completa" class="hide-in-standalone shrink-0 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer flex items-center justify-center">
-              ⛶
-            </button>
-          </div>
+          <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
+            🔊 Activar música
+          </button>
         </div>
 
         <!-- Upper-Center Hero Logo (positioned cleanly above animated Torii & Furry Trio!) -->
@@ -296,21 +353,22 @@
           </div>
         </div>
 
-        <!-- Bottom Action Bar (leaves middle-lower stage clear for animated Kira, Roko & Mochi!) -->
-        <div class="flex flex-col items-center gap-1.5 sm:gap-2 pb-0.5 title-reveal-3">
-          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            <button id="titlePlayBtn" type="button" class="title-cta-pulse px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-base tracking-wide cursor-pointer transition-transform active:scale-95">
-              ▶ COMENZAR AVENTURA
-            </button>
-            <button id="titleMapBtn" type="button" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-400/45 text-amber-100 font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer transition-colors">
-              🗺️ Mapa Principal
+        <!-- Bottom Action Bar: Animated Spacebar Keycap + Tap-Anywhere Prompt -->
+        <div class="flex flex-col items-center gap-2 pb-0.5 title-reveal-3">
+          <div class="spacekey-wrap">
+            <span class="spacekey-ripple" aria-hidden="true"></span>
+            <button id="titlePlayBtn" type="button" aria-label="Presiona Espacio o toca para iniciar" class="spacekey-cap text-xs sm:text-sm">
+              <svg width="24" height="10" viewBox="0 0 24 10" fill="none" aria-hidden="true">
+                <path d="M2 2V7C2 7.55 2.45 8 3 8H21C21.55 8 22 7.55 22 7V2" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>ESPACIO</span>
             </button>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] sm:text-[11px] font-bold">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[10.5px] sm:text-[11px] font-bold text-center">
             <span class="title-prompt-blink text-amber-200 tracking-wider uppercase">
-              Presiona [ESPACIO] o toca para iniciar
+              Toca cualquier lugar o presiona ESPACIO
             </span>
-            <span class="text-slate-500">•</span>
+            <span class="hidden sm:inline text-slate-500">•</span>
             <span id="titleMetaLine" class="text-teal-300 font-mono">
               Santuarios: 0/3 • 🪙 80
             </span>
@@ -2348,7 +2406,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.3';
+      const GAME_VERSION = 'v0.9.4';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -6859,12 +6917,22 @@
       window.addEventListener('pointerup', releaseJoystickPointer);
       window.addEventListener('pointercancel', releaseJoystickPointer);
 
-      // Title Screen buttons
+      // Title Screen interactions (Tap anywhere on screen or press Spacebar to start!)
+      const launchFromTitle = () => {
+        if (mode !== 'title') return;
+        audio.unlock();
+        audio.playSacredBell();
+        startIntro();
+      };
       if (titleOverlay) {
         titleOverlay.addEventListener('pointerdown', (ev) => {
           if (ev.pointerType === 'touch') isTouchDevice = true;
+          if (ev.target && ev.target.closest('#titleAudioBtn')) return;
           audio.unlock();
-          if (titleAudioBtn && !profile.settings.muted) titleAudioBtn.textContent = '🎵 Música activa';
+        });
+        titleOverlay.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest('#titleAudioBtn')) return;
+          launchFromTitle();
         });
       }
       if (titleAudioBtn) {
@@ -6889,17 +6957,7 @@
       if (titlePlayBtn) {
         titlePlayBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          audio.unlock();
-          audio.playSacredBell();
-          startIntro();
-        });
-      }
-      if (titleMapBtn) {
-        titleMapBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          audio.unlock();
-          audio.sfx(523.25, 783.99, 0.14, 'triangle', 0.14);
-          openSanctuaryHub('map');
+          launchFromTitle();
         });
       }
       if (homeTitleBtn) {
