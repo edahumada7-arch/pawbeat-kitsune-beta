@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.6</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.7</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -261,6 +261,94 @@
       50% { opacity: 0.45; }
     }
     .title-prompt-blink { animation: promptFade 1.6s ease-in-out infinite; }
+    /* Hub v0.9.7 Interactive Animations & Micro-interactions */
+    #hubTabSlider {
+      width: calc((100% - 8px) / 4);
+      transition: transform 290ms cubic-bezier(0.34, 1.45, 0.64, 1);
+      will-change: transform;
+    }
+    @keyframes tabIconPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32) rotate(-8deg); }
+      75% { transform: scale(0.92) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .tab-icon-pop { animation: tabIconPop 340ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes hubPanelIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hub-panel-in { animation: hubPanelIn 230ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes shrineSlideNext {
+      from { opacity: 0; transform: translateX(22px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes shrineSlidePrev {
+      from { opacity: 0; transform: translateX(-22px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes selectSpring {
+      0% { transform: scale(0.96); }
+      52% { transform: scale(1.028); }
+      100% { transform: scale(1); }
+    }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-3px); }
+      85% { transform: translateX(3px); }
+    }
+    .shrine-slide-next { animation: shrineSlideNext 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .shrine-slide-prev { animation: shrineSlidePrev 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .select-spring { animation: selectSpring 310ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .lock-shake { animation: lockShake 320ms ease-in-out both; }
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      border-radius: 999px;
+      background: currentColor;
+      transform-origin: bottom;
+      animation: eqDance 560ms ease-in-out infinite;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 140ms; animation-duration: 460ms; }
+    .eq-bars span:nth-child(3) { animation-delay: 280ms; animation-duration: 620ms; }
+    @keyframes ctaShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      42%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .start-btn-cta {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 160ms ease, box-shadow 180ms ease;
+    }
+    .start-btn-cta::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: ctaShimmer 3.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .start-btn-cta:active {
+      transform: scale(0.97);
+      filter: brightness(1.06);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -269,7 +357,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.6</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.7</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -326,7 +414,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.6</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.7</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -539,85 +627,96 @@
         <span class="text-[9px] sm:hidden font-extrabold opacity-85">RITMO</span>
       </button>
 
-      <!-- SANCTUARY HUB OVERLAY (4 TABS: ROUTE MAP • GUARDIANS • WARDROBE • JUKEBOX) -->
+      <!-- SANCTUARY HUB OVERLAY (COMPACT 4-TAB INTERACTIVE HUB v0.9.7) -->
       <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between bg-slate-950/95 text-amber-50 backdrop-blur-md overflow-hidden">
-        <!-- Hub Header, Golden Coins Wallet & Tabs (Scrollable inside exact fullscreen height!) -->
-        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5 w-full max-w-5xl mx-auto">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] sm:text-xs font-extrabold max-w-full truncate">
-                CAMPAÑA: 3 SANTUARIOS • RESTAURA I. SANTUARIO OTOÑAL
-              </div>
-              <h2 class="text-base sm:text-xl font-black tracking-tight mt-0.5 text-amber-50">Prepara a tu guardián furry</h2>
+        <!-- Hub Header, Sliding 4-Tab Bar & Active Panel (Scrollable inside exact fullscreen height!) -->
+        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5 w-full max-w-4xl mx-auto">
+          <!-- A) Compact 1-Row Top Bar (Never truncates on iPhone!) -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] sm:text-xs font-black tracking-wide whitespace-nowrap shadow-sm">
+                🦊 Campaña 0/3
+              </span>
+              <h2 class="hidden sm:block text-base sm:text-lg font-black tracking-tight text-amber-50 truncate">Santuario de la Manada</h2>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
               <!-- Single In-Game Golden Coins Wallet -->
-              <div id="hubCoinBadge" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/20 border-2 border-amber-400/75 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-sm">
+              <div id="hubCoinBadge" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/70 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-sm">
                 <span>🪙</span>
                 <span id="hubCoinAmount">80</span>
-                <span class="hidden sm:inline text-[11px] font-sans font-bold opacity-90">Monedas</span>
               </div>
 
-              <!-- Compact In-Game Utility Actions (No redundant outer header!) -->
+              <!-- Compact In-Game Utility Actions -->
               <div class="flex items-center gap-1 text-xs">
-                <button id="homeTitleBtn" type="button" title="Pantalla de inicio" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer">
+                <button id="homeTitleBtn" type="button" title="Pantalla de inicio" class="w-8 h-8 sm:w-auto sm:px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
                   🏠<span class="hidden md:inline ml-1">Inicio</span>
                 </button>
-                <button id="replayIntroBtn" type="button" title="Ver historia" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer">
+                <button id="replayIntroBtn" type="button" title="Ver historia" class="w-8 h-8 sm:w-auto sm:px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
                   📖<span class="hidden md:inline ml-1">Historia</span>
                 </button>
-                <button id="audioBtn" type="button" title="Silenciar o activar audio" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-teal-400/60 text-amber-100 font-bold cursor-pointer">
+                <button id="audioBtn" type="button" title="Silenciar o activar audio" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-teal-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
                   🔊
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-white/15 text-[11px] sm:text-xs font-bold w-fit max-w-full">
-            <button data-hub-tab="map" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🗺️ Mapa</button>
-            <button data-hub-tab="guardians" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🐾 Guardianes</button>
-            <button data-hub-tab="wardrobe" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🎩 Vestidor</button>
-            <button data-hub-tab="jukebox" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🎵 Jukebox</button>
+          <!-- B) Single-Row 4-Column Segmented Tab Bar with Animated Sliding Pill -->
+          <div id="hubTabsBar" class="relative grid grid-cols-4 items-center bg-slate-900/90 p-1 rounded-xl border border-white/15 w-full shadow-inner">
+            <div id="hubTabSlider" class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 shadow-[0_0_16px_rgba(245,158,11,0.45)]"></div>
+            <button data-hub-tab="map" data-tab-idx="0" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
+              <span class="tab-ico inline-block">🗺️</span><span>Mapa</span>
+            </button>
+            <button data-hub-tab="guardians" data-tab-idx="1" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
+              <span class="tab-ico inline-block">🐾</span><span>Héroes</span>
+            </button>
+            <button data-hub-tab="wardrobe" data-tab-idx="2" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
+              <span class="tab-ico inline-block">🎩</span><span>Ropa</span>
+            </button>
+            <button data-hub-tab="jukebox" data-tab-idx="3" type="button" class="hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors">
+              <span class="tab-ico inline-block">🎵</span><span>Música</span>
+            </button>
           </div>
 
-          <!-- TAB 0: INTERACTIVE 3-SANCTUARY ROUTE MAP -->
-          <div id="tab-map" class="hub-panel flex flex-col gap-2.5 mt-0.5">
-            <div class="relative rounded-xl overflow-hidden border border-amber-500/40 bg-slate-950 shadow-inner">
-              <canvas id="routeMapCanvas" width="760" height="172" class="w-full h-[146px] sm:h-[172px] block cursor-pointer"></canvas>
-              <div class="absolute top-2 left-2.5 max-w-[calc(100%-20px)] truncate px-2 py-0.5 rounded-md bg-black/65 border border-amber-400/35 text-[9.5px] sm:text-[10px] font-extrabold text-amber-300 pointer-events-none">
-                CAMINO DE LOS 3 SANTUARIOS • TOCA UN NODO DESBLOQUEADO PARA ELEGIR
+          <!-- TAB 0: INTERACTIVE 3-SANCTUARY ROUTE MAP + SINGLE SELECTED SANCTUARY CARD -->
+          <div id="tab-map" class="hub-panel flex flex-col gap-2.5">
+            <div class="relative rounded-2xl overflow-hidden border border-amber-500/40 bg-slate-950 shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+              <canvas id="routeMapCanvas" width="760" height="172" class="w-full h-[156px] sm:h-[184px] block cursor-pointer"></canvas>
+              <div class="absolute top-2 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-400/35 text-[9.5px] sm:text-[10px] font-extrabold text-amber-200/90 pointer-events-none backdrop-blur-sm">
+                ✨ Toca un santuario
               </div>
               <div id="routeUnlockBanner" class="is-hidden absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] text-center px-3 py-1 rounded-full bg-amber-500/95 text-slate-950 font-black text-[10.5px] sm:text-[11px] shadow-xl border border-yellow-200 pointer-events-none">
                 ✨ ¡FORMANDO CAMINO SAGRADO AL SIGUIENTE TEMPLO!...
               </div>
             </div>
-            <div id="shrineCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+            <!-- Single Focused Selected Sanctuary Card (No stacked clutter!) -->
+            <div id="shrineCardsGrid" class="w-full"></div>
           </div>
 
           <!-- TAB 1: GUARDIANS (Unlockable Characters) -->
           <div id="tab-guardians" class="hub-panel is-hidden">
-            <div id="charGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1"></div>
+            <div id="charGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
           </div>
 
           <!-- TAB 2: FURRY DRESS-UP WARDROBE + LIVE ANIMATED PREVIEW -->
           <div id="tab-wardrobe" class="hub-panel is-hidden">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-1">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
               <!-- Live Animated Preview Panel -->
-              <div class="md:col-span-4 rounded-xl border border-white/15 bg-slate-900/90 p-3 flex flex-col items-center justify-between gap-2">
-                <div class="text-xs font-extrabold text-amber-400 tracking-wide">VISTA PREVIA EN VIVO</div>
-                <canvas id="wardrobePreview" width="180" height="156" class="rounded-lg bg-slate-950/80 border border-white/15"></canvas>
+              <div class="md:col-span-4 rounded-2xl border border-white/15 bg-slate-900/90 p-3 flex flex-col items-center justify-between gap-2">
+                <div class="text-[11px] font-extrabold text-amber-400 tracking-wider uppercase">Vista previa en vivo</div>
+                <canvas id="wardrobePreview" width="180" height="156" class="rounded-xl bg-slate-950/85 border border-white/15"></canvas>
                 <div id="wardrobeCharMeta" class="text-center text-xs text-slate-300"></div>
                 <div id="wardrobeStatus" class="text-xs font-semibold text-teal-300 text-center min-h-[16px]"></div>
               </div>
 
               <!-- Cosmetics Store Slots -->
               <div class="md:col-span-8 flex flex-col gap-2">
-                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                  <button data-slot="head" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Cabeza</button>
-                  <button data-slot="face" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Rostro</button>
-                  <button data-slot="scarf" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Bufanda / Capa</button>
-                  <button data-slot="fur" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Pelaje y Aura</button>
+                <div class="grid grid-cols-4 gap-1.5 text-[11px] sm:text-xs font-bold">
+                  <button data-slot="head" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Cabeza</button>
+                  <button data-slot="face" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Rostro</button>
+                  <button data-slot="scarf" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Capa</button>
+                  <button data-slot="fur" type="button" class="slot-btn py-1.5 rounded-lg border cursor-pointer transition-all active:scale-95">Pelaje</button>
                 </div>
                 <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[300px] sm:max-h-[340px] overflow-y-auto pr-1"></div>
               </div>
@@ -626,17 +725,16 @@
 
           <!-- TAB 3: JUKEBOX MUSIC STORE (9 Tracks + Live Preview) -->
           <div id="tab-jukebox" class="hub-panel is-hidden">
-            <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 max-h-[360px] sm:max-h-[420px] overflow-y-auto pr-1"></div>
+            <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] sm:max-h-[430px] overflow-y-auto pr-1"></div>
           </div>
         </div>
 
-        <!-- Hub Footer Launch Bar (Always pinned and visible at bottom of viewport!) -->
-        <div class="shrink-0 w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 mt-1.5 border-t border-white/15">
-          <div id="hubLoadoutText" class="text-[11px] sm:text-xs text-slate-300 text-center sm:text-left">
-            Listo para jugar • <strong>ESC:</strong> Menú en partida • <strong>ESPACIO:</strong> Dash al Ritmo
-          </div>
-          <button id="startBtn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow cursor-pointer">
-            Restaurar I. Santuario Otoñal
+        <!-- E) Clean Bottom Launch Bar: Interactive Loadout Chips + Iniciar Partida CTA -->
+        <div class="shrink-0 w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-2.5 mt-1.5 border-t border-white/15">
+          <div id="hubLoadoutText" class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-1.5 min-w-0"></div>
+          <button id="startBtn" type="button" class="start-btn-cta w-full sm:w-auto sm:min-w-[230px] px-7 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 hover:brightness-105 text-slate-950 font-black text-sm sm:text-base tracking-wide cursor-pointer flex items-center justify-center gap-2">
+            <span>▶</span>
+            <span>Iniciar partida</span>
           </button>
         </div>
       </div>
@@ -2413,7 +2511,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.6';
+      const GAME_VERSION = 'v0.9.7';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2444,6 +2542,7 @@
 
       const menuOverlay = document.getElementById('menuOverlay');
       const hubMissionBadge = document.getElementById('hubMissionBadge');
+      const hubTabSlider = document.getElementById('hubTabSlider');
       const shrineCardsGrid = document.getElementById('shrineCardsGrid');
       const charGrid = document.getElementById('charGrid');
       const wardrobeGrid = document.getElementById('wardrobeGrid');
@@ -2498,6 +2597,24 @@
       let previewStepAccum = 0;
       let pendingPathUnlock = null; // { fromIdx, toIdx, unlockedShrineId } set on first Boss victory!
       let routePathAnim = null; // live path-forming animation state on the Main Map
+      let shrineDetailsOpen = false;
+      let lastShrineSlideDir = 0;
+      let lastSelectedCharAnim = null;
+      let lastEquippedItemAnim = null;
+      let lastSelectedTrackAnim = null;
+      const routeMapFx = {
+        ripples: [],
+        sparks: [],
+        travel: null,
+        lockedShakeIdx: -1,
+        lockedShakeTimer: 0,
+        lockedHintText: '',
+      };
+      const wardrobeFx = {
+        ring: 0,
+        ringColor: '#fbbf24',
+        sparks: [],
+      };
 
       const ROUTE_NODES = [
         { id: 'shrine_autumn', x: 132, y: 106 },
@@ -2536,30 +2653,96 @@
         const ch = getCharById(profile.selectedChar);
         const sh = getSanctuaryById(profile.selectedShrine);
         const tr = profile.selectedTrack === 'auto_sanctuary' ? getTrackById(sh.trackId) : getTrackById(profile.selectedTrack);
-        const rec = profile.shrines[sh.id] || { highScore: 0, bestRank: '' };
+        const chIcon = ch.id === 'kira' ? '🦊' : ch.id === 'roko' ? '🐺' : '🐾';
         if (hubMissionBadge) {
-          hubMissionBadge.textContent = `CAMPAÑA (${clearedCount}/3) • VENCE AL JEFE DE ${sh.roman}. ${sh.name.toUpperCase()} (${sh.difficulty.toUpperCase()})`;
+          hubMissionBadge.textContent = `🦊 Campaña ${clearedCount}/3`;
         }
         if (startBtn) {
-          startBtn.textContent = rec.cleared
-            ? `Rejugar ${sh.roman}. ${sh.name} (Récord: ${fmtScore(rec.highScore)})`
-            : `Restaurar ${sh.roman}. ${sh.name}`;
+          startBtn.innerHTML = '<span>▶</span><span>Iniciar partida</span>';
         }
         if (hubLoadoutText) {
-          hubLoadoutText.innerHTML = `<strong>${sh.roman}. ${sh.name}</strong> • <strong>${ch.name}</strong> • 🎵 <strong>${tr.name}</strong> (${tr.bpm} BPM)`;
+          hubLoadoutText.innerHTML = `
+            <button type="button" data-quick-tab="guardians" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-amber-400/60 text-[11px] font-bold text-amber-100 cursor-pointer transition-all shrink-0">
+              <span>${chIcon}</span><span>${ch.name}</span>
+            </button>
+            <button type="button" data-quick-tab="jukebox" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-teal-400/60 text-[11px] font-bold text-slate-200 cursor-pointer transition-all min-w-0 max-w-[230px] sm:max-w-[280px]">
+              <span class="shrink-0">🎵</span><span class="truncate">${tr.name}</span>
+            </button>
+          `;
+        }
+      }
+      if (hubLoadoutText) {
+        hubLoadoutText.addEventListener('click', (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('[data-quick-tab]') : null;
+          if (!btn) return;
+          const targetTab = btn.getAttribute('data-quick-tab');
+          if (targetTab) setHubTab(targetTab, true);
+        });
+      }
+
+      function spawnRouteSelectFx(nodeIdx, accent, fromIdx) {
+        const node = ROUTE_NODES[nodeIdx];
+        if (!node) return;
+        routeMapFx.ripples.push(
+          { x: node.x, y: node.y, r: 22, maxR: 72, life: 1, col: accent },
+          { x: node.x, y: node.y, r: 16, maxR: 54, life: 1, col: '#fde047' }
+        );
+        for (let i = 0; i < 16; i++) {
+          const ang = (i * Math.PI * 2) / 16 + Math.random() * 0.25;
+          const sp = 42 + Math.random() * 78;
+          routeMapFx.sparks.push({
+            x: node.x,
+            y: node.y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp,
+            life: 1,
+            col: i % 2 === 0 ? '#fde047' : accent,
+          });
+        }
+        if (typeof fromIdx === 'number' && fromIdx !== nodeIdx) {
+          routeMapFx.travel = {
+            fromIdx,
+            toIdx: nodeIdx,
+            progress: 0,
+            duration: 0.42,
+            accent,
+          };
         }
       }
 
-      function selectShrine(shrineId) {
+      function selectShrine(shrineId, dirHint = 0) {
         const shObj = getSanctuaryById(shrineId);
         const rec = profile.shrines[shrineId];
-        if (!rec || !rec.unlocked || isNodeStillForming(shObj.index)) return;
+        if (!rec || !rec.unlocked || isNodeStillForming(shObj.index)) {
+          audio.unlock();
+          const prevSh = shObj.index > 0 ? SANCTUARIES[shObj.index - 1] : null;
+          routeMapFx.lockedShakeIdx = shObj.index;
+          routeMapFx.lockedShakeTimer = 0.65;
+          routeMapFx.lockedHintText = prevSh ? `🔒 Vence a ${prevSh.bossName.split(' ')[0]}` : '🔒 Bloqueado';
+          audio.sfx(185, 118, 0.11, 'square', 0.08);
+          haptic([18, 28, 18]);
+          const cardEl = shrineCardsGrid && shrineCardsGrid.firstElementChild;
+          if (cardEl && dirHint !== 0) {
+            cardEl.classList.remove('lock-shake');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('lock-shake');
+          }
+          return false;
+        }
         audio.unlock();
+        const prevSh = getSanctuaryById(profile.selectedShrine);
+        const prevIdx = prevSh ? prevSh.index : shObj.index;
+        const changed = profile.selectedShrine !== shrineId;
+        lastShrineSlideDir = dirHint !== 0 ? dirHint : (shObj.index > prevIdx ? 1 : shObj.index < prevIdx ? -1 : 0);
+        if (changed) shrineDetailsOpen = false;
         profile.selectedShrine = shrineId;
         saveProfile();
-        audio.sfx(523.25, 783.99, 0.1, 'triangle', 0.1);
+        spawnRouteSelectFx(shObj.index, shObj.accent, prevIdx);
+        audio.sfx(changed ? 523.25 : 659.25, changed ? 880 : 783.99, 0.11, 'triangle', 0.1);
+        haptic(12);
         refreshHeaderStats();
-        renderMapTab();
+        renderMapTab(true);
+        return true;
       }
 
       function startRoutePathUnlockAnimation(spec) {
@@ -2584,7 +2767,69 @@
         audio.playPathUnlockStep(0);
       }
 
+      function updateRouteMapFx(dt) {
+        for (let i = routeMapFx.ripples.length - 1; i >= 0; i--) {
+          const rp = routeMapFx.ripples[i];
+          rp.life = Math.max(0, rp.life - dt * 1.9);
+          rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8.5);
+          if (rp.life <= 0) routeMapFx.ripples.splice(i, 1);
+        }
+        for (let i = routeMapFx.sparks.length - 1; i >= 0; i--) {
+          const sp = routeMapFx.sparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.92;
+          sp.vy *= 0.92;
+          sp.life = Math.max(0, sp.life - dt * 1.85);
+          if (sp.life <= 0) routeMapFx.sparks.splice(i, 1);
+        }
+        if (routeMapFx.travel) {
+          routeMapFx.travel.progress = Math.min(1, routeMapFx.travel.progress + dt / routeMapFx.travel.duration);
+          if (routeMapFx.travel.progress >= 1) routeMapFx.travel = null;
+        }
+        if (routeMapFx.lockedShakeTimer > 0) {
+          routeMapFx.lockedShakeTimer = Math.max(0, routeMapFx.lockedShakeTimer - dt);
+          if (routeMapFx.lockedShakeTimer <= 0) {
+            routeMapFx.lockedShakeIdx = -1;
+            routeMapFx.lockedHintText = '';
+          }
+        }
+        if (wardrobeFx.ring > 0) wardrobeFx.ring = Math.max(0, wardrobeFx.ring - dt * 2.2);
+        for (let i = wardrobeFx.sparks.length - 1; i >= 0; i--) {
+          const sp = wardrobeFx.sparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.93;
+          sp.vy *= 0.93;
+          sp.life = Math.max(0, sp.life - dt * 1.75);
+          if (sp.life <= 0) wardrobeFx.sparks.splice(i, 1);
+        }
+      }
+
+      function spawnWardrobeSparkles(tier) {
+        wardrobeFx.ring = 1;
+        wardrobeFx.ringColor = tier === 'MÍTICO' ? '#e879f9' : tier === 'LEGENDARIO' ? '#fbbf24' : '#2dd4bf';
+        const palette = tier === 'MÍTICO'
+          ? ['#e879f9', '#fde047', '#fb7185']
+          : tier === 'LEGENDARIO'
+            ? ['#fde047', '#f59e0b', '#ffffff']
+            : ['#2dd4bf', '#fde047', '#38bdf8'];
+        for (let i = 0; i < 18; i++) {
+          const ang = (i * Math.PI * 2) / 18 + Math.random() * 0.3;
+          const spd = 48 + Math.random() * 88;
+          wardrobeFx.sparks.push({
+            x: 90,
+            y: 92,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            col: palette[i % palette.length],
+          });
+        }
+      }
+
       function updateRoutePathAnim(dt) {
+        updateRouteMapFx(dt);
         if (!routePathAnim) return;
         const anim = routePathAnim;
         if (!anim.completed) {
@@ -2608,7 +2853,7 @@
             profile.selectedShrine = anim.unlockedShrineId;
             saveProfile();
             refreshHeaderStats();
-            renderMapTab();
+            renderMapTab(true);
             if (routeUnlockBanner && destSh) {
               routeUnlockBanner.textContent = `✨ ¡CAMINO FORMADO! ${destSh.roman}. ${destSh.name} desbloqueado — ¡Ya puedes avanzar!`;
               routeUnlockBanner.classList.remove('is-hidden');
@@ -2685,7 +2930,26 @@
           y: (1 - u) * (1 - u) * nA.y + 2 * (1 - u) * u * cy + u * u * nB.y,
         });
 
-        // Connecting Lantern Paths between Sanctuary I -> II and II -> III (with progressive forming animation!)
+        const getRouteTravelPoint = (fromIdx, toIdx, u) => {
+          const clamped = Math.max(0, Math.min(1, u));
+          if (Math.abs(toIdx - fromIdx) === 1) {
+            const lo = Math.min(fromIdx, toIdx);
+            const ctrlX = lo === 0 ? 255 : 505;
+            const segU = toIdx > fromIdx ? clamped : 1 - clamped;
+            return bezierPt(ROUTE_NODES[lo], ROUTE_NODES[lo + 1], ctrlX, 62, segU);
+          }
+          // Multi-hop (0 <-> 2)
+          if (clamped < 0.5) {
+            const sub = clamped * 2;
+            if (fromIdx === 0) return bezierPt(ROUTE_NODES[0], ROUTE_NODES[1], 255, 62, sub);
+            return bezierPt(ROUTE_NODES[1], ROUTE_NODES[2], 505, 62, 1 - sub);
+          }
+          const sub = (clamped - 0.5) * 2;
+          if (fromIdx === 0) return bezierPt(ROUTE_NODES[1], ROUTE_NODES[2], 505, 62, sub);
+          return bezierPt(ROUTE_NODES[0], ROUTE_NODES[1], 255, 62, 1 - sub);
+        };
+
+        // Connecting Lantern Paths between Sanctuary I -> II and II -> III
         const drawPathSegment = (nA, nB, ctrlX, ctrlY, litProgress) => {
           rmCtx.save();
           rmCtx.beginPath();
@@ -2778,6 +3042,35 @@
         drawPathSegment(ROUTE_NODES[0], ROUTE_NODES[1], 255, 62, p12Prog);
         drawPathSegment(ROUTE_NODES[1], ROUTE_NODES[2], 505, 62, p23Prog);
 
+        // Interactive Traveling Selection Comet along the path!
+        if (routeMapFx.travel) {
+          const tr = routeMapFx.travel;
+          const eased = 1 - Math.pow(1 - tr.progress, 2.4);
+          for (let tail = 4; tail >= 0; tail--) {
+            const tu = Math.max(0, eased - tail * 0.055);
+            const pt = getRouteTravelPoint(tr.fromIdx, tr.toIdx, tu);
+            rmCtx.save();
+            rmCtx.globalAlpha = Math.max(0.12, (1 - tail * 0.2) * (1 - tr.progress * 0.25));
+            rmCtx.fillStyle = tail === 0 ? '#ffffff' : (tail <= 2 ? '#fde047' : tr.accent);
+            rmCtx.beginPath();
+            rmCtx.arc(pt.x, pt.y, tail === 0 ? 7.5 : 6 - tail * 0.8, 0, Math.PI * 2);
+            rmCtx.fill();
+            rmCtx.restore();
+          }
+        }
+
+        // Interactive Selection Ripples behind nodes
+        routeMapFx.ripples.forEach((rp) => {
+          rmCtx.save();
+          rmCtx.globalAlpha = rp.life * 0.85;
+          rmCtx.strokeStyle = rp.col;
+          rmCtx.lineWidth = 3 * rp.life + 1;
+          rmCtx.beginPath();
+          rmCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          rmCtx.stroke();
+          rmCtx.restore();
+        });
+
         ROUTE_NODES.forEach((node, idx) => {
           const sh = SANCTUARIES[idx];
           const rec = profile.shrines[sh.id] || { unlocked: false, cleared: false, highScore: 0, bestRank: '' };
@@ -2785,7 +3078,10 @@
           const visUnlocked = rec.unlocked && !formingNow;
           const selected = visUnlocked && profile.selectedShrine === sh.id;
           const pulse = Math.sin(t * 4.5 + idx) * 3;
-          const shakeX = formingNow && routePathAnim.progress > 0.72 ? (Math.random() - 0.5) * 4 : 0;
+          let shakeX = formingNow && routePathAnim.progress > 0.72 ? (Math.random() - 0.5) * 4 : 0;
+          if (routeMapFx.lockedShakeIdx === idx && routeMapFx.lockedShakeTimer > 0) {
+            shakeX = Math.sin(routeMapFx.lockedShakeTimer * 44) * 6 * (routeMapFx.lockedShakeTimer / 0.65);
+          }
 
           rmCtx.save();
           rmCtx.translate(shakeX, 0);
@@ -2844,20 +3140,48 @@
             rmCtx.fillText('✓', node.x + 17, node.y - 13);
           }
 
+          if (routeMapFx.lockedShakeIdx === idx && routeMapFx.lockedShakeTimer > 0 && routeMapFx.lockedHintText) {
+            rmCtx.save();
+            rmCtx.globalAlpha = Math.min(1, routeMapFx.lockedShakeTimer * 2.5);
+            rmCtx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            rmCtx.strokeStyle = 'rgba(244, 63, 94, 0.7)';
+            rmCtx.lineWidth = 1.5;
+            rmCtx.beginPath();
+            rmCtx.roundRect(node.x - 68, node.y - 54, 136, 22, 11);
+            rmCtx.fill();
+            rmCtx.stroke();
+            rmCtx.fillStyle = '#fda4af';
+            rmCtx.font = '800 10px system-ui, sans-serif';
+            rmCtx.textAlign = 'center';
+            rmCtx.fillText(routeMapFx.lockedHintText, node.x, node.y - 39);
+            rmCtx.restore();
+          }
+
           rmCtx.textAlign = 'center';
           rmCtx.font = '800 11.5px system-ui, sans-serif';
           rmCtx.fillStyle = visUnlocked ? '#fef3c7' : '#94a3b8';
-          rmCtx.fillText(`${sh.roman}. ${sh.shortName} (${sh.difficulty})`, node.x, node.y + 37);
+          rmCtx.fillText(`${sh.roman}. ${sh.shortName}`, node.x, node.y + 37);
 
           rmCtx.font = '700 10.5px ui-monospace, monospace';
           if (visUnlocked) {
             rmCtx.fillStyle = rec.highScore > 0 ? '#fde047' : '#94a3b8';
             const rankStr = rec.bestRank ? ` [${rec.bestRank}]` : '';
-            rmCtx.fillText(rec.highScore > 0 ? `🏆 ${fmtScore(rec.highScore)}${rankStr}` : '¡Desbloqueado!', node.x, node.y + 51);
+            rmCtx.fillText(rec.highScore > 0 ? `🏆 ${fmtScore(rec.highScore)}${rankStr}` : '¡Disponible!', node.x, node.y + 51);
           } else {
             rmCtx.fillStyle = formingNow ? '#fbbf24' : '#64748b';
             rmCtx.fillText(formingNow ? '✨ Abriendo...' : 'Bloqueado', node.x, node.y + 51);
           }
+          rmCtx.restore();
+        });
+
+        // Interactive Selection Sparkles burst
+        routeMapFx.sparks.forEach((sp) => {
+          rmCtx.save();
+          rmCtx.globalAlpha = sp.life;
+          rmCtx.fillStyle = sp.col;
+          rmCtx.beginPath();
+          rmCtx.arc(sp.x, sp.y, 2.8 * sp.life + 0.8, 0, Math.PI * 2);
+          rmCtx.fill();
           rmCtx.restore();
         });
 
@@ -2887,7 +3211,7 @@
           const mx = (px - routeMapView.ox) / (routeMapView.scale || 1);
           const my = (py - routeMapView.oy) / (routeMapView.scale || 1);
           for (const node of ROUTE_NODES) {
-            if (Math.hypot(mx - node.x, my - node.y) <= 46) {
+            if (Math.hypot(mx - node.x, my - node.y) <= 48) {
               selectShrine(node.id);
               return;
             }
@@ -2895,68 +3219,130 @@
         });
       }
 
-      function renderMapTab() {
+      function renderMapTab(animateCard = false) {
         if (!shrineCardsGrid) return;
         shrineCardsGrid.innerHTML = '';
-        SANCTUARIES.forEach((sh) => {
-          const rec = profile.shrines[sh.id] || { unlocked: false, cleared: false, highScore: 0, bestRank: '' };
-          const formingNow = isNodeStillForming(sh.index);
-          const visUnlocked = rec.unlocked && !formingNow;
-          const selected = visUnlocked && profile.selectedShrine === sh.id;
-          const prevSh = sh.index > 0 ? SANCTUARIES[sh.index - 1] : null;
-          const card = document.createElement('div');
-          card.className = `card-hover p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 ${
-            selected
-              ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/60 shadow-lg'
-              : visUnlocked
-                ? 'border-white/15 bg-slate-900/85'
-                : 'border-white/10 bg-slate-900/60 opacity-75'
-          }`;
 
-          const rankHtml = rec.bestRank
-            ? `<span class="px-1.5 py-0.5 rounded font-mono font-black text-[11px] ${rankColorClass(rec.bestRank)}">Rango ${rec.bestRank}</span>`
-            : '';
+        // Show ONLY the currently selected Sanctuary (clean, uncluttered, zero duplicate buttons!)
+        const sh = getSanctuaryById(profile.selectedShrine) || SANCTUARIES[0];
+        const rec = profile.shrines[sh.id] || { unlocked: true, cleared: false, highScore: 0, bestRank: '' };
+        const prevSh = sh.index > 0 ? SANCTUARIES[sh.index - 1] : null;
+        const nextSh = sh.index < SANCTUARIES.length - 1 ? SANCTUARIES[sh.index + 1] : null;
+        const nextUnlocked = !!(nextSh && profile.shrines[nextSh.id]?.unlocked && !isNodeStillForming(nextSh.index));
+        const prevUnlocked = !!(prevSh && profile.shrines[prevSh.id]?.unlocked && !isNodeStillForming(prevSh.index));
 
-          card.innerHTML = `
-            <div class="flex flex-col gap-1">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="font-black text-xs sm:text-sm leading-tight text-amber-50">${sh.roman}. ${sh.name} ${rec.cleared ? '✓' : visUnlocked ? '' : '🔒'}</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold border ${sh.badgeCls}">${sh.difficulty}</span>
+        const themeStyles = sh.index === 0
+          ? { border: 'border-amber-400/70', ring: 'ring-amber-400/25', glow: 'shadow-[0_0_28px_rgba(245,158,11,0.16)]', bg: 'from-amber-950/35 via-slate-900/95 to-slate-950/95' }
+          : sh.index === 1
+            ? { border: 'border-teal-400/70', ring: 'ring-teal-400/25', glow: 'shadow-[0_0_28px_rgba(45,212,191,0.16)]', bg: 'from-teal-950/35 via-slate-900/95 to-slate-950/95' }
+            : { border: 'border-indigo-400/70', ring: 'ring-indigo-400/25', glow: 'shadow-[0_0_28px_rgba(129,140,248,0.18)]', bg: 'from-indigo-950/40 via-slate-900/95 to-slate-950/95' };
+
+        const animCls = animateCard
+          ? (lastShrineSlideDir > 0 ? 'shrine-slide-next' : lastShrineSlideDir < 0 ? 'shrine-slide-prev' : 'select-spring')
+          : 'hub-panel-in';
+
+        const rankHtml = rec.bestRank
+          ? `<span class="px-2 py-0.5 rounded-md font-mono font-black text-[11px] ${rankColorClass(rec.bestRank)}">Rango ${rec.bestRank}</span>`
+          : `<span class="text-[11px] font-semibold text-slate-400">${rec.cleared ? 'Restaurado' : 'Sin récord'}</span>`;
+
+        const card = document.createElement('div');
+        card.id = 'selectedShrineCard';
+        card.className = `${animCls} rounded-2xl border ${themeStyles.border} ring-1 ${themeStyles.ring} ${themeStyles.glow} bg-gradient-to-br ${themeStyles.bg} p-3.5 sm:p-4 flex flex-col gap-3 text-amber-50`;
+
+        card.innerHTML = `
+          <!-- Header with Quick ‹ › Arrows + Sanctuary Title & Difficulty -->
+          <div class="flex items-center justify-between gap-2">
+            <button id="shrinePrevBtn" type="button" aria-label="Santuario anterior" class="w-9 h-9 rounded-xl border flex items-center justify-center text-lg font-black transition-all shrink-0 ${
+              prevUnlocked
+                ? 'bg-slate-900/90 border-white/15 hover:border-amber-400/70 text-amber-200 active:scale-90 cursor-pointer'
+                : 'bg-slate-900/40 border-white/5 text-slate-600 cursor-not-allowed'
+            }">‹</button>
+
+            <div class="flex flex-col items-center text-center min-w-0 flex-1">
+              <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                <h3 class="font-black text-base sm:text-lg leading-tight text-amber-50 truncate">${sh.roman}. ${sh.name}${rec.cleared ? ' ✓' : ''}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${sh.badgeCls}">${sh.difficulty}</span>
               </div>
-              <div class="text-[11px] text-slate-300 leading-snug">
-                <strong class="text-amber-200">Jefe:</strong> ${sh.bossName} • <strong class="text-amber-300">🪙 x${sh.coinMult}</strong>
-              </div>
-              <p class="text-[10px] text-amber-200/90 leading-snug"><strong>Reto:</strong> ${sh.mechanic}</p>
-              <p class="text-[10px] text-slate-300 leading-snug"><strong>Rasgo Jefe:</strong> ${sh.bossTrait}</p>
-              <p class="text-[10px] text-slate-400 leading-snug">🎵 ${sh.musicName} • ${sh.weatherName}</p>
-              <div class="mt-0.5 px-2 py-1 rounded-lg bg-black/55 border border-white/10 flex items-center justify-between gap-1">
-                <span class="text-[11px] font-mono font-bold ${rec.highScore > 0 ? 'text-amber-300' : 'text-slate-400'}">
-                  🏆 ${rec.highScore > 0 ? `${fmtScore(rec.highScore)} pts` : '0 pts'}
-                </span>
-                ${rankHtml}
+              <div class="flex items-center gap-1.5 mt-1">
+                ${SANCTUARIES.map((dotSh) => {
+                  const isCur = dotSh.id === sh.id;
+                  const isUnl = profile.shrines[dotSh.id]?.unlocked;
+                  return `<span class="h-1.5 rounded-full transition-all ${isCur ? 'w-5 bg-amber-400' : isUnl ? 'w-2 bg-slate-500' : 'w-1.5 bg-slate-700'}"></span>`;
+                }).join('')}
               </div>
             </div>
-          `;
 
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          if (formingNow) {
-            btn.className = 'mt-1 w-full py-1.5 rounded-lg text-[10.5px] font-extrabold bg-amber-500/25 border border-amber-400/60 text-amber-300 animate-pulse cursor-wait';
-            btn.textContent = '✨ Formando camino sagrado...';
-          } else if (!visUnlocked) {
-            btn.className = 'mt-1 w-full py-1.5 rounded-lg text-[10.5px] font-extrabold bg-slate-800/80 border border-white/10 text-slate-400 cursor-not-allowed';
-            btn.textContent = prevSh ? `🔒 Vence a ${prevSh.bossName.split(' ')[0]} ${prevSh.bossName.split(' ')[1] || ''}` : '🔒 Bloqueado';
-          } else if (selected) {
-            btn.className = 'mt-1 w-full py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 cursor-pointer';
-            btn.textContent = rec.cleared ? '✓ Activo • Rejugar por récord' : '✓ Santuario seleccionado';
-          } else {
-            btn.className = 'mt-1 w-full py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-800 border border-amber-400/40 text-amber-200 hover:bg-amber-500/20 cursor-pointer';
-            btn.textContent = rec.cleared ? '↩ Volver para superar récord' : 'Seleccionar Santuario';
-          }
-          if (visUnlocked) btn.addEventListener('click', () => selectShrine(sh.id));
-          card.appendChild(btn);
-          shrineCardsGrid.appendChild(card);
-        });
+            <button id="shrineNextBtn" type="button" aria-label="Siguiente santuario" class="w-9 h-9 rounded-xl border flex items-center justify-center text-lg font-black transition-all shrink-0 ${
+              nextSh
+                ? (nextUnlocked
+                    ? 'bg-slate-900/90 border-white/15 hover:border-amber-400/70 text-amber-200 active:scale-90 cursor-pointer'
+                    : 'bg-slate-900/60 border-white/10 text-slate-500 active:scale-90 cursor-pointer')
+                : 'bg-slate-900/40 border-white/5 text-slate-600 cursor-not-allowed'
+            }">${nextSh && !nextUnlocked ? '🔒' : '›'}</button>
+          </div>
+
+          <!-- Compact Visual Info Tiles (Boss + Best Score) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jefe del Santuario</div>
+                <div class="text-xs sm:text-sm font-extrabold text-amber-100 truncate">👑 ${sh.bossName}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono font-black text-xs shrink-0">🪙 x${sh.coinMult}</span>
+            </div>
+
+            <div class="px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Mejor Récord</div>
+                <div class="text-xs sm:text-sm font-mono font-black ${rec.highScore > 0 ? 'text-amber-300' : 'text-slate-400'}">
+                  🏆 ${rec.highScore > 0 ? `${fmtScore(rec.highScore)} pts` : '0 pts'}
+                </div>
+              </div>
+              ${rankHtml}
+            </div>
+          </div>
+
+          <!-- Compact Feature Chips -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-200">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">🔔 5 Campanas</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">⚔️ 2 Mini-Jefes</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 truncate max-w-full">🎵 ${sh.musicName}</span>
+          </div>
+
+          <!-- Collapsible Challenge Details (Zero info lost, zero visual clutter!) -->
+          <div class="border-t border-white/10 pt-2">
+            <button id="shrineDetailsToggle" type="button" class="w-full flex items-center justify-between text-[11px] font-extrabold text-amber-300/90 hover:text-amber-200 cursor-pointer py-0.5">
+              <span>${shrineDetailsOpen ? 'Ocultar detalles del reto' : 'Ver detalles del reto'}</span>
+              <span class="transition-transform duration-200 ${shrineDetailsOpen ? 'rotate-180' : ''}">▾</span>
+            </button>
+            <div id="shrineDetailsBody" class="${shrineDetailsOpen ? 'hub-panel-in flex' : 'is-hidden'} flex-col gap-1.5 mt-2 pt-2 border-t border-white/5 text-[11px] leading-relaxed text-slate-300">
+              <div><strong class="text-amber-200">Reto:</strong> ${sh.mechanic}</div>
+              <div><strong class="text-rose-300">Rasgo del Jefe:</strong> ${sh.bossTrait}</div>
+              <div><strong class="text-teal-300">Ambiente:</strong> ${sh.weatherName}</div>
+            </div>
+          </div>
+        `;
+
+        shrineCardsGrid.appendChild(card);
+
+        const prevBtn = card.querySelector('#shrinePrevBtn');
+        const nextBtn = card.querySelector('#shrineNextBtn');
+        const detailsBtn = card.querySelector('#shrineDetailsToggle');
+        if (prevBtn && prevSh) {
+          prevBtn.addEventListener('click', () => selectShrine(prevSh.id, -1));
+        }
+        if (nextBtn && nextSh) {
+          nextBtn.addEventListener('click', () => selectShrine(nextSh.id, 1));
+        }
+        if (detailsBtn) {
+          detailsBtn.addEventListener('click', () => {
+            shrineDetailsOpen = !shrineDetailsOpen;
+            audio.unlock();
+            audio.sfx(shrineDetailsOpen ? 540 : 420, shrineDetailsOpen ? 680 : 340, 0.06, 'sine', 0.06);
+            renderMapTab(false);
+          });
+        }
+
         drawRouteMap(previewClock);
       }
 
@@ -3101,22 +3487,52 @@
       resizeWardrobeCanvas();
       resizeCanvas();
 
-      // Hub Tab Navigation
-      function setHubTab(tab) {
+      // Hub Tab Navigation (Sliding Golden Pill + Icon Pop + Panel Transition)
+      const HUB_TAB_ORDER = ['map', 'guardians', 'wardrobe', 'jukebox'];
+      function setHubTab(tab, fromUser = false) {
+        const changed = activeHubTab !== tab;
         activeHubTab = tab;
         previewGear = null;
         if (tab !== 'jukebox') previewTrackId = null;
-        document.querySelectorAll('.hub-panel').forEach((p) => p.classList.add('is-hidden'));
+
+        document.querySelectorAll('.hub-panel').forEach((p) => {
+          p.classList.add('is-hidden');
+          p.classList.remove('hub-panel-in');
+        });
         const panel = document.getElementById(`tab-${tab}`);
-        if (panel) panel.classList.remove('is-hidden');
+        if (panel) {
+          panel.classList.remove('is-hidden');
+          void panel.offsetWidth;
+          panel.classList.add('hub-panel-in');
+        }
+
+        const tabIdx = Math.max(0, HUB_TAB_ORDER.indexOf(tab));
+        if (hubTabSlider) {
+          hubTabSlider.style.transform = `translateX(${tabIdx * 100}%)`;
+        }
         document.querySelectorAll('.hub-tab').forEach((b) => {
           const on = b.dataset.hubTab === tab;
-          b.className = `hub-tab px-2.5 py-1.5 rounded-md cursor-pointer transition-colors ${
-            on ? 'bg-amber-500 text-slate-950 font-extrabold' : 'text-slate-300 hover:text-amber-200'
+          b.className = `hub-tab relative z-10 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors ${
+            on ? 'text-slate-950' : 'text-slate-300 hover:text-amber-200'
           }`;
+          const ico = b.querySelector('.tab-ico');
+          if (ico) {
+            ico.classList.remove('tab-icon-pop');
+            if (on && fromUser) {
+              void ico.offsetWidth;
+              ico.classList.add('tab-icon-pop');
+            }
+          }
         });
+
+        if (fromUser && changed) {
+          audio.unlock();
+          audio.sfx(460 + tabIdx * 65, 620 + tabIdx * 70, 0.065, 'triangle', 0.075);
+          haptic(8);
+        }
+
         if (tab === 'map') {
-          renderMapTab();
+          renderMapTab(false);
           requestAnimationFrame(() => resizeRouteMapCanvas());
         } else if (tab === 'guardians') renderGuardiansTab();
         else if (tab === 'wardrobe') {
@@ -3124,7 +3540,7 @@
           renderWardrobeTab();
         } else if (tab === 'jukebox') renderJukeboxTab();
       }
-      document.querySelectorAll('.hub-tab').forEach((b) => b.addEventListener('click', () => setHubTab(b.dataset.hubTab)));
+      document.querySelectorAll('.hub-tab').forEach((b) => b.addEventListener('click', () => setHubTab(b.dataset.hubTab, true)));
 
       function renderGuardiansTab() {
         charGrid.innerHTML = '';
@@ -3132,11 +3548,12 @@
           const unlocked = profile.unlockedChars.includes(ch.id);
           const selected = profile.selectedChar === ch.id;
           const canAfford = profile.coins >= ch.cost;
+          const popCls = lastSelectedCharAnim === ch.id ? 'select-spring' : '';
 
           const card = document.createElement('div');
-          card.className = `card-hover p-3 rounded-xl border flex flex-col items-center text-center gap-1.5 text-amber-50 ${
+          card.className = `card-hover ${popCls} p-3 rounded-2xl border flex flex-col items-center text-center gap-1.5 text-amber-50 transition-all ${
             selected
-              ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/50'
+              ? 'border-amber-400 bg-gradient-to-b from-amber-950/35 to-slate-900/95 ring-1 ring-amber-400/50 shadow-[0_0_24px_rgba(245,158,11,0.2)]'
               : 'border-white/15 bg-slate-900/80'
           }`;
 
@@ -3162,31 +3579,44 @@
           const actionBtn = document.createElement('button');
           actionBtn.type = 'button';
           if (unlocked) {
-            actionBtn.className = `mt-2 w-full py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${
-              selected ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
+            actionBtn.className = `mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition-transform active:scale-95 ${
+              selected ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
             }`;
             actionBtn.textContent = selected ? '✓ Seleccionado' : 'Elegir guardián';
             actionBtn.addEventListener('click', () => {
+              audio.unlock();
               profile.selectedChar = ch.id;
+              lastSelectedCharAnim = ch.id;
               saveProfile();
+              audio.sfx(523.25, 783.99, 0.09, 'triangle', 0.09);
+              haptic(10);
               refreshHeaderStats();
               renderGuardiansTab();
             });
           } else {
-            actionBtn.className = `mt-2 w-full py-1.5 rounded-lg text-xs font-extrabold ${
+            actionBtn.className = `mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold transition-transform active:scale-95 ${
               canAfford
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
                 : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-75 cursor-not-allowed'
             }`;
             actionBtn.textContent = canAfford ? `Desbloquear (🪙 ${ch.cost})` : `Necesitas 🪙 ${ch.cost}`;
             actionBtn.addEventListener('click', () => {
-              if (profile.coins < ch.cost) return;
+              if (profile.coins < ch.cost) {
+                audio.unlock();
+                audio.sfx(185, 120, 0.1, 'square', 0.07);
+                card.classList.remove('lock-shake');
+                void card.offsetWidth;
+                card.classList.add('lock-shake');
+                return;
+              }
               audio.unlock();
               profile.coins -= ch.cost;
               profile.unlockedChars.push(ch.id);
               profile.selectedChar = ch.id;
+              lastSelectedCharAnim = ch.id;
               saveProfile();
               audio.playBuy();
+              haptic([15, 25, 20]);
               refreshHeaderStats();
               renderGuardiansTab();
             });
@@ -3197,6 +3627,7 @@
           card.appendChild(actionBtn);
           charGrid.appendChild(card);
         });
+        lastSelectedCharAnim = null;
       }
 
       function getRarityBadgeHtml(tier) {
@@ -3217,8 +3648,8 @@
         wardrobeCharMeta.textContent = `Editando a ${ch.name} (${ch.species})`;
         document.querySelectorAll('.slot-btn').forEach((b) => {
           const on = b.dataset.slot === activeWardrobeSlot;
-          b.className = `slot-btn px-2.5 py-1 rounded-md border text-xs font-bold cursor-pointer ${
-            on ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-900 border-white/15 text-slate-300 hover:border-amber-400'
+          b.className = `slot-btn py-1.5 rounded-lg border text-[11px] sm:text-xs font-extrabold cursor-pointer transition-all active:scale-95 ${
+            on ? 'bg-amber-500 text-slate-950 border-amber-400 shadow' : 'bg-slate-900 border-white/15 text-slate-300 hover:border-amber-400'
           }`;
         });
 
@@ -3227,8 +3658,9 @@
           const owned = profile.unlockedItems.includes(it.id);
           const equipped = profile.equipped[it.slot] === it.id;
           const canAfford = profile.coins >= it.cost;
+          const popCls = lastEquippedItemAnim === it.id ? 'select-spring' : '';
           const tierBorder = equipped
-            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/40'
+            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_18px_rgba(245,158,11,0.18)]'
             : it.tier === 'MÍTICO'
               ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
               : it.tier === 'LEGENDARIO'
@@ -3238,7 +3670,7 @@
                   : 'border-white/15 bg-slate-900/80';
 
           const card = document.createElement('div');
-          card.className = `p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 cursor-pointer ${tierBorder}`;
+          card.className = `${popCls} p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 cursor-pointer transition-all ${tierBorder}`;
           card.innerHTML = `
             <div class="flex items-start justify-between gap-1.5">
               <div class="flex flex-wrap items-center gap-1 min-w-0">
@@ -3261,6 +3693,7 @@
           card.addEventListener('click', (ev) => {
             if (ev.target && ev.target.tagName === 'BUTTON') return;
             showLivePreview();
+            spawnWardrobeSparkles(it.tier);
           });
           card.addEventListener('mouseleave', () => {
             previewGear = null;
@@ -3270,32 +3703,42 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           if (owned) {
-            btn.className = `mt-1 w-full py-1 rounded-md text-xs font-extrabold cursor-pointer ${
+            btn.className = `mt-1 w-full py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-transform active:scale-95 ${
               equipped ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
             }`;
             btn.textContent = equipped ? '✓ Equipado' : 'Equipar';
             btn.addEventListener('click', () => {
               audio.unlock();
               profile.equipped[it.slot] = it.id;
+              lastEquippedItemAnim = it.id;
               saveProfile();
-              audio.sfx(520, 740, 0.08, 'sine', 0.09);
+              spawnWardrobeSparkles(it.tier);
+              audio.sfx(520, 780, 0.085, 'sine', 0.09);
+              haptic(10);
               renderWardrobeTab();
             });
           } else {
-            btn.className = `mt-1 w-full py-1 rounded-md text-xs font-extrabold ${
+            btn.className = `mt-1 w-full py-1 rounded-lg text-xs font-extrabold transition-transform active:scale-95 ${
               canAfford
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
                 : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-85 cursor-pointer'
             }`;
-            btn.textContent = canAfford ? `Comprar y equipar (🪙 ${fmtScore(it.cost)})` : `Faltan 🪙 ${fmtScore(it.cost - profile.coins)} • Toca para probar`;
+            btn.textContent = canAfford ? `Comprar y equipar (🪙 ${fmtScore(it.cost)})` : `Faltan 🪙 ${fmtScore(it.cost - profile.coins)} • Probar`;
             btn.addEventListener('click', () => {
-              if (profile.coins < it.cost) { showLivePreview(); return; }
+              if (profile.coins < it.cost) {
+                showLivePreview();
+                spawnWardrobeSparkles(it.tier);
+                return;
+              }
               audio.unlock();
               profile.coins -= it.cost;
               profile.unlockedItems.push(it.id);
               profile.equipped[it.slot] = it.id;
+              lastEquippedItemAnim = it.id;
               saveProfile();
+              spawnWardrobeSparkles(it.tier);
               audio.playBuy();
+              haptic([12, 20, 18]);
               refreshHeaderStats();
               renderWardrobeTab();
             });
@@ -3304,10 +3747,14 @@
           card.appendChild(btn);
           wardrobeGrid.appendChild(card);
         });
+        lastEquippedItemAnim = null;
       }
       document.querySelectorAll('.slot-btn').forEach((b) => {
         b.addEventListener('click', () => {
           activeWardrobeSlot = b.dataset.slot;
+          audio.unlock();
+          audio.sfx(520, 660, 0.055, 'triangle', 0.06);
+          haptic(8);
           renderWardrobeTab();
         });
       });
@@ -3316,26 +3763,34 @@
         jukeboxGrid.innerHTML = '';
         const isAuto = profile.selectedTrack === 'auto_sanctuary';
         const shNow = getSanctuaryById(profile.selectedShrine);
+        const autoPopCls = lastSelectedTrackAnim === 'auto_sanctuary' ? 'select-spring' : '';
         const autoCard = document.createElement('div');
-        autoCard.className = `p-3 rounded-xl border flex flex-col justify-between gap-2 text-amber-50 sm:col-span-2 ${
-          isAuto ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/50' : 'border-white/15 bg-slate-900/80'
+        autoCard.className = `${autoPopCls} p-3 rounded-2xl border flex flex-col justify-between gap-2 text-amber-50 sm:col-span-2 transition-all ${
+          isAuto ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/50 shadow-[0_0_20px_rgba(245,158,11,0.16)]' : 'border-white/15 bg-slate-900/80'
         }`;
         autoCard.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="font-extrabold text-sm text-amber-300">🎵 Música Exclusiva por Santuario (Automática)</div>
-            <span class="text-xs font-mono text-teal-300">Activa: ${shNow.musicName}</span>
+            <div class="font-extrabold text-sm text-amber-300 flex items-center gap-2">
+              <span>🎵 Música Exclusiva por Santuario</span>
+              ${isAuto ? '<span class="eq-bars text-amber-300"><span></span><span></span><span></span></span>' : ''}
+            </div>
+            <span class="text-xs font-mono text-teal-300 shrink-0">${shNow.shortName}</span>
           </div>
-          <p class="text-xs text-slate-300">Cada Santuario reproduce su propia banda sonora exclusiva y tema de Jefe (Otoñal • Bambú • Lunar).</p>
+          <p class="text-xs text-slate-300">Cada Santuario reproduce su propia banda sonora exclusiva y tema de Jefe.</p>
         `;
         const autoBtn = document.createElement('button');
         autoBtn.type = 'button';
-        autoBtn.className = `w-full py-1.5 rounded-md text-xs font-extrabold cursor-pointer ${
+        autoBtn.className = `w-full py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition-transform active:scale-95 ${
           isAuto ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
         }`;
-        autoBtn.textContent = isAuto ? '✓ Modo Exclusivo por Santuario Activo' : 'Activar Música Exclusiva por Santuario';
+        autoBtn.textContent = isAuto ? '✓ Modo Automático Activo' : 'Activar Música por Santuario';
         autoBtn.addEventListener('click', () => {
+          audio.unlock();
           profile.selectedTrack = 'auto_sanctuary';
+          lastSelectedTrackAnim = 'auto_sanctuary';
           saveProfile();
+          audio.sfx(587.33, 880, 0.09, 'triangle', 0.08);
+          haptic(10);
           refreshHeaderStats();
           renderJukeboxTab();
         });
@@ -3347,23 +3802,31 @@
           const equipped = profile.selectedTrack === tr.id;
           const isPreviewing = previewTrackId === tr.id;
           const canAfford = profile.coins >= tr.cost;
+          const popCls = lastSelectedTrackAnim === tr.id ? 'select-spring' : '';
           const tierBorder = equipped
-            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/40'
-            : tr.tier === 'MÍTICO'
-              ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
-              : tr.tier === 'LEGENDARIO'
-                ? 'border-amber-400/45 bg-slate-900/88'
-                : tr.tier === 'ÉPICO'
-                  ? 'border-purple-400/40 bg-slate-900/85'
-                  : 'border-white/15 bg-slate-900/80';
+            ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
+            : isPreviewing
+              ? 'border-teal-400/80 bg-slate-900/95 ring-1 ring-teal-400/40'
+              : tr.tier === 'MÍTICO'
+                ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
+                : tr.tier === 'LEGENDARIO'
+                  ? 'border-amber-400/45 bg-slate-900/88'
+                  : tr.tier === 'ÉPICO'
+                    ? 'border-purple-400/40 bg-slate-900/85'
+                    : 'border-white/15 bg-slate-900/80';
+
+          const eqHtml = (isPreviewing || equipped)
+            ? `<span class="eq-bars ${isPreviewing ? 'text-teal-300' : 'text-amber-300'} ml-0.5"><span></span><span></span><span></span></span>`
+            : '';
 
           const card = document.createElement('div');
-          card.className = `p-3 rounded-xl border flex flex-col justify-between gap-2 text-amber-50 ${tierBorder}`;
+          card.className = `${popCls} p-3 rounded-2xl border flex flex-col justify-between gap-2 text-amber-50 transition-all ${tierBorder}`;
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div class="font-extrabold text-xs sm:text-sm flex flex-wrap items-center gap-1.5 text-amber-50">
                 <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:${tr.color}"></span>
                 <span>${tr.name}</span>
+                ${eqHtml}
                 ${getRarityBadgeHtml(tr.tier)}
               </div>
               <span class="text-xs font-mono text-amber-300 shrink-0">${tr.bpm} BPM</span>
@@ -3376,7 +3839,7 @@
 
           const prevBtn = document.createElement('button');
           prevBtn.type = 'button';
-          prevBtn.className = `px-2.5 py-1.5 rounded-md text-xs font-bold border cursor-pointer ${
+          prevBtn.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-transform active:scale-95 ${
             isPreviewing ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-800 border-white/15 text-amber-100 hover:border-teal-400'
           }`;
           prevBtn.textContent = isPreviewing ? '⏹ Detener' : '▶ Escuchar';
@@ -3390,24 +3853,29 @@
               audio.step16 = 0;
               previewStepAccum = 0;
             }
+            haptic(8);
             renderJukeboxTab();
           });
 
           const buyBtn = document.createElement('button');
           buyBtn.type = 'button';
           if (owned) {
-            buyBtn.className = `flex-1 py-1.5 rounded-md text-xs font-extrabold cursor-pointer ${
+            buyBtn.className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition-transform active:scale-95 ${
               equipped ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 border border-white/15 text-amber-100 hover:border-amber-400'
             }`;
             buyBtn.textContent = equipped ? '✓ Pista Activa' : 'Usar en partida';
             buyBtn.addEventListener('click', () => {
+              audio.unlock();
               profile.selectedTrack = tr.id;
+              lastSelectedTrackAnim = tr.id;
               saveProfile();
+              audio.sfx(587.33, 880, 0.09, 'triangle', 0.08);
+              haptic(10);
               refreshHeaderStats();
               renderJukeboxTab();
             });
           } else {
-            buyBtn.className = `flex-1 py-1.5 rounded-md text-xs font-extrabold ${
+            buyBtn.className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition-transform active:scale-95 ${
               canAfford
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'
                 : 'bg-slate-800/80 border border-white/10 text-slate-400 opacity-85 cursor-not-allowed'
@@ -3416,13 +3884,22 @@
               ? `Comprar (🪙 ${fmtScore(tr.cost)})`
               : `🪙 ${fmtScore(tr.cost)} (Faltan ${fmtScore(tr.cost - profile.coins)})`;
             buyBtn.addEventListener('click', () => {
-              if (profile.coins < tr.cost) return;
+              if (profile.coins < tr.cost) {
+                audio.unlock();
+                audio.sfx(185, 120, 0.1, 'square', 0.07);
+                card.classList.remove('lock-shake');
+                void card.offsetWidth;
+                card.classList.add('lock-shake');
+                return;
+              }
               audio.unlock();
               profile.coins -= tr.cost;
               profile.unlockedTracks.push(tr.id);
               profile.selectedTrack = tr.id;
+              lastSelectedTrackAnim = tr.id;
               saveProfile();
               audio.playBuy();
+              haptic([15, 25, 20]);
               refreshHeaderStats();
               renderJukeboxTab();
             });
@@ -3433,6 +3910,7 @@
           card.appendChild(row);
           jukeboxGrid.appendChild(card);
         });
+        lastSelectedTrackAnim = null;
       }
 
       // ============================================================
@@ -5548,10 +6026,30 @@
           if (activeHubTab === 'map') {
             drawRouteMap(previewClock);
           } else if (activeHubTab === 'wardrobe') {
-            wCtx.clearRect(0, 0, wardrobeCanvas.width, wardrobeCanvas.height);
+            wCtx.clearRect(0, 0, 180, 156);
+            if (wardrobeFx.ring > 0) {
+              const p = 1 - wardrobeFx.ring;
+              wCtx.save();
+              wCtx.globalAlpha = wardrobeFx.ring * 0.85;
+              wCtx.strokeStyle = wardrobeFx.ringColor;
+              wCtx.lineWidth = 3 * wardrobeFx.ring + 1;
+              wCtx.beginPath();
+              wCtx.arc(90, 92, 22 + p * 58, 0, Math.PI * 2);
+              wCtx.stroke();
+              wCtx.restore();
+            }
             const ch = getCharById(profile.selectedChar);
-            const bop = Math.abs(Math.sin(previewClock * 6.5)) * 0.45;
-            drawFurryCharacter(wCtx, ch, 90, 96, false, previewClock, bop, false, 1.85, previewGear || profile.equipped);
+            const bop = Math.abs(Math.sin(previewClock * 6.5)) * 0.45 + wardrobeFx.ring * 0.35;
+            drawFurryCharacter(wCtx, ch, 90, 96, false, previewClock, bop, false, 1.85 + wardrobeFx.ring * 0.14, previewGear || profile.equipped);
+            wardrobeFx.sparks.forEach((sp) => {
+              wCtx.save();
+              wCtx.globalAlpha = sp.life;
+              wCtx.fillStyle = sp.col;
+              wCtx.beginPath();
+              wCtx.arc(sp.x, sp.y, 2.8 * sp.life + 0.8, 0, Math.PI * 2);
+              wCtx.fill();
+              wCtx.restore();
+            });
           }
           return;
         }
