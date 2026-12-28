@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.7</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.8</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -81,15 +81,16 @@
       padding-right: max(0.85rem, calc(env(safe-area-inset-right, 0px) + 0.5rem));
     }
     #hudBar {
-      padding-top: max(0.45rem, calc(env(safe-area-inset-top, 0px) + 0.35rem)) !important;
-      padding-left: max(0.7rem, calc(env(safe-area-inset-left, 0px) + 0.35rem)) !important;
-      padding-right: max(0.7rem, calc(env(safe-area-inset-right, 0px) + 0.35rem)) !important;
+      padding-top: max(0.35rem, calc(env(safe-area-inset-top, 0px) + 0.2rem)) !important;
+      padding-left: max(0.6rem, calc(env(safe-area-inset-left, 0px) + 0.3rem)) !important;
+      padding-right: max(0.6rem, calc(env(safe-area-inset-right, 0px) + 0.3rem)) !important;
+      padding-bottom: 0.7rem !important;
     }
     #casinoSlot,
     #bossHud {
-      top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 84px)) !important;
+      top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 76px)) !important;
     }
-    /* iOS Standalone PWA: full physical screen height & portrait status-bar + home-bar clearance */
+    /* iOS Standalone PWA: exact visible WebView height & slim portrait status-bar clearance */
     html.is-standalone .hide-in-standalone {
       display: none !important;
     }
@@ -97,17 +98,16 @@
       html.is-standalone #titleOverlay,
       html.is-standalone #introOverlay,
       html.is-standalone #menuOverlay {
-        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 20px)) !important;
-        padding-bottom: max(36px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important;
+        padding-top: max(54px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+        padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
       }
-      html.is-standalone #hudBar,
-      html.is-standalone #pauseOverlay,
-      html.is-standalone #gameOverOverlay {
-        padding-top: max(76px, calc(env(safe-area-inset-top, 0px) + 28px)) !important;
+      html.is-standalone #hudBar {
+        padding-top: max(48px, calc(env(safe-area-inset-top, 0px) + 4px)) !important;
       }
       html.is-standalone #pauseOverlay,
       html.is-standalone #gameOverOverlay {
-        padding-bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
+        padding-top: max(58px, calc(env(safe-area-inset-top, 0px) + 12px)) !important;
+        padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
       }
     }
     #menuOverlay, #pauseOverlay, #gameOverOverlay {
@@ -357,7 +357,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.7</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.8</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -414,7 +414,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.7</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.8</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -504,63 +504,74 @@
         </div>
       </div>
 
-      <!-- LIVE GAMEPLAY HUD OVERLAY (Compact dual-orientation layout with inline touch Pause!) -->
-      <div id="hudBar" class="is-hidden absolute top-0 inset-x-0 z-10 px-2.5 sm:px-3 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-slate-950/85 backdrop-blur-sm text-amber-50 text-[10.5px] sm:text-xs pointer-events-none border-b border-amber-500/20">
-        <!-- Left: Fighter HP, XP, Shield & Run Coins -->
+      <!-- LIVE GAMEPLAY HUD OVERLAY (Ultra-compact gradient HUD + crisp colored SVG icons v0.9.8) -->
+      <div id="hudBar" class="is-hidden absolute top-0 inset-x-0 z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 bg-gradient-to-b from-slate-950/92 via-slate-950/75 to-transparent text-amber-50 text-[10px] sm:text-xs pointer-events-none">
+        <!-- Left: Fighter HP, XP, SVG Shield & SVG Run Coins -->
         <div class="flex items-center gap-2 min-w-0 order-1">
-          <div class="flex flex-col gap-0.5 w-24 sm:w-36">
-            <div class="flex justify-between font-bold text-[10.5px] sm:text-xs">
-              <span id="hudName">Kira</span>
-              <span id="hudHpText" class="font-mono tabular-nums">155/155</span>
+          <div class="flex flex-col gap-0.5 w-[88px] sm:w-32">
+            <div class="flex justify-between font-extrabold text-[10px] sm:text-xs leading-none">
+              <span id="hudName" class="drop-shadow">Kira</span>
+              <span id="hudHpText" class="font-mono tabular-nums text-rose-200">155/155</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div id="hudHpBar" class="h-full bg-rose-500 transition-all duration-100" style="width:100%"></div>
+            <div class="w-full h-1.5 sm:h-2 rounded-full bg-slate-900/90 border border-white/10 overflow-hidden">
+              <div id="hudHpBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-100" style="width:100%"></div>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="w-full h-1 sm:h-1.5 rounded-full bg-slate-900/90 overflow-hidden">
               <div id="hudXpBar" class="h-full bg-teal-400 transition-all duration-100" style="width:0%"></div>
             </div>
           </div>
-          <div class="flex flex-col items-start leading-tight text-[10px] sm:text-[11px]">
-            <span id="hudLevel" class="font-extrabold text-teal-300 font-mono">NVL 1</span>
-            <span id="hudShield" class="text-sky-300 font-mono font-bold">🛡️ LISTO</span>
-            <span id="hudRunCoins" class="text-amber-300 font-mono font-bold">🪙 +0</span>
+          <div class="flex flex-col items-start gap-0.5 leading-none text-[9.5px] sm:text-[11px]">
+            <span id="hudLevel" class="font-black text-teal-300 font-mono">NVL 1</span>
+            <span id="hudShield" class="inline-flex items-center gap-1 text-sky-300 font-mono font-extrabold">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.6V11.8C4.5 16.9 7.7 21.1 12 22.5C16.3 21.1 19.5 16.9 19.5 11.8V5.6L12 2.5Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.6"/></svg>
+              <span id="hudShieldText">LISTO</span>
+            </span>
+            <span id="hudRunCoins" class="inline-flex items-center gap-1 text-amber-300 font-mono font-extrabold">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.5" stroke="#b45309" stroke-width="1.5"/></svg>
+              <span id="hudRunCoinsVal">+0</span>
+            </span>
           </div>
         </div>
 
-        <!-- Center: Main Objective — Sanctuary Pulse & 5 Sacred Bells -->
-        <div class="flex flex-col items-center gap-0.5 w-full sm:w-auto sm:min-w-[220px] order-3 sm:order-2">
-          <div class="flex items-center gap-1.5 text-[10.5px] sm:text-xs font-extrabold">
-            <span id="hudObjectiveLabel" class="text-amber-300 tracking-wide truncate max-w-[175px] sm:max-w-none">I. SANTUARIO OTOÑAL</span>
-            <span id="hudActBadge" class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[9px] font-black">ACTO I</span>
-            <span id="hudPulsePct" class="font-mono text-amber-100">0%</span>
+        <!-- Center / Slim Row 2 on Mobile: Compact Act + Pulse Bar + 5 Bells INLINE -->
+        <div class="flex items-center justify-between sm:justify-center gap-1.5 w-full sm:w-auto sm:min-w-[270px] order-3 sm:order-2 bg-slate-950/55 sm:bg-transparent px-2 py-0.5 sm:p-0 rounded-full border border-white/10 sm:border-0">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="hudObjectiveLabel" class="hidden sm:inline text-amber-300 font-extrabold tracking-wide">I. SANTUARIO OTOÑAL</span>
+            <span id="hudActBadge" class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[9px] font-black whitespace-nowrap">ACTO I</span>
+            <span id="hudPulsePct" class="font-mono font-black text-[10px] text-amber-100 tabular-nums">0%</span>
           </div>
-          <div class="relative w-full max-w-[260px] h-1.5 sm:h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div class="relative flex-1 min-w-[54px] max-w-[115px] sm:max-w-[140px] h-1.5 rounded-full bg-slate-800/90 overflow-hidden">
             <div id="hudPulseBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-150" style="width:0%"></div>
           </div>
-          <div class="flex items-center gap-2 text-[10px] sm:text-[11px]">
-            <span id="bell1" class="opacity-40 transition-opacity">🔔I</span>
-            <span id="bell2" class="opacity-40 transition-opacity">🔔II</span>
-            <span id="bell3" class="opacity-40 transition-opacity">🔔III</span>
-            <span id="bell4" class="opacity-40 transition-opacity">🔔IV</span>
-            <span id="bell5" class="opacity-40 transition-opacity">🔔V</span>
+          <div class="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10.5px] font-bold shrink-0">
+            <span id="bell1" class="opacity-35 transition-opacity">🔔I</span>
+            <span id="bell2" class="opacity-35 transition-opacity">🔔II</span>
+            <span id="bell3" class="opacity-35 transition-opacity">🔔III</span>
+            <span id="bell4" class="opacity-35 transition-opacity">🔔IV</span>
+            <span id="bell5" class="opacity-35 transition-opacity">🔔V</span>
           </div>
         </div>
 
-        <!-- Right: Timer, Live Score, KOs, Groove, Fever, Curse & Touch Pause -->
-        <div class="flex items-center gap-2 order-2 sm:order-3">
+        <!-- Right: SVG Score, Timer, Groove, Fever/Curse, KOs & Touch Pause -->
+        <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
           <div class="text-right leading-tight">
             <div class="flex items-center justify-end gap-1.5">
-              <span id="hudScore" class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-black text-[10px] sm:text-[11px] tabular-nums">⭐ 0</span>
-              <div id="hudTimer" class="text-sm sm:text-lg font-black font-mono tabular-nums leading-none">00:00</div>
+              <span id="hudScore" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/45 text-amber-300 font-mono font-black text-[10px] sm:text-[11px] tabular-nums">
+                <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" aria-hidden="true"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+                <span id="hudScoreVal">0</span>
+              </span>
+              <div id="hudTimer" class="text-xs sm:text-base font-black font-mono tabular-nums leading-none">00:00</div>
             </div>
-            <div id="hudGroove" class="text-[10.5px] sm:text-xs font-extrabold text-amber-400 tracking-wide">GROOVE x1</div>
+            <div class="flex items-center justify-end gap-1.5 mt-0.5">
+              <span id="hudGroove" class="text-[9.5px] sm:text-[11px] font-extrabold text-amber-400 tracking-wide">GROOVE x1</span>
+              <span id="hudKills" class="text-slate-300 font-mono text-[9.5px]">0 KOs</span>
+            </div>
             <div class="flex items-center justify-end gap-1">
-              <span id="hudCurse" class="is-hidden px-1 py-0.5 rounded bg-rose-600/90 text-amber-100 font-black text-[9.5px]">💀 FRENESÍ</span>
-              <span id="hudFever" class="is-hidden px-1 py-0.5 rounded bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-[9.5px]">⚡ FEVER</span>
-              <span id="hudKills" class="text-slate-300 font-mono text-[10px]">0 KOs</span>
+              <span id="hudCurse" class="is-hidden px-1 py-0.5 rounded bg-rose-600/90 text-amber-100 font-black text-[9px]">💀 FRENESÍ</span>
+              <span id="hudFever" class="is-hidden px-1 py-0.5 rounded bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-[9px]">⚡ FEVER</span>
             </div>
           </div>
-          <button id="hudPauseBtn" type="button" title="Pausa [ESC]" class="pointer-events-auto w-9 h-9 rounded-lg bg-slate-900/90 active:scale-95 border border-amber-400/45 text-amber-200 font-black text-sm flex items-center justify-center shadow cursor-pointer">
+          <button id="hudPauseBtn" type="button" title="Pausa [ESC]" class="pointer-events-auto w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900/90 active:scale-95 border border-amber-400/50 text-amber-200 font-black text-xs sm:text-sm flex items-center justify-center shadow cursor-pointer">
             ⏸
           </button>
         </div>
@@ -619,8 +630,8 @@
       <!-- PLAYABLE CANVAS -->
       <canvas id="gameCanvas" tabindex="0"></canvas>
 
-      <!-- Ergonomic Multitouch Beat-Pulse Dash Pad (right thumb on mobile, quick click on desktop) -->
-      <button id="mobileDashBtn" type="button" style="bottom: max(1.6rem, calc(env(safe-area-inset-bottom, 0px) + 0.9rem)); right: max(0.85rem, env(safe-area-inset-right, 0px)); touch-action: none;" class="is-hidden absolute z-10 w-[78px] h-[78px] sm:w-auto sm:h-auto sm:px-5 sm:py-3 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 active:scale-95 border-2 border-yellow-200/80 text-slate-950 font-black text-[11px] sm:text-xs leading-tight shadow-xl cursor-pointer transition-transform flex flex-col items-center justify-center">
+      <!-- Ergonomic Multitouch Beat-Pulse Dash Pad (lifted comfortably inside visible viewport!) -->
+      <button id="mobileDashBtn" type="button" style="bottom: max(1.35rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem)); right: max(0.85rem, env(safe-area-inset-right, 0px)); touch-action: none;" class="is-hidden absolute z-10 w-[74px] h-[74px] sm:w-auto sm:h-auto sm:px-5 sm:py-3 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 active:scale-95 border-2 border-yellow-200/85 text-slate-950 font-black text-[11px] sm:text-xs leading-tight shadow-xl cursor-pointer transition-transform flex flex-col items-center justify-center">
         <span class="text-base sm:hidden leading-none">⚡</span>
         <span>DASH</span>
         <span class="hidden sm:inline"> AL RITMO</span>
@@ -2511,7 +2522,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.7';
+      const GAME_VERSION = 'v0.9.8';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2556,6 +2567,9 @@
       const hudActBadge = document.getElementById('hudActBadge');
       const hudCurse = document.getElementById('hudCurse');
       const hudScore = document.getElementById('hudScore');
+      const hudScoreVal = document.getElementById('hudScoreVal');
+      const hudShieldText = document.getElementById('hudShieldText');
+      const hudRunCoinsVal = document.getElementById('hudRunCoinsVal');
       const bossHud = document.getElementById('bossHud');
       const bossHudName = document.getElementById('bossHudName');
       const bossTraitBadge = document.getElementById('bossTraitBadge');
@@ -2590,6 +2604,7 @@
       let isLightTheme = document.documentElement.classList.contains('light');
       let viewW = 860;
       let viewH = 560;
+      let cachedSab = 0;
       let activeHubTab = 'map';
       let activeWardrobeSlot = 'head';
       let previewGear = null; // temporary hover/preview override in wardrobe
@@ -3425,21 +3440,16 @@
       }
       function syncViewportHeight() {
         const innerH = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 0);
-        if (isIosStandalone) {
-          let sat = 0;
-          try { sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0; } catch (_err) {}
-          const isPort = window.innerHeight >= window.innerWidth;
-          const scrAxis = window.screen
-            ? Math.round(isPort ? Math.max(window.screen.height, window.screen.width) : Math.min(window.screen.height, window.screen.width))
-            : 0;
-          // Fix iOS Standalone black-translucent ~47px bottom WebKit clip without overflowing non-translucent mode
-          if (sat >= 20 && scrAxis > innerH && (scrAxis - innerH) <= 84) {
-            document.documentElement.style.setProperty('--stage-h', `${scrAxis}px`);
-          } else {
-            document.documentElement.style.setProperty('--stage-h', '100%');
-          }
+        // Always clamp #gameStage to the actual visible WebView height so Beat Bar & Dash Pad NEVER get clipped on iOS Standalone!
+        if (innerH > 0) {
+          document.documentElement.style.setProperty('--stage-h', `${innerH}px`);
         } else {
           document.documentElement.style.setProperty('--stage-h', '100%');
+        }
+        try {
+          cachedSab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
+        } catch (_err) {
+          cachedSab = 0;
         }
         const activeTag = document.activeElement && document.activeElement.tagName;
         if (activeTag !== 'INPUT' && activeTag !== 'SELECT' && activeTag !== 'TEXTAREA') {
@@ -4585,6 +4595,38 @@
         return BIOMES[primaryId] || BIOMES[0];
       }
 
+      const LANTERN_GLOW_CACHE = {};
+      function getLanternGlowSprite(biomeId) {
+        if (LANTERN_GLOW_CACHE[biomeId]) return LANTERN_GLOW_CACHE[biomeId];
+        const size = 160;
+        const half = size / 2;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        const g = octx.createRadialGradient(half, half, 4, half, half, half);
+        if (biomeId === 1) {
+          g.addColorStop(0, 'rgba(94, 234, 212, 0.55)');
+          g.addColorStop(0.32, 'rgba(45, 212, 191, 0.24)');
+          g.addColorStop(0.68, 'rgba(20, 184, 166, 0.08)');
+          g.addColorStop(1, 'rgba(20, 184, 166, 0)');
+        } else if (biomeId === 2) {
+          g.addColorStop(0, 'rgba(199, 210, 254, 0.52)');
+          g.addColorStop(0.32, 'rgba(129, 140, 248, 0.24)');
+          g.addColorStop(0.68, 'rgba(99, 102, 241, 0.08)');
+          g.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        } else {
+          g.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
+          g.addColorStop(0.32, 'rgba(245, 158, 11, 0.22)');
+          g.addColorStop(0.68, 'rgba(234, 88, 12, 0.07)');
+          g.addColorStop(1, 'rgba(234, 88, 12, 0)');
+        }
+        octx.fillStyle = g;
+        octx.fillRect(0, 0, size, size);
+        LANTERN_GLOW_CACHE[biomeId] = off;
+        return off;
+      }
+
       function drawInfiniteChunk(cx, cy, time, beatBounce, bellsLit) {
         const qual = profile.settings.quality;
         const ox = cx * CHUNK_SIZE;
@@ -4686,16 +4728,18 @@
           }
         }
 
-        // 5. Pulsing Sanctuary-themed Lanterns (Tōrō / Jade Pagoda / Starlight Obelisk)
+        // 5. Pulsing Sanctuary-themed Lanterns (Pre-rendered soft radial glow sprites for 60 FPS mobile!)
         if (hash2D(cx, cy, 101) < 0.65) {
           const lx = ox + 48 + hash2D(cx, cy, 102) * (CHUNK_SIZE - 96);
           const ly = oy + 48 + hash2D(cx, cy, 103) * (CHUNK_SIZE - 96);
           ctx.save();
-          ctx.globalAlpha = 0.52 + bellsLit * 0.18;
           if (qual !== 'low') {
-            ctx.fillStyle = biome.glow;
-            ctx.beginPath(); ctx.arc(lx, ly, 56 + beatBounce * 10 + bellsLit * 8, 0, Math.PI * 2); ctx.fill();
+            const glowSpr = getLanternGlowSprite(biome.id);
+            const r = 64 + beatBounce * 11 + bellsLit * 8;
+            ctx.globalAlpha = Math.min(1, 0.56 + bellsLit * 0.14);
+            ctx.drawImage(glowSpr, lx - r, ly - r, r * 2, r * 2);
           }
+          ctx.globalAlpha = Math.min(1, 0.72 + bellsLit * 0.1);
           if (biome.id === 0) {
             // Amber Stone Tōrō Lantern
             ctx.fillStyle = '#44403c';
@@ -5698,12 +5742,13 @@
         e.hp -= dmg;
         e.flash = 0.08;
         audio.sfx(isCrit ? 760 : 280, isCrit ? 420 : 120, 0.055, isCrit ? 'square' : 'triangle', isCrit ? 0.06 : 0.04);
+        const onBeatHit = state.beatBounce > 0.32;
         addFloat(
           e.x + (Math.random() - 0.5) * 16,
           e.y - 16,
           stunnedVuln ? `⚡${dmg}!` : shieldedBoss ? `🔥${dmg}` : aegisProtected ? `🛡️${dmg}` : (isCrit ? `${dmg}!` : `${dmg}`),
-          stunnedVuln ? '#fde047' : shieldedBoss ? '#fb923c' : aegisProtected ? '#7dd3fc' : (isCrit ? '#fbbf24' : '#fef3c7'),
-          isCrit || stunnedVuln ? 16 : 13
+          stunnedVuln ? '#fde047' : shieldedBoss ? '#fb923c' : aegisProtected ? '#7dd3fc' : (isCrit || onBeatHit ? '#fde047' : '#fffbeb'),
+          isCrit || stunnedVuln ? 16 : (onBeatHit ? 14.5 : 13.5)
         );
 
         if (e.hp <= 0) {
@@ -6799,13 +6844,17 @@
         document.getElementById('hudHpBar').style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
         document.getElementById('hudXpBar').style.width = `${Math.min(100, (state.xp / state.xpNeed) * 100)}%`;
         document.getElementById('hudLevel').textContent = `NVL ${state.level}`;
-        hudShield.textContent = state.shieldReady
-          ? '🛡️ LISTO'
-          : state.shrine.shieldCd > 0 ? `🛡️ ${Math.ceil(state.shieldCd)}s` : '🛡️ MINI-JEFE';
-        hudShield.className = `font-mono font-bold ${state.shieldReady ? 'text-sky-300' : 'text-slate-400'}`;
+        if (hudShieldText) {
+          hudShieldText.textContent = state.shieldReady
+            ? 'LISTO'
+            : state.shrine.shieldCd > 0 ? `${Math.ceil(state.shieldCd)}s` : 'MINI-JEFE';
+        }
+        if (hudShield) {
+          hudShield.className = `inline-flex items-center gap-1 font-mono font-extrabold ${state.shieldReady ? 'text-sky-300' : 'text-slate-400 opacity-75'}`;
+        }
         document.getElementById('hudKills').textContent = `${state.kills} KOs`;
-        document.getElementById('hudRunCoins').textContent = `🪙 +${state.runCoins}`;
-        if (hudScore) hudScore.textContent = `⭐ ${fmtScore(state.score)}`;
+        if (hudRunCoinsVal) hudRunCoinsVal.textContent = `+${state.runCoins}`;
+        if (hudScoreVal) hudScoreVal.textContent = fmtScore(state.score);
         document.getElementById('hudTimer').textContent = fmtTime(state.elapsed);
         document.getElementById('hudGroove').textContent = inFever ? '🔥 FEVER x8' : `GROOVE x${state.groove}`;
         if (hudCurse) {
@@ -6917,18 +6966,6 @@
           ctx.lineTo(b.x - 13, b.y + 3 + bob);
           ctx.closePath();
           ctx.fill();
-
-          ctx.font = '800 12px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = '#0f1614';
-          const pct = Math.floor(b.progress * 100);
-          const lbl = b.inside
-            ? `🔔 CAMPANA ${ROMAN_BELLS[b.num]} • MANTÉN POSICIÓN (${pct}%)`
-            : `🔔 CAMPANA ${ROMAN_BELLS[b.num]} • ¡ENTRA AL CÍRCULO! (${pct}%)`;
-          ctx.strokeText(lbl, b.x, b.y - 42);
-          ctx.fillStyle = b.inside ? '#fde047' : '#fed7aa';
-          ctx.fillText(lbl, b.x, b.y - 42);
           ctx.restore();
         }
 
@@ -7296,11 +7333,57 @@
           ctx.globalAlpha = 1;
         });
 
+        // 2A) Compact Bell Status Pill drawn ABOVE circle rim & ABOVE all characters (zero overlap!)
+        if (state.bellTarget) {
+          const b = state.bellTarget;
+          const pct = Math.floor(b.progress * 100);
+          const pillText = b.inside
+            ? `🔔 ${ROMAN_BELLS[b.num]} • ${pct}%`
+            : `🔔 ${ROMAN_BELLS[b.num]} • ¡ENTRA! (${pct}%)`;
+          const pillY = b.y - b.radius - 22;
+          ctx.save();
+          ctx.font = '800 12px system-ui, sans-serif';
+          const tw = Math.ceil(ctx.measureText(pillText).width);
+          const pw = Math.max(92, tw + 22);
+          const ph = 24;
+          ctx.fillStyle = 'rgba(9, 14, 28, 0.90)';
+          ctx.strokeStyle = b.inside ? '#fde047' : '#fb923c';
+          ctx.lineWidth = b.inside ? 2.2 : 1.8;
+          ctx.beginPath();
+          ctx.roundRect(b.x - pw / 2, pillY - ph / 2, pw, ph, ph / 2);
+          ctx.fill();
+          ctx.stroke();
+          // Tiny pointer triangle towards the bell circle
+          ctx.fillStyle = b.inside ? '#fde047' : '#fb923c';
+          ctx.beginPath();
+          ctx.moveTo(b.x - 5, pillY + ph / 2);
+          ctx.lineTo(b.x + 5, pillY + ph / 2);
+          ctx.lineTo(b.x, pillY + ph / 2 + 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = b.inside ? '#fef08a' : '#fed7aa';
+          ctx.fillText(pillText, b.x, pillY + 0.5);
+          ctx.restore();
+        }
+
+        // 5A) High-contrast outlined floating damage & event numbers with subtle pop-in
         state.floats.forEach((f) => {
-          ctx.save(); ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-          ctx.font = `800 ${f.size}px system-ui, sans-serif`; ctx.textAlign = 'center';
-          ctx.lineWidth = 3; ctx.strokeStyle = '#0f1614'; ctx.strokeText(f.text, f.x, f.y);
-          ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+          const age = f.maxLife - f.life;
+          const popScale = age < 0.11 ? 1 + (1 - age / 0.11) * 0.24 : 1;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, Math.max(0, (f.life / f.maxLife) * 1.25));
+          ctx.translate(f.x, f.y);
+          ctx.scale(popScale, popScale);
+          ctx.font = `900 ${f.size}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 4.2;
+          ctx.strokeStyle = 'rgba(9, 14, 28, 0.94)';
+          ctx.strokeText(f.text, 0, 0);
+          ctx.fillStyle = f.color;
+          ctx.fillText(f.text, 0, 0);
           ctx.restore();
         });
 
@@ -7332,9 +7415,9 @@
         if (objTarget) {
           const sxObj = w / 2 + (objTarget.x - (state.x + sx)) * zoom;
           const syObj = h / 2 + (objTarget.y - (state.y + sy)) * zoom;
-          const hudActualH = (hudBar && hudBar.offsetHeight) ? hudBar.offsetHeight + 18 : 0;
-          const padTop = Math.max(w < 640 ? 108 : 94, hudActualH);
-          const padBot = isIosStandalone ? 108 : (w < 640 ? 92 : 62);
+          const hudActualH = (hudBar && hudBar.offsetHeight) ? hudBar.offsetHeight + 12 : 0;
+          const padTop = Math.max(w < 640 ? 92 : 84, hudActualH);
+          const padBot = Math.max(w < 640 ? 94 : 62, cachedSab + 76);
           if (sxObj < 28 || sxObj > w - 28 || syObj < padTop - 12 || syObj > h - padBot + 16) {
             const ang = Math.atan2(objTarget.y - state.y, objTarget.x - state.x);
             const padX = w < 500 ? 48 : 58;
@@ -7378,20 +7461,51 @@
           }
         }
 
-        // Bottom Rhythm Sync Bar (shifts cleanly clear of right-thumb Dash Pad & iPhone Home Indicator!)
+        // 1B) Compact, lifted, non-clipping Rhythm Sync Bar aligned harmoniously beside Dash Pad!
         const isNarrowMobile = w < 560;
-        const bw = isNarrowMobile ? Math.min(180, Math.max(124, w - 146)) : 220;
-        const bx = isNarrowMobile ? Math.max(bw / 2 + 14, (w - 94) / 2) : w / 2;
-        const by = h - (isIosStandalone ? 48 : (isNarrowMobile ? 36 : 24));
-        ctx.fillStyle = isLightTheme ? 'rgba(255, 251, 235, 0.9)' : 'rgba(15, 22, 20, 0.85)';
-        ctx.strokeStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.85)' : 'rgba(245, 158, 11, 0.42)';
-        ctx.lineWidth = isPerfectWin ? 2 : 1.5;
-        ctx.beginPath(); ctx.roundRect(bx - bw / 2, by - 11, bw, 22, 11); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = isPerfectWin ? '#fde047' : '#f59e0b';
-        ctx.beginPath(); ctx.arc(bx, by, isPerfectWin ? 7.8 : 5.5, 0, Math.PI * 2); ctx.fill();
+        const bw = isNarrowMobile ? Math.min(176, Math.max(132, w - 138)) : 220;
+        const bx = isNarrowMobile ? Math.max(bw / 2 + 16, (w - 96) / 2) : w / 2;
+        const by = isNarrowMobile
+          ? h - Math.max(52, cachedSab + 38)
+          : h - Math.max(28, cachedSab + 20);
+        ctx.save();
+        if (isPerfectWin) {
+          ctx.shadowColor = 'rgba(253, 224, 71, 0.72)';
+          ctx.shadowBlur = 14;
+        }
+        ctx.fillStyle = isLightTheme ? 'rgba(255, 251, 235, 0.92)' : 'rgba(9, 14, 28, 0.88)';
+        ctx.strokeStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.95)' : 'rgba(245, 158, 11, 0.48)';
+        ctx.lineWidth = isPerfectWin ? 2.2 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(bx - bw / 2, by - 12, bw, 24, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Subtle center guide tick & golden beat target orb
+        ctx.fillStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.28)' : 'rgba(245, 158, 11, 0.14)';
+        ctx.beginPath();
+        ctx.arc(bx, by, isPerfectWin ? 11 : 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isPerfectWin ? '#fef08a' : '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(bx, by, isPerfectWin ? 7.2 : 5.2, 0, Math.PI * 2);
+        ctx.fill();
+
         const off = (1 - beatPhase) * (bw / 2 - 14);
-        ctx.fillStyle = '#14b8a6';
-        ctx.beginPath(); ctx.arc(bx - off, by, 4.5, 0, Math.PI * 2); ctx.arc(bx + off, by, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isPerfectWin ? '#5eead4' : '#14b8a6';
+        ctx.beginPath();
+        ctx.arc(bx - off, by, 4.4, 0, Math.PI * 2);
+        ctx.arc(bx + off, by, 4.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isPerfectWin) {
+          ctx.font = '900 8.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fde047';
+          ctx.fillText('⚡ RITMO', bx, by - 17);
+        }
+        ctx.restore();
 
         // Sync Mobile Dash Pad visual beat glow when on perfect rhythm window
         if (mobileDashBtn && !mobileDashBtn.classList.contains('is-hidden')) {
