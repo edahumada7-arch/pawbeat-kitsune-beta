@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.11</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.12</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -75,13 +75,13 @@
     #menuOverlay,
     #pauseOverlay,
     #gameOverOverlay {
-      padding-top: max(0.85rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
-      padding-bottom: max(0.95rem, calc(env(safe-area-inset-bottom, 0px) + 0.65rem));
+      padding-top: max(0.75rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+      padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.55rem));
       padding-left: max(0.85rem, calc(env(safe-area-inset-left, 0px) + 0.5rem));
       padding-right: max(0.85rem, calc(env(safe-area-inset-right, 0px) + 0.5rem));
     }
     #hudBar {
-      padding-top: max(0.35rem, calc(env(safe-area-inset-top, 0px) + 0.2rem)) !important;
+      padding-top: max(0.35rem, calc(env(safe-area-inset-top, 0px) + 0.25rem)) !important;
       padding-left: max(0.6rem, calc(env(safe-area-inset-left, 0px) + 0.3rem)) !important;
       padding-right: max(0.6rem, calc(env(safe-area-inset-right, 0px) + 0.3rem)) !important;
       padding-bottom: 0.7rem !important;
@@ -90,24 +90,21 @@
     #bossHud {
       top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 76px)) !important;
     }
-    /* iOS Standalone PWA: exact visible WebView height & crisp portrait status-bar clearance */
+    /* iOS Standalone PWA: adaptive safe-area padding (auto-fits both black & black-translucent icons!) */
     html.is-standalone .hide-in-standalone {
       display: none !important;
     }
     @media (orientation: portrait) {
       html.is-standalone #titleOverlay,
       html.is-standalone #introOverlay,
-      html.is-standalone #menuOverlay {
-        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 18px)) !important;
-        padding-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 6px)) !important;
-      }
-      html.is-standalone #hudBar {
-        padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
-      }
+      html.is-standalone #menuOverlay,
       html.is-standalone #pauseOverlay,
       html.is-standalone #gameOverOverlay {
-        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 16px)) !important;
-        padding-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 6px)) !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+        padding-bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 6px)) !important;
+      }
+      html.is-standalone #hudBar {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 6px) !important;
       }
       /* When iOS WebView already trims the bottom safe area (~47px), avoid double-padding bottom! */
       html.ios-trimmed-bottom #titleOverlay,
@@ -382,7 +379,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.11</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.12</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -439,7 +436,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.11</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.12</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -691,6 +688,9 @@
                 <button id="replayIntroBtn" type="button" title="Ver historia" class="w-8 h-8 sm:w-auto sm:px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
                   📖<span class="hidden md:inline ml-1">Historia</span>
                 </button>
+                <button id="openBackupBtn" type="button" title="Respaldo de progreso" class="w-8 h-8 sm:w-auto sm:px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-teal-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
+                  💾<span class="hidden md:inline ml-1">Respaldo</span>
+                </button>
                 <button id="audioBtn" type="button" title="Silenciar o activar audio" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 border border-white/15 hover:border-teal-400/60 text-amber-100 font-bold cursor-pointer flex items-center justify-center transition-transform">
                   🔊
                 </button>
@@ -864,6 +864,41 @@
               Reanudar [ESC]
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- SAVE BACKUP & RESTORE MODAL (6A) -->
+      <div id="backupOverlay" class="is-hidden absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+        <div class="w-full max-w-md rounded-2xl bg-slate-950/95 border border-amber-500/45 p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[92%] overflow-y-auto">
+          <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-1.5">💾 Respaldo de Progreso</h3>
+              <p class="text-[11px] text-slate-300 leading-snug mt-0.5">Copia o pega tu código para guardar tus monedas, ropa y santuarios al reinstalar la app o cambiar de dispositivo.</p>
+            </div>
+            <button id="closeBackupBtn" type="button" title="Cerrar" class="w-8 h-8 shrink-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 text-slate-200 font-black text-xs cursor-pointer flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+
+          <!-- Export current save -->
+          <div class="space-y-1.5">
+            <label for="backupExportCode" class="block text-[10.5px] font-extrabold uppercase tracking-wider text-amber-200/90">Tu código actual</label>
+            <textarea id="backupExportCode" readonly rows="2" class="w-full rounded-xl bg-slate-900/95 border border-white/15 px-3 py-2 text-[11px] font-mono text-amber-200 break-all resize-none focus:outline-none focus:border-amber-400/70"></textarea>
+            <button id="copyBackupBtn" type="button" class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-[0.99] border border-amber-400/50 text-amber-200 font-extrabold text-xs cursor-pointer transition-transform">
+              📋 Copiar código de respaldo
+            </button>
+          </div>
+
+          <!-- Import/Restore save -->
+          <div class="space-y-1.5 pt-2 border-t border-white/10">
+            <label for="backupImportInput" class="block text-[10.5px] font-extrabold uppercase tracking-wider text-teal-200/90">Restaurar desde un código</label>
+            <textarea id="backupImportInput" rows="2" placeholder="Pega aquí tu código PAWBEAT1-..." class="w-full rounded-xl bg-slate-900/95 border border-white/15 px-3 py-2 text-[11px] font-mono text-slate-100 placeholder:text-slate-500 break-all resize-none focus:outline-none focus:border-teal-400/70"></textarea>
+            <button id="restoreBackupBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-400 hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-xs cursor-pointer shadow-lg transition-transform">
+              ✨ Restaurar progreso
+            </button>
+          </div>
+
+          <div id="backupStatusMsg" class="text-[11px] font-bold text-center min-h-[16px] text-amber-200"></div>
         </div>
       </div>
 
@@ -1991,11 +2026,25 @@
       function drawFurryCharacter(c, ch, x, y, facingLeft, time, beatBounce, hurtFlash, scale = 1, eq = null) {
         const gear = eq || profile.equipped;
         const fur = resolveFurColors(ch, gear.fur);
-        const showFlash = hurtFlash && !profile.settings.reduceFlash;
+        // 4A) Keep character fully recognizable on damage: crimson impact halo + translucent arcade blink (no flat white blob!)
+        const showFlash = false;
+        const hurtFx = Boolean(hurtFlash && !profile.settings.reduceFlash);
 
         c.save();
-        c.translate(x, y);
+        c.translate(x + (hurtFx ? Math.sin(time * 72) * 2.4 : 0), y);
         c.scale(scale, scale);
+        if (hurtFx) {
+          const hitGrad = c.createRadialGradient(0, -2, 6, 0, -2, 32);
+          hitGrad.addColorStop(0, 'rgba(251, 113, 133, 0.42)');
+          hitGrad.addColorStop(0.6, 'rgba(244, 63, 94, 0.22)');
+          hitGrad.addColorStop(1, 'rgba(244, 63, 94, 0)');
+          c.fillStyle = hitGrad;
+          c.beginPath(); c.arc(0, -2, 32, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = 'rgba(253, 164, 175, 0.85)';
+          c.lineWidth = 2.2;
+          c.beginPath(); c.arc(0, -2, 23, 0, Math.PI * 2); c.stroke();
+          c.globalAlpha = Math.sin(time * 44) > 0 ? 0.56 : 0.92;
+        }
         const dir = facingLeft ? -1 : 1;
         const bob = Math.sin(time * 9) * 2.2 - beatBounce * 5;
         const tailWag = Math.sin(time * 11) * 0.28;
@@ -2550,7 +2599,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.11';
+      const GAME_VERSION = 'v0.9.12';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2579,6 +2628,14 @@
       const introAudioHint = document.getElementById('introAudioHint');
       const skipIntroBtn = document.getElementById('skipIntroBtn');
       const replayIntroBtn = document.getElementById('replayIntroBtn');
+      const openBackupBtn = document.getElementById('openBackupBtn');
+      const backupOverlay = document.getElementById('backupOverlay');
+      const closeBackupBtn = document.getElementById('closeBackupBtn');
+      const backupExportCode = document.getElementById('backupExportCode');
+      const copyBackupBtn = document.getElementById('copyBackupBtn');
+      const backupImportInput = document.getElementById('backupImportInput');
+      const restoreBackupBtn = document.getElementById('restoreBackupBtn');
+      const backupStatusMsg = document.getElementById('backupStatusMsg');
       let introEnteredAt = 0;
 
       const menuOverlay = document.getElementById('menuOverlay');
@@ -2942,12 +2999,15 @@
         rmCtx.fillStyle = sky;
         rmCtx.fillRect(0, 0, cssW, cssH);
 
-        // Full-bleed Twinkling Stars
-        for (let i = 0; i < 26; i++) {
-          const sx = (i * 97 + 31) % cssW;
-          const sy = 12 + ((i * 53) % Math.max(40, cssH * 0.48));
-          rmCtx.fillStyle = `rgba(254, 243, 199, ${0.25 + 0.45 * Math.abs(Math.sin(t * 2 + i))})`;
-          rmCtx.beginPath(); rmCtx.arc(sx, sy, i % 4 === 0 ? 1.8 : 1.1, 0, Math.PI * 2); rmCtx.fill();
+        // 5A) Organic Full-bleed Twinkling Stars (hash2D avoids straight diagonal rows!)
+        for (let i = 0; i < 34; i++) {
+          const sx = 6 + hash2D(i, 71, 13) * Math.max(20, cssW - 12);
+          const sy = 8 + hash2D(i, 73, 29) * Math.max(36, cssH * 0.56);
+          const phase = hash2D(i, 79, 41) * Math.PI * 2;
+          const speed = 1.4 + hash2D(i, 83, 53) * 2.2;
+          const sr = hash2D(i, 89, 67) > 0.78 ? 1.75 : 1.05;
+          rmCtx.fillStyle = `rgba(254, 243, 199, ${(0.18 + 0.52 * (0.5 + 0.5 * Math.sin(t * speed + phase))).toFixed(3)})`;
+          rmCtx.beginPath(); rmCtx.arc(sx, sy, sr, 0, Math.PI * 2); rmCtx.fill();
         }
 
         // 2. Uniformly scaled centered 760x172 route stage (1:1 aspect ratio, ZERO oval distortion!)
@@ -6946,7 +7006,17 @@
         if (hudRunCoinsVal) hudRunCoinsVal.textContent = `+${state.runCoins}`;
         if (hudScoreVal) hudScoreVal.textContent = fmtScore(state.score);
         document.getElementById('hudTimer').textContent = fmtTime(state.elapsed);
-        document.getElementById('hudGroove').textContent = inFever ? '🔥 FEVER x8' : `GROOVE x${state.groove}`;
+        const hudGrooveEl = document.getElementById('hudGroove');
+        if (hudGrooveEl) {
+          if (inFever) {
+            hudGrooveEl.textContent = `🔥 FEVER x8 • ${Math.ceil(state.feverTimer)}s`;
+            hudGrooveEl.className = 'px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-[9.5px] sm:text-[10.5px] tracking-wide shadow';
+          } else {
+            hudGrooveEl.textContent = `GROOVE x${state.groove}`;
+            hudGrooveEl.className = 'text-[9.5px] sm:text-[11px] font-extrabold text-amber-400 tracking-wide';
+          }
+        }
+        if (hudFever) hudFever.classList.add('is-hidden');
         if (hudCurse) {
           if (state.curseTimer > 0) {
             hudCurse.classList.remove('is-hidden');
@@ -6954,12 +7024,6 @@
           } else {
             hudCurse.classList.add('is-hidden');
           }
-        }
-        if (inFever) {
-          hudFever.classList.remove('is-hidden');
-          hudFever.textContent = `⚡ FEVER ${Math.ceil(state.feverTimer)}s`;
-        } else {
-          hudFever.classList.add('is-hidden');
         }
         if (hudActBadge) {
           if (state.act === 3) {
@@ -7507,7 +7571,7 @@
           const syObj = h / 2 + (objTarget.y - (state.y + sy)) * zoom;
           const hudActualH = (hudBar && hudBar.offsetHeight) ? hudBar.offsetHeight + 12 : 0;
           const padTop = Math.max(w < 640 ? 92 : 84, hudActualH);
-          const padBot = Math.max(w < 640 ? 94 : 62, cachedSab + 76);
+          const padBot = Math.max(w < 640 ? 124 : 74, cachedSab + 106);
           if (sxObj < 28 || sxObj > w - 28 || syObj < padTop - 12 || syObj > h - padBot + 16) {
             const ang = Math.atan2(objTarget.y - state.y, objTarget.x - state.x);
             const padX = w < 500 ? 48 : 58;
@@ -7661,6 +7725,17 @@
       // ============================================================
       window.addEventListener('keydown', (e) => {
         if (betaLocked) return;
+        const backupOpen = backupOverlay && !backupOverlay.classList.contains('is-hidden');
+        const activeTag = document.activeElement && document.activeElement.tagName;
+        if (backupOpen) {
+          if (e.code === 'Escape') {
+            e.preventDefault();
+            closeBackupModal();
+          }
+          return;
+        }
+        if (activeTag === 'TEXTAREA' || activeTag === 'INPUT' || activeTag === 'SELECT') return;
+
         keys[e.code] = true;
 
         if (mode === 'title') {
@@ -7911,6 +7986,187 @@
         saveProfile();
         refreshHeaderStats();
       });
+
+      // ============================================================
+      // 10. PORTABLE SAVE BACKUP & RESTORE (6A)
+      // ============================================================
+      function encodeProfileBackup() {
+        const payload = {
+          v: 1,
+          c: Math.max(0, Math.round(Number(profile.coins) || 0)),
+          w: Math.max(0, Math.round(Number(profile.wins) || 0)),
+          b: Math.max(0, Math.round(Number(profile.bestSec) || 0)),
+          ch: Array.from(new Set(['kira', ...(profile.unlockedChars || [])])),
+          it: Array.from(new Set([...DEFAULT_PROFILE.unlockedItems, ...(profile.unlockedItems || [])])),
+          tr: Array.from(new Set(['electro_shrine', ...(profile.unlockedTracks || [])])),
+          sc: profile.selectedChar || 'kira',
+          st: profile.selectedTrack || 'auto_sanctuary',
+          ss: profile.selectedShrine || 'shrine_autumn',
+          eq: { ...DEFAULT_PROFILE.equipped, ...(profile.equipped || {}) },
+          sh: {
+            shrine_autumn: { ...DEFAULT_PROFILE.shrines.shrine_autumn, ...((profile.shrines || {}).shrine_autumn || {}) },
+            shrine_bamboo: { ...DEFAULT_PROFILE.shrines.shrine_bamboo, ...((profile.shrines || {}).shrine_bamboo || {}) },
+            shrine_lunar: { ...DEFAULT_PROFILE.shrines.shrine_lunar, ...((profile.shrines || {}).shrine_lunar || {}) },
+          },
+        };
+        const json = JSON.stringify(payload);
+        const b64 = btoa(unescape(encodeURIComponent(json)))
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/g, '');
+        return `PAWBEAT1-${b64}`;
+      }
+
+      function applyProfileBackup(rawCode) {
+        const trimmed = String(rawCode || '').trim().replace(/\s+/g, '');
+        if (!trimmed) return { ok: false, msg: '⚠️ Pega primero un código PAWBEAT1-...' };
+        const prefixMatch = trimmed.match(/^PAWBEAT1-(.+)$/i);
+        if (!prefixMatch) return { ok: false, msg: '❌ Código inválido: debe comenzar con PAWBEAT1-' };
+        try {
+          let b64 = prefixMatch[1].replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const json = decodeURIComponent(escape(atob(b64)));
+          const data = JSON.parse(json);
+          if (!data || data.v !== 1 || typeof data !== 'object') {
+            return { ok: false, msg: '❌ Formato de respaldo no reconocido.' };
+          }
+
+          const validChars = new Set(CHARACTERS.map((ch) => ch.id));
+          const validItems = new Set(COSMETICS.map((it) => it.id));
+          const validTracks = new Set(TRACKS.map((tr) => tr.id));
+          const validRanks = new Set(['', 'C', 'B', 'A', 'S', 'S+']);
+
+          const safeCoins = Math.min(9999999, Math.max(0, Math.round(Number(data.c) || 0)));
+          const safeWins = Math.min(99999, Math.max(0, Math.round(Number(data.w) || 0)));
+          const safeBestSec = Math.min(99999, Math.max(0, Math.round(Number(data.b) || 0)));
+
+          const nextChars = Array.from(new Set(['kira', ...((Array.isArray(data.ch) ? data.ch : []).filter((id) => validChars.has(id)))]));
+          const nextItems = Array.from(new Set([...DEFAULT_PROFILE.unlockedItems, ...((Array.isArray(data.it) ? data.it : []).filter((id) => validItems.has(id)))]));
+          const nextTracks = Array.from(new Set(['electro_shrine', ...((Array.isArray(data.tr) ? data.tr : []).filter((id) => validTracks.has(id)))]));
+
+          const nextShrines = {};
+          SANCTUARIES.forEach((s) => {
+            const src = (data.sh && data.sh[s.id]) || {};
+            nextShrines[s.id] = {
+              unlocked: !!src.unlocked,
+              cleared: !!src.cleared,
+              highScore: Math.min(99999999, Math.max(0, Math.round(Number(src.highScore) || 0))),
+              bestRank: validRanks.has(src.bestRank) ? src.bestRank : '',
+            };
+          });
+          // Enforce strict Boss-defeat progression gate
+          nextShrines.shrine_autumn.unlocked = true;
+          nextShrines.shrine_bamboo.unlocked = !!nextShrines.shrine_autumn.cleared;
+          nextShrines.shrine_lunar.unlocked = !!nextShrines.shrine_bamboo.cleared;
+
+          const nextEquipped = { ...DEFAULT_PROFILE.equipped };
+          if (data.eq && typeof data.eq === 'object') {
+            ['head', 'face', 'scarf', 'fur'].forEach((slot) => {
+              const candidate = data.eq[slot];
+              if (typeof candidate === 'string' && nextItems.includes(candidate)) {
+                nextEquipped[slot] = candidate;
+              }
+            });
+          }
+
+          profile.coins = safeCoins;
+          profile.wins = safeWins;
+          profile.bestSec = safeBestSec;
+          profile.unlockedChars = nextChars;
+          profile.unlockedItems = nextItems;
+          profile.unlockedTracks = nextTracks;
+          profile.selectedChar = nextChars.includes(data.sc) ? data.sc : 'kira';
+          profile.selectedTrack = (data.st === 'auto_sanctuary' || nextTracks.includes(data.st)) ? data.st : 'auto_sanctuary';
+          profile.selectedShrine = (nextShrines[data.ss] && nextShrines[data.ss].unlocked) ? data.ss : 'shrine_autumn';
+          profile.equipped = nextEquipped;
+          profile.shrines = nextShrines;
+
+          saveProfile();
+          refreshHeaderStats();
+          renderMapTab(true);
+          renderGuardiansTab();
+          renderWardrobeTab();
+          renderJukeboxTab();
+          resizeRouteMapCanvas();
+          if (backupExportCode) backupExportCode.value = encodeProfileBackup();
+          audio.unlock();
+          audio.playSacredBell();
+          const clearedCount = SANCTUARIES.filter((s) => profile.shrines[s.id]?.cleared).length;
+          return {
+            ok: true,
+            msg: `✅ ¡Progreso restaurado! ${profile.coins.toLocaleString('es-MX')} monedas • Campaña ${clearedCount}/3`,
+          };
+        } catch (_err) {
+          return { ok: false, msg: '❌ No se pudo leer el código. Verifica que esté completo.' };
+        }
+      }
+
+      function setBackupStatus(text, isError = false) {
+        if (!backupStatusMsg) return;
+        backupStatusMsg.textContent = text;
+        backupStatusMsg.className = `text-[11px] font-bold text-center min-h-[16px] ${isError ? 'text-rose-300' : 'text-emerald-300'}`;
+      }
+
+      function openBackupModal() {
+        if (!backupOverlay) return;
+        audio.unlock();
+        if (backupExportCode) backupExportCode.value = encodeProfileBackup();
+        if (backupImportInput) backupImportInput.value = '';
+        if (backupStatusMsg) {
+          backupStatusMsg.textContent = '';
+          backupStatusMsg.className = 'text-[11px] font-bold text-center min-h-[16px] text-amber-200';
+        }
+        backupOverlay.classList.remove('is-hidden');
+        audio.sfx(587, 880, 0.08, 'sine', 0.08);
+      }
+
+      function closeBackupModal() {
+        if (!backupOverlay) return;
+        backupOverlay.classList.add('is-hidden');
+      }
+
+      if (openBackupBtn) openBackupBtn.addEventListener('click', openBackupModal);
+      if (closeBackupBtn) closeBackupBtn.addEventListener('click', closeBackupModal);
+      if (backupOverlay) {
+        backupOverlay.addEventListener('click', (ev) => {
+          if (ev.target === backupOverlay) closeBackupModal();
+        });
+      }
+      if (copyBackupBtn) {
+        copyBackupBtn.addEventListener('click', async () => {
+          if (!backupExportCode) return;
+          const code = encodeProfileBackup();
+          backupExportCode.value = code;
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(code);
+              copied = true;
+            }
+          } catch (_err) {}
+          if (!copied) {
+            try {
+              backupExportCode.focus();
+              backupExportCode.select();
+              backupExportCode.setSelectionRange(0, code.length);
+              copied = document.execCommand('copy');
+            } catch (_err) {}
+          }
+          audio.unlock();
+          audio.sfx(784, 1046, 0.09, 'triangle', 0.09);
+          setBackupStatus(
+            copied ? '📋 ¡Código copiado! Guárdalo en Notas o WhatsApp.' : '👆 Selecciona y copia el código de arriba.',
+            false
+          );
+        });
+      }
+      if (restoreBackupBtn) {
+        restoreBackupBtn.addEventListener('click', () => {
+          const res = applyProfileBackup(backupImportInput ? backupImportInput.value : '');
+          setBackupStatus(res.msg, !res.ok);
+          if (res.ok && backupImportInput) backupImportInput.value = '';
+        });
+      }
 
       function computeBetaPassSig(rawCode) {
         const clean = String(rawCode || '').trim().toUpperCase();
