@@ -8,12 +8,32 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.12</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.13</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="./tailwindcss.min.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXZND154HJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    (function initPawBeatGA4() {
+      var host = window.location.hostname || '';
+      var isLocal = host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:';
+      window.__PAWBEAT_GA4_ID = 'G-QXZND154HJ';
+      window.__PAWBEAT_GA4_ENABLED = !isLocal;
+      if (isLocal) return;
+      gtag('js', new Date());
+      gtag('config', 'G-QXZND154HJ', {
+        anonymize_ip: true,
+        send_page_view: true,
+        app_name: 'PawBeat: Kitsune Survivors',
+        app_version: 'v0.9.13'
+      });
+    })();
+  </script>
   <style>
     :root {
       --background: #090e1c;
@@ -379,7 +399,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.12</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.13</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -436,7 +456,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.12</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.13</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -2599,16 +2619,64 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.12';
+      const GAME_VERSION = 'v0.9.13';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
       let betaLocked = BETA_GATE_ENABLED;
+      const GA4_MEASUREMENT_ID = 'G-QXZND154HJ';
       const COIN_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.5" stroke="#b45309" stroke-width="1.5"/></svg>';
       const NOTE_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
       const isIosStandalone = Boolean(window.navigator && window.navigator.standalone)
         || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       document.documentElement.classList.toggle('is-standalone', isIosStandalone);
+
+      window.__pawbeatAnalyticsLog = window.__pawbeatAnalyticsLog || [];
+      let gaErrorCount = 0;
+      function trackEvent(eventName, params = {}) {
+        try {
+          const payload = {
+            app_version: GAME_VERSION,
+            display_mode: isIosStandalone ? 'pwa_standalone' : 'browser',
+            ...params,
+          };
+          if (window.__pawbeatAnalyticsLog.length < 150) {
+            window.__pawbeatAnalyticsLog.push({ event: eventName, params: payload, ts: Date.now() });
+          }
+          if (window.__PAWBEAT_GA4_ENABLED && typeof window.gtag === 'function') {
+            window.gtag('event', eventName, payload);
+          }
+        } catch (_err) {}
+      }
+      function syncGaUserProperties() {
+        try {
+          if (!window.__PAWBEAT_GA4_ENABLED || typeof window.gtag !== 'function') return;
+          const clearedTotal = SANCTUARIES.filter((s) => profile.shrines[s.id]?.cleared).length;
+          window.gtag('set', 'user_properties', {
+            app_version: GAME_VERSION,
+            display_mode: isIosStandalone ? 'pwa_standalone' : 'browser',
+            shrines_cleared: String(clearedTotal),
+          });
+        } catch (_err) {}
+      }
+      window.addEventListener('error', (ev) => {
+        if (gaErrorCount >= 5) return;
+        gaErrorCount += 1;
+        trackEvent('game_error', {
+          error_type: 'runtime',
+          message: String(ev.message || 'unknown').slice(0, 120),
+          line: Number(ev.lineno) || 0,
+        });
+      });
+      window.addEventListener('unhandledrejection', (ev) => {
+        if (gaErrorCount >= 5) return;
+        gaErrorCount += 1;
+        trackEvent('game_error', {
+          error_type: 'promise',
+          message: String((ev.reason && ev.reason.message) || ev.reason || 'rejection').slice(0, 120),
+        });
+      });
+      syncGaUserProperties();
 
       const titleOverlay = document.getElementById('titleOverlay');
       const titleStageLabel = document.getElementById('titleStageLabel');
@@ -3646,6 +3714,7 @@
           audio.unlock();
           audio.sfx(460 + tabIdx * 65, 620 + tabIdx * 70, 0.065, 'triangle', 0.075);
           haptic(8);
+          trackEvent('hub_tab_view', { tab });
         }
 
         if (tab === 'map') {
@@ -3734,6 +3803,12 @@
               profile.selectedChar = ch.id;
               lastSelectedCharAnim = ch.id;
               saveProfile();
+              trackEvent('spend_virtual_currency', {
+                virtual_currency_name: 'golden_coins',
+                value: ch.cost,
+                item_category: 'guardian',
+                item_name: ch.id,
+              });
               audio.playBuy();
               haptic([15, 25, 20]);
               refreshHeaderStats();
@@ -3883,6 +3958,12 @@
               lastEquippedItemAnim = it.id;
               setWardrobePreviewState(null, `✨ ¡${it.name} comprado!`);
               saveProfile();
+              trackEvent('spend_virtual_currency', {
+                virtual_currency_name: 'golden_coins',
+                value: it.cost,
+                item_category: `cosmetic_${it.slot}`,
+                item_name: it.id,
+              });
               spawnWardrobeSparkles(it.tier);
               audio.playBuy();
               haptic([12, 20, 18]);
@@ -4007,6 +4088,7 @@
               previewTrackId = tr.id;
               audio.step16 = 0;
               previewStepAccum = 0;
+              trackEvent('track_preview', { track_id: tr.id });
             }
             haptic(8);
             renderJukeboxTab();
@@ -4055,6 +4137,12 @@
               previewTrackId = null;
               lastSelectedTrackAnim = tr.id;
               saveProfile();
+              trackEvent('spend_virtual_currency', {
+                virtual_currency_name: 'golden_coins',
+                value: tr.cost,
+                item_category: 'track',
+                item_name: tr.id,
+              });
               audio.playBuy();
               haptic([15, 25, 20]);
               refreshHeaderStats();
@@ -4451,6 +4539,7 @@
           audio.playIntroActSfx(introAct);
         } else {
           audio.sfx(659.25, 1046.5, 0.14, 'triangle', 0.12);
+          trackEvent('intro_complete', { skipped: false, last_act: introAct });
           openSanctuaryHub();
         }
       }
@@ -5370,6 +5459,13 @@
         refreshBuildStrip();
         addFloat(0, -68, `${shrine.roman}. ${shrine.name.toUpperCase()} (${shrine.difficulty})`, shrine.accent, 18);
         spawnNextBell(1);
+        trackEvent('level_start', {
+          level_name: shrine.id,
+          shrine_title: shrine.name,
+          character_id: ch.id,
+          track_id: profile.selectedTrack,
+          is_replay: !!(profile.shrines[shrine.id] && profile.shrines[shrine.id].cleared),
+        });
         try { canvas.focus(); } catch (_err) {}
       }
 
@@ -5397,6 +5493,11 @@
         state.score += bellPts;
         state.scoreBonus += bellPts;
         audio.playSacredBell();
+        trackEvent('sacred_bell_lit', {
+          level_name: state.shrine.id,
+          bell_number: num,
+          elapsed_sec: Math.round(state.elapsed),
+        });
         if (profile.settings.shake) state.shake = 10;
         const el = document.getElementById(`bell${num}`);
         if (el) {
@@ -5523,6 +5624,18 @@
             saveProfile();
             refreshHeaderStats();
           }
+          trackEvent('level_end', {
+            level_name: state.shrine.id,
+            success: false,
+            end_reason: restartImmediately ? 'restart' : 'quit_to_hub',
+            character_id: state.ch.id,
+            elapsed_sec: Math.round(state.elapsed),
+            score: Math.round(state.score),
+            bells_lit: state.bellsLit,
+            kills: state.kills,
+            coins_earned: state.runCoins,
+            boss_reached: !!state.bossSpawned,
+          });
         }
         if (restartImmediately) startRun();
         else openSanctuaryHub('map');
@@ -5986,6 +6099,11 @@
         if (isBoss) {
           state.bossSpawned = true;
           state.act = 3;
+          trackEvent('boss_spawn', {
+            level_name: sh.id,
+            boss_name: sh.bossName,
+            elapsed_sec: Math.round(state.elapsed),
+          });
           document.getElementById('hudObjectiveLabel').textContent = `¡DUELO: ${sh.bossName.toUpperCase()}!`;
           if (bossHudName) bossHudName.textContent = `FASE I / III • ${sh.bossName.toUpperCase()}`;
           addFloat(state.x, state.y - 62, `👹 ¡ACTO III: ${sh.bossName.toUpperCase()}!`, sh.accent, 20);
@@ -6091,6 +6209,22 @@
         if (state.elapsed > profile.bestSec) profile.bestSec = Math.floor(state.elapsed);
         saveProfile();
         refreshHeaderStats();
+        syncGaUserProperties();
+        trackEvent('level_end', {
+          level_name: sh.id,
+          success: !!victory,
+          end_reason: victory ? 'victory' : 'defeat',
+          character_id: state.ch.id,
+          track_id: profile.selectedTrack,
+          elapsed_sec: Math.round(state.elapsed),
+          score: finalScore,
+          rank: runRank,
+          bells_lit: state.bellsLit,
+          kills: state.kills,
+          coins_earned: totalEarned,
+          boss_reached: !!state.bossSpawned,
+          new_record: !!isNewRecord,
+        });
 
         const endBadge = document.getElementById('endBadge');
         const endTitle = document.getElementById('endTitle');
@@ -7743,6 +7877,11 @@
             e.preventDefault();
             audio.unlock();
             audio.playSacredBell();
+            trackEvent('title_start', {
+              input_method: 'keyboard',
+              shrines_cleared: SANCTUARIES.filter((s) => profile.shrines[s.id]?.cleared).length,
+              coins: profile.coins,
+            });
             startIntro();
           }
           return;
@@ -7754,6 +7893,7 @@
             advanceIntroAct();
           } else if (e.code === 'Escape') {
             e.preventDefault();
+            trackEvent('intro_complete', { skipped: true, last_act: introAct });
             openSanctuaryHub();
           }
           return;
@@ -7820,6 +7960,11 @@
         if (mode !== 'title') return;
         audio.unlock();
         audio.playSacredBell();
+        trackEvent('title_start', {
+          input_method: isTouchDevice ? 'touch' : 'pointer',
+          shrines_cleared: SANCTUARIES.filter((s) => profile.shrines[s.id]?.cleared).length,
+          coins: profile.coins,
+        });
         startIntro();
       };
       if (titleOverlay) {
@@ -7907,6 +8052,7 @@
       });
       skipIntroBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
+        trackEvent('intro_complete', { skipped: true, last_act: introAct });
         openSanctuaryHub();
       });
       if (replayIntroBtn) replayIntroBtn.addEventListener('click', startIntro);
@@ -8118,6 +8264,7 @@
         }
         backupOverlay.classList.remove('is-hidden');
         audio.sfx(587, 880, 0.08, 'sine', 0.08);
+        trackEvent('backup_action', { action: 'open' });
       }
 
       function closeBackupModal() {
@@ -8154,6 +8301,7 @@
           }
           audio.unlock();
           audio.sfx(784, 1046, 0.09, 'triangle', 0.09);
+          trackEvent('backup_action', { action: 'copy', copied });
           setBackupStatus(
             copied ? '📋 ¡Código copiado! Guárdalo en Notas o WhatsApp.' : '👆 Selecciona y copia el código de arriba.',
             false
@@ -8164,7 +8312,11 @@
         restoreBackupBtn.addEventListener('click', () => {
           const res = applyProfileBackup(backupImportInput ? backupImportInput.value : '');
           setBackupStatus(res.msg, !res.ok);
-          if (res.ok && backupImportInput) backupImportInput.value = '';
+          trackEvent('backup_action', { action: res.ok ? 'restore_ok' : 'restore_fail' });
+          if (res.ok) {
+            syncGaUserProperties();
+            if (backupImportInput) backupImportInput.value = '';
+          }
         });
       }
 
@@ -8214,6 +8366,7 @@
           try { window.scrollTo(0, 0); } catch (_err) {}
           syncViewportHeight();
           resizeCanvas();
+          trackEvent('beta_unlock', { method: viaMagicLink ? 'magic_link' : 'code_entry' });
           if (viaMagicLink) {
             try { window.history.replaceState(null, '', window.location.pathname); } catch (_err) {}
             showBetaToast(`✨ Pase Beta ${GAME_VERSION} activado por enlace mágico`);
@@ -8231,6 +8384,7 @@
         try { savedSig = localStorage.getItem(BETA_PASS_STORAGE_KEY) || ''; } catch (_err) {}
         if (savedSig === expectedSig) {
           betaLocked = false;
+          trackEvent('beta_unlock', { method: 'returning_pass' });
           if (gateEl) gateEl.classList.add('is-hidden');
           return;
         }
