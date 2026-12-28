@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.5</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.6</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -22,6 +22,8 @@
       --border: #243247;
       --muted-foreground: #94a3b8;
       --primary: #f59e0b;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     @keyframes gateShake {
@@ -34,11 +36,13 @@
     .gate-shake { animation: gateShake 320ms ease-in-out; }
     html, body {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      height: var(--stage-h, 100%);
       overflow: hidden;
       background-color: #090e1c;
       user-select: none;
@@ -50,9 +54,11 @@
     /* Permanent 100% Fullscreen Edge-to-Edge Game Stage (Desktop, Mobile & iOS PWA) */
     #gameStage {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       width: 100%;
-      height: 100%;
+      height: var(--stage-h, 100%);
       overflow: hidden;
       background: #090e1c;
     }
@@ -70,7 +76,7 @@
     #pauseOverlay,
     #gameOverOverlay {
       padding-top: max(0.85rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
-      padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+      padding-bottom: max(0.95rem, calc(env(safe-area-inset-bottom, 0px) + 0.65rem));
       padding-left: max(0.85rem, calc(env(safe-area-inset-left, 0px) + 0.5rem));
       padding-right: max(0.85rem, calc(env(safe-area-inset-right, 0px) + 0.5rem));
     }
@@ -83,13 +89,7 @@
     #bossHud {
       top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 84px)) !important;
     }
-    /* iOS Standalone PWA: full physical 100lvh height & portrait status-bar blur clearance */
-    html.is-standalone,
-    html.is-standalone body,
-    html.is-standalone #gameStage {
-      min-height: 100vh !important;
-      min-height: 100lvh !important;
-    }
+    /* iOS Standalone PWA: full physical screen height & portrait status-bar + home-bar clearance */
     html.is-standalone .hide-in-standalone {
       display: none !important;
     }
@@ -98,7 +98,7 @@
       html.is-standalone #introOverlay,
       html.is-standalone #menuOverlay {
         padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 20px)) !important;
-        padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
+        padding-bottom: max(36px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important;
       }
       html.is-standalone #hudBar,
       html.is-standalone #pauseOverlay,
@@ -107,7 +107,7 @@
       }
       html.is-standalone #pauseOverlay,
       html.is-standalone #gameOverOverlay {
-        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
       }
     }
     #menuOverlay, #pauseOverlay, #gameOverOverlay {
@@ -269,7 +269,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.5</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.6</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -326,7 +326,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.5</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.6</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -386,15 +386,15 @@
             <button id="introAudioHint" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 text-[11px] sm:text-xs font-bold cursor-pointer">
               🔊 Música
             </button>
-            <button id="skipIntroBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-black/70 hover:bg-slate-800 text-slate-200 border border-white/20 text-[11px] sm:text-xs font-bold cursor-pointer">
-              Saltar [ESC]
+            <button id="skipIntroBtn" type="button" class="px-3 py-1.5 rounded-lg bg-black/70 hover:bg-slate-800 text-slate-200 border border-white/20 text-[11px] sm:text-xs font-bold cursor-pointer">
+              Saltar<span class="hidden sm:inline"> [ESC]</span>
             </button>
           </div>
         </div>
 
-        <div class="max-w-2xl mx-auto w-full text-center flex flex-col items-center gap-2.5 pb-0.5">
+        <div id="introBottomStack" class="max-w-2xl mx-auto w-full text-center flex flex-col items-center gap-2 pb-0.5">
           <div id="introCaption" class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-amber-500/35 text-amber-50 text-xs sm:text-sm font-medium leading-relaxed shadow-lg">
-            Durante siglos, el Latido de las Tres Campanas Sagradas mantuvo viva la música y las linternas del Santuario Otoñal...
+            Durante siglos, el Latido de las Cinco Campanas Sagradas mantuvo viva la música y las linternas en los tres santuarios...
           </div>
           <div class="flex items-center gap-1.5">
             <span id="dotAct1" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
@@ -410,8 +410,8 @@
               <span>ESPACIO</span>
             </button>
           </div>
-          <span id="introActionHint" class="title-prompt-blink text-[10.5px] sm:text-[11px] font-bold text-amber-200 tracking-wider uppercase">
-            Toca cualquier lugar o presiona ESPACIO para continuar
+          <span id="introActionHint" class="title-prompt-blink text-[10.5px] sm:text-[11px] font-bold text-amber-200 tracking-wider uppercase whitespace-nowrap">
+            Toca o presiona ESPACIO • Continuar
           </span>
         </div>
       </div>
@@ -2413,7 +2413,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.5';
+      const GAME_VERSION = 'v0.9.6';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2434,6 +2434,7 @@
       const introOverlay = document.getElementById('introOverlay');
       const introSceneBadge = document.getElementById('introSceneBadge');
       const introCaption = document.getElementById('introCaption');
+      const introBottomStack = document.getElementById('introBottomStack');
       const introNextBtn = document.getElementById('introNextBtn');
       const introActionHint = document.getElementById('introActionHint');
       const introAudioHint = document.getElementById('introAudioHint');
@@ -3037,12 +3038,22 @@
         resizeRouteMapCanvas();
       }
       function syncViewportHeight() {
+        const innerH = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 0);
         if (isIosStandalone) {
-          document.documentElement.style.setProperty('--app-h', '100vh');
+          let sat = 0;
+          try { sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0; } catch (_err) {}
+          const isPort = window.innerHeight >= window.innerWidth;
+          const scrAxis = window.screen
+            ? Math.round(isPort ? Math.max(window.screen.height, window.screen.width) : Math.min(window.screen.height, window.screen.width))
+            : 0;
+          // Fix iOS Standalone black-translucent ~47px bottom WebKit clip without overflowing non-translucent mode
+          if (sat >= 20 && scrAxis > innerH && (scrAxis - innerH) <= 84) {
+            document.documentElement.style.setProperty('--stage-h', `${scrAxis}px`);
+          } else {
+            document.documentElement.style.setProperty('--stage-h', '100%');
+          }
         } else {
-          const vv = window.visualViewport;
-          const h = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 0);
-          if (h > 180) document.documentElement.style.setProperty('--app-h', `${h}px`);
+          document.documentElement.style.setProperty('--stage-h', '100%');
         }
         const activeTag = document.activeElement && document.activeElement.tagName;
         if (activeTag !== 'INPUT' && activeTag !== 'SELECT' && activeTag !== 'TEXTAREA') {
@@ -3444,16 +3455,16 @@
 
         if (introAct === 1) {
           introSceneBadge.textContent = 'ACTO I / III • EL SANTUARIO DE KIBO';
-          introCaption.textContent = 'Durante siglos, el Latido de las Tres Campanas Sagradas mantuvo viva la música y las linternas del Santuario Otoñal...';
-          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para continuar';
+          introCaption.textContent = 'Durante siglos, el Latido de las Cinco Campanas Sagradas mantuvo viva la música y las linternas en los tres santuarios...';
+          if (introActionHint) introActionHint.textContent = 'Toca o presiona ESPACIO • Continuar';
         } else if (introAct === 2) {
           introSceneBadge.textContent = 'ACTO II / III • EL ROBO DEL RITMO';
           introCaption.textContent = '...hasta que el Cuervo Alfa del Silencio descendió, apagó las linternas y corrompió a las criaturas del bosque.';
-          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para continuar';
+          if (introActionHint) introActionHint.textContent = 'Toca o presiona ESPACIO • Continuar';
         } else {
           introSceneBadge.textContent = 'ACTO III / III • EL DESPERTAR DE LA MANADA';
           introCaption.textContent = 'Solo la Manada puede encender las 5 Campanas Sagradas de cada santuario, derrotar a los Mini-Jefes y vencer al Cuervo Alfa.';
-          if (introActionHint) introActionHint.textContent = 'Toca cualquier lugar o presiona ESPACIO para entrar al Santuario';
+          if (introActionHint) introActionHint.textContent = 'Toca o presiona ESPACIO • Entrar al Santuario';
         }
       }
 
@@ -3841,63 +3852,161 @@
       function drawIntroScene(act, t) {
         const w = viewW;
         const h = viewH;
+        const isPortrait = h > w * 1.15;
+
+        // 1. Rich twilight / crimson sky gradient
         const sky = ctx.createLinearGradient(0, 0, 0, h);
         if (act === 1) {
-          sky.addColorStop(0, '#102124'); sky.addColorStop(0.65, '#1e352f'); sky.addColorStop(1, '#121c19');
+          sky.addColorStop(0, '#0a1622');
+          sky.addColorStop(0.42, '#14292b');
+          sky.addColorStop(0.75, '#1d362f');
+          sky.addColorStop(1, '#0d1715');
         } else if (act === 2) {
-          sky.addColorStop(0, '#190b14'); sky.addColorStop(0.65, '#2b1320'); sky.addColorStop(1, '#120d12');
+          sky.addColorStop(0, '#140814');
+          sky.addColorStop(0.45, '#2b1020');
+          sky.addColorStop(0.78, '#1f0d18');
+          sky.addColorStop(1, '#0e080d');
         } else {
-          sky.addColorStop(0, '#111e26'); sky.addColorStop(0.6, '#1c332c'); sky.addColorStop(1, '#141f1c');
+          sky.addColorStop(0, '#0b1726');
+          sky.addColorStop(0.42, '#162d2f');
+          sky.addColorStop(0.75, '#1e3830');
+          sky.addColorStop(1, '#0e1917');
         }
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, h);
 
+        // 2. Twinkling twilight stars in upper sky (fills portrait sky gracefully)
+        const starCount = profile.settings.quality === 'low' ? 20 : 44;
+        for (let i = 0; i < starCount; i++) {
+          const sx = (((i * 197.31 + 31.7) % 100) / 100) * w;
+          const sy = (((i * 83.17 + 11.3) % 100) / 100) * h * 0.56;
+          const twinkle = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * (1.8 + (i % 5) * 0.45) + i * 1.7));
+          const sr = (i % 4 === 0) ? 1.8 : 1.15;
+          ctx.fillStyle = act === 2
+            ? `rgba(254, 202, 202, ${(twinkle * 0.55).toFixed(3)})`
+            : `rgba(254, 243, 199, ${twinkle.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Dynamic framing so heroes & Torii sit centered well above #introBottomStack
         const cx = w * 0.5;
-        const sc = Math.max(0.54, Math.min(1.15, Math.min(w / 820, h / 520)));
-        const groundY = h - Math.max(126, h * 0.28);
+        const stackRect = introBottomStack ? introBottomStack.getBoundingClientRect() : null;
+        const reservedBottom = stackRect && stackRect.height > 40
+          ? Math.ceil(h - stackRect.top) + 22
+          : (isPortrait ? 275 : 205);
+        const groundY = Math.max(
+          h * 0.42,
+          Math.min(h - reservedBottom - 26, isPortrait ? h * 0.60 : h * 0.64)
+        );
+        const sc = isPortrait
+          ? Math.max(0.76, Math.min(1.12, Math.min(w / 410, (groundY - 58) / 330)))
+          : Math.max(0.48, Math.min(1.15, Math.min(w / 780, (groundY - 40) / 335)));
 
         // Lightning flash on Act 2 entry
         if (act === 2 && t < 0.35 && !profile.settings.reduceFlash) {
-          ctx.fillStyle = `rgba(254, 202, 202, ${(0.35 - t) * 0.8})`;
+          ctx.fillStyle = `rgba(254, 202, 202, ${(0.35 - t) * 0.75})`;
           ctx.fillRect(0, 0, w, h);
         }
 
-        // Full-bleed Hill
-        ctx.fillStyle = act === 2 ? '#140c12' : '#0f1c18';
-        ctx.beginPath(); ctx.ellipse(cx, groundY + 95 * sc, Math.max(w * 0.75, 420), 140 * sc, 0, 0, Math.PI * 2); ctx.fill();
+        // 4. Distant twilight mountain silhouettes & drifting mist
+        ctx.fillStyle = act === 2 ? 'rgba(31, 12, 24, 0.72)' : 'rgba(13, 29, 28, 0.78)';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY + 12);
+        ctx.lineTo(0, groundY - 68 * sc);
+        ctx.quadraticCurveTo(w * 0.18, groundY - 142 * sc, w * 0.38, groundY - 72 * sc);
+        ctx.quadraticCurveTo(w * 0.56, groundY - 128 * sc, w * 0.76, groundY - 80 * sc);
+        ctx.quadraticCurveTo(w * 0.90, groundY - 134 * sc, w, groundY - 62 * sc);
+        ctx.lineTo(w, groundY + 12);
+        ctx.closePath();
+        ctx.fill();
 
-        // Uniformly scaled central intro scene (Moon + Torii + 3 Bells + Pack + Dread-Crow)
+        // Soft drifting mist band behind shrine
+        const mistShift = Math.sin(t * 0.45) * 24;
+        const mistGrad = ctx.createLinearGradient(0, groundY - 95 * sc, 0, groundY + 24 * sc);
+        if (act === 2) {
+          mistGrad.addColorStop(0, 'rgba(244, 63, 94, 0)');
+          mistGrad.addColorStop(0.55, 'rgba(159, 18, 57, 0.14)');
+          mistGrad.addColorStop(1, 'rgba(20, 12, 18, 0)');
+        } else {
+          mistGrad.addColorStop(0, 'rgba(45, 212, 191, 0)');
+          mistGrad.addColorStop(0.55, 'rgba(45, 212, 191, 0.10)');
+          mistGrad.addColorStop(1, 'rgba(15, 28, 24, 0)');
+        }
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(mistShift - 30, groundY - 95 * sc, w + 60, 120 * sc);
+
+        // 5. Full-bleed Hill + continuous ground fill to bottom edge (prevents abrupt horizon cut)
+        const groundColor = act === 2 ? '#140c12' : '#0f1c18';
+        ctx.fillStyle = groundColor;
+        ctx.beginPath();
+        ctx.ellipse(cx, groundY + 95 * sc, Math.max(w * 0.82, 440), 135 * sc, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(0, groundY + 34 * sc, w, h - (groundY + 34 * sc) + 2);
+
+        // Subtle shrine courtyard horizon highlight
+        ctx.strokeStyle = act === 2 ? 'rgba(244, 63, 94, 0.18)' : 'rgba(251, 191, 36, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, groundY + 95 * sc, Math.max(w * 0.82, 440), 135 * sc, 0, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+
+        // 6. Uniformly scaled central intro scene (Moon + Torii + 5 Sacred Bells + Pack + Dread-Crow)
         ctx.save();
         ctx.translate(cx, groundY);
         ctx.scale(sc, sc);
 
-        // Moon
-        const moonLocalY = -220;
-        ctx.fillStyle = act === 2 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(253, 224, 71, 0.16)';
-        ctx.beginPath(); ctx.arc(0, moonLocalY, 96, 0, Math.PI * 2); ctx.fill();
+        // Moon with smooth multi-stop radial glow (no flat olive ring)
+        const moonLocalY = -255;
+        const moonHalo = ctx.createRadialGradient(0, moonLocalY, 34, 0, moonLocalY, 152);
+        if (act === 2) {
+          moonHalo.addColorStop(0, 'rgba(252, 165, 165, 0.42)');
+          moonHalo.addColorStop(0.45, 'rgba(239, 68, 68, 0.18)');
+          moonHalo.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        } else {
+          moonHalo.addColorStop(0, 'rgba(254, 240, 138, 0.36)');
+          moonHalo.addColorStop(0.45, 'rgba(251, 191, 36, 0.14)');
+          moonHalo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        }
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(0, moonLocalY, 152, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = act === 2 ? '#fca5a5' : '#fef3c7';
-        ctx.beginPath(); ctx.arc(0, moonLocalY, 54, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, moonLocalY, 54, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Torii Arch
+        // Torii Arch (widened cleanly to frame all 5 Sacred Bells)
         ctx.fillStyle = act === 2 ? '#1f1018' : '#7c2d12';
-        ctx.fillRect(-95, -145, 16, 145);
-        ctx.fillRect(79, -145, 16, 145);
-        ctx.fillRect(-122, -155, 244, 18);
-        ctx.fillRect(-104, -122, 208, 11);
+        ctx.fillRect(-114, -152, 16, 152);
+        ctx.fillRect(98, -152, 16, 152);
+        ctx.fillRect(-140, -162, 280, 18);
+        ctx.fillRect(-122, -128, 244, 11);
 
-        // 3 Sacred Bells
-        [-56, 0, 56].forEach((bx, idx) => {
-          const lit = act === 1 || (act === 3 && t > 0.3 + idx * 0.35);
+        // Subtle golden trim on Torii top eaves in Acts 1 & 3
+        if (act !== 2) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.25)';
+          ctx.fillRect(-140, -162, 280, 3);
+        }
+
+        // 5 Sacred Bells (matches gameplay & narrative!)
+        [-76, -38, 0, 38, 76].forEach((bx, idx) => {
+          const lit = act === 1 || (act === 3 && t > 0.22 + idx * 0.24);
           if (lit) {
             ctx.strokeStyle = 'rgba(251, 191, 36, 0.48)';
             ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(bx, -100, 18 + ((t * 28 + idx * 14) % 28), 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(bx, -104, 14 + ((t * 28 + idx * 11) % 24), 0, Math.PI * 2);
+            ctx.stroke();
           }
           ctx.fillStyle = lit ? '#fbbf24' : '#334155';
           ctx.beginPath();
-          ctx.arc(bx, -100, 10, Math.PI, 0);
-          ctx.lineTo(bx + 12, -88);
-          ctx.lineTo(bx - 12, -88);
+          ctx.arc(bx, -104, 8.5, Math.PI, 0);
+          ctx.lineTo(bx + 10.5, -93);
+          ctx.lineTo(bx - 10.5, -93);
           ctx.closePath();
           ctx.fill();
         });
@@ -3905,37 +4014,37 @@
         // Pack & Boss animation
         if (act === 1) {
           const bop = Math.abs(Math.sin(t * 6.2));
-          drawFurryCharacter(ctx, CHARACTERS[0], -95, -18, false, t, bop * 0.5, false, 1.25);
-          drawFurryCharacter(ctx, CHARACTERS[1], 0, -10, false, t + 0.3, bop * 0.5, false, 1.25, DEFAULT_PROFILE.equipped);
-          drawFurryCharacter(ctx, CHARACTERS[2], 95, -18, true, t + 0.6, bop * 0.5, false, 1.25, DEFAULT_PROFILE.equipped);
+          drawFurryCharacter(ctx, CHARACTERS[0], -92, -18, false, t, bop * 0.5, false, 1.24);
+          drawFurryCharacter(ctx, CHARACTERS[1], 0, -10, false, t + 0.3, bop * 0.5, false, 1.24, DEFAULT_PROFILE.equipped);
+          drawFurryCharacter(ctx, CHARACTERS[2], 92, -18, true, t + 0.6, bop * 0.5, false, 1.24, DEFAULT_PROFILE.equipped);
         } else if (act === 2) {
           const p = Math.min(1, t / 1.2);
-          const crowY = -360 + p * 225;
-          drawDreadCrow(ctx, 0, crowY, t, false, 1.45);
+          const crowY = -345 + p * 185;
+          drawDreadCrow(ctx, 0, crowY, t, false, 1.42);
           if (t > 0.9) {
-            const waveR = ((t - 0.9) * 260) % 420;
+            const waveR = ((t - 0.9) * 260) % 400;
             ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
             ctx.lineWidth = 4;
             ctx.beginPath(); ctx.arc(0, crowY, waveR, 0, Math.PI * 2); ctx.stroke();
           }
-          drawFurryCharacter(ctx, CHARACTERS[0], -125, -10, false, t, 0, false, 1.1);
+          drawFurryCharacter(ctx, CHARACTERS[0], -110, -10, false, t, 0, false, 1.1);
           drawFurryCharacter(ctx, CHARACTERS[1], 0, -4, false, t, 0, false, 1.1, DEFAULT_PROFILE.equipped);
-          drawFurryCharacter(ctx, CHARACTERS[2], 125, -10, true, t, 0, false, 1.1, DEFAULT_PROFILE.equipped);
+          drawFurryCharacter(ctx, CHARACTERS[2], 110, -10, true, t, 0, false, 1.1, DEFAULT_PROFILE.equipped);
         } else {
           const p = Math.min(1, t / 0.8);
           const ringR = 40 + (t * 190) % 240;
           ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
           ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.arc(0, -15, ringR, 0, Math.PI * 2); ctx.stroke();
-          const fsc = 1.18 + p * 0.3;
+          const fsc = 1.16 + p * 0.24;
           const bop = Math.abs(Math.sin(t * 8.2));
-          drawFurryCharacter(ctx, CHARACTERS[0], -105, -18, false, t, bop * 0.8, false, fsc);
+          drawFurryCharacter(ctx, CHARACTERS[0], -98, -18, false, t, bop * 0.8, false, fsc);
           drawFurryCharacter(ctx, CHARACTERS[1], 0, -6, false, t + 0.2, bop * 0.8, false, fsc + 0.08, DEFAULT_PROFILE.equipped);
-          drawFurryCharacter(ctx, CHARACTERS[2], 105, -18, true, t + 0.4, bop * 0.8, false, fsc, DEFAULT_PROFILE.equipped);
+          drawFurryCharacter(ctx, CHARACTERS[2], 98, -18, true, t + 0.4, bop * 0.8, false, fsc, DEFAULT_PROFILE.equipped);
         }
         ctx.restore();
 
-        // Full-bleed falling leaves
+        // 7. Full-bleed falling autumn / crimson leaves
         INTRO_LEAVES.forEach((lf) => {
           const lx = (lf.x + t * 28 + Math.sin(t * 2 + lf.phase) * 20) % w;
           const ly = (lf.y + t * lf.sp) % h;
