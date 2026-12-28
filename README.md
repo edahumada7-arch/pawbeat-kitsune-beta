@@ -1,4 +1,4 @@
-# 🦊 PawBeat: Kitsune Survivors — Beta Cerrada (`v0.9.2`)
+# 🦊 PawBeat: Kitsune Survivors — Beta Cerrada (`v0.9.3`)
 
 Versión web + PWA móvil de prueba privada para **PawBeat: Kitsune Survivors**.
 
@@ -13,7 +13,7 @@ Si alguien entra a la URL sin el parámetro, verá la pantalla de **Beta Privada
 En [index.html](./index.html), busca y edita estas dos líneas:
 
 ```js
-const GAME_VERSION = 'v0.9.2';
+const GAME_VERSION = 'v0.9.3';
 const BETA_INVITE_CODE = 'KITSUNE26';
 ```
 

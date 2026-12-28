@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.2</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.3</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -33,29 +33,28 @@
     }
     .gate-shake { animation: gateShake 320ms ease-in-out; }
     html, body {
+      position: fixed;
+      inset: 0;
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #090e1c;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
       overscroll-behavior: none;
     }
     .is-hidden { display: none !important; }
-    #appShell {
-      padding-left: max(0.65rem, env(safe-area-inset-left));
-      padding-right: max(0.65rem, env(safe-area-inset-right));
-      padding-top: max(0.5rem, env(safe-area-inset-top));
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    }
-    /* Hybrid Anti-Stretch Stage: natural 16:9 on desktop, exact 100% locked flexbox fit on mobile & iOS PWA */
+    /* Permanent 100% Fullscreen Edge-to-Edge Game Stage (Desktop, Mobile & iOS PWA) */
     #gameStage {
-      position: relative;
+      position: fixed;
+      inset: 0;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 360px;
-      max-height: calc(100dvh - 116px);
+      height: 100%;
+      overflow: hidden;
+      background: #090e1c;
     }
     #gameCanvas {
       display: block;
@@ -64,120 +63,52 @@
       outline: none;
       touch-action: none;
     }
-    /* Mobile Portrait, Short Landscape & Standalone PWA: EXACT 0px overflow fit respecting iPhone Notch & Home Bar */
-    @media (max-width: 767px), (max-height: 540px) {
-      html, body {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-      #appShell {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        padding-top: max(0.45rem, env(safe-area-inset-top)) !important;
-        padding-bottom: max(0.45rem, env(safe-area-inset-bottom)) !important;
-        gap: 0.35rem !important;
-      }
-      #appHeader {
-        flex-shrink: 0;
-        padding-bottom: 0.3rem !important;
-        gap: 0.3rem !important;
-      }
-      #gameStage {
-        flex: 1 1 0% !important;
-        min-height: 0 !important;
-        height: auto !important;
-        max-height: none !important;
-        aspect-ratio: auto !important;
-      }
-      #appFooter {
-        display: none !important;
-      }
+    /* Safe-area padding inside overlays so Notch, Status Bar & Home Indicator never clip UI */
+    #titleOverlay,
+    #introOverlay,
+    #menuOverlay,
+    #pauseOverlay,
+    #gameOverOverlay {
+      padding-top: max(0.85rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+      padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+      padding-left: max(0.85rem, calc(env(safe-area-inset-left, 0px) + 0.5rem));
+      padding-right: max(0.85rem, calc(env(safe-area-inset-right, 0px) + 0.5rem));
     }
-    @media (max-height: 540px) {
-      #appHeader { flex-wrap: nowrap !important; }
-      #appHeader p, #bestBadge { display: none !important; }
+    #hudBar {
+      padding-top: max(0.45rem, calc(env(safe-area-inset-top, 0px) + 0.35rem)) !important;
+      padding-left: max(0.7rem, calc(env(safe-area-inset-left, 0px) + 0.35rem)) !important;
+      padding-right: max(0.7rem, calc(env(safe-area-inset-right, 0px) + 0.35rem)) !important;
     }
-    /* iOS Standalone PWA (black-translucent & iOS 26 status bar blur clearance) */
+    #casinoSlot,
+    #bossHud {
+      top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 84px)) !important;
+    }
+    /* iOS Standalone PWA: full physical 100lvh height & portrait status-bar blur clearance */
     html.is-standalone,
-    html.is-standalone body {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 100vh !important;
-      min-height: 100lvh !important;
-      overflow: hidden !important;
-    }
-    html.is-standalone #appShell,
-    html.is-standalone body.mobile-playing #gameStage {
+    html.is-standalone body,
+    html.is-standalone #gameStage {
       min-height: 100vh !important;
       min-height: 100lvh !important;
     }
-    @media (orientation: portrait) {
-      html.is-standalone #appShell {
-        padding-top: max(68px, calc(env(safe-area-inset-top, 0px) + 20px)) !important;
-        padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)) !important;
-      }
-    }
-    /* Immersive full-viewport combat mode on mobile or fullscreen */
-    body.mobile-playing,
-    body.is-fullscreen-fallback {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      overflow: hidden !important;
-    }
-    body.mobile-playing #appShell,
-    body.is-fullscreen-fallback #appShell {
-      max-width: none;
-      width: 100% !important;
-      height: 100% !important;
-      padding: 0 !important;
-      gap: 0 !important;
-    }
-    body.mobile-playing #appHeader,
-    body.mobile-playing #appFooter,
-    body.is-fullscreen-fallback #appHeader,
-    body.is-fullscreen-fallback #appFooter {
+    html.is-standalone .hide-in-standalone {
       display: none !important;
     }
-    body.mobile-playing #gameStage,
-    body.is-fullscreen-fallback #gameStage,
-    #gameStage:fullscreen {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-height: none !important;
-      flex: none !important;
-      aspect-ratio: auto !important;
-      border-radius: 0 !important;
-      border: 0 !important;
-    }
-    /* Protect HUD, Boss Bar, Casino Slots & Pause from iPhone Notch, iOS 26 top blur & Landscape Safe Areas */
-    body.mobile-playing #hudBar {
-      padding-top: max(0.5rem, calc(env(safe-area-inset-top, 0px) + 8px)) !important;
-      padding-left: max(0.65rem, env(safe-area-inset-left, 0px)) !important;
-      padding-right: max(0.65rem, env(safe-area-inset-right, 0px)) !important;
-    }
     @media (orientation: portrait) {
-      html.is-standalone body.mobile-playing #hudBar {
+      html.is-standalone #titleOverlay,
+      html.is-standalone #introOverlay,
+      html.is-standalone #menuOverlay {
+        padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 20px)) !important;
+        padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
+      }
+      html.is-standalone #hudBar,
+      html.is-standalone #pauseOverlay,
+      html.is-standalone #gameOverOverlay {
         padding-top: max(76px, calc(env(safe-area-inset-top, 0px) + 28px)) !important;
       }
-      html.is-standalone body.mobile-playing #pauseOverlay,
-      html.is-standalone body.mobile-playing #gameOverOverlay {
-        padding-top: max(76px, calc(env(safe-area-inset-top, 0px) + 28px)) !important;
+      html.is-standalone #pauseOverlay,
+      html.is-standalone #gameOverOverlay {
         padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
       }
-    }
-    body.mobile-playing #casinoSlot,
-    body.mobile-playing #bossHud {
-      top: var(--hud-bottom, calc(max(0.5rem, env(safe-area-inset-top, 0px) + 8px) + 96px)) !important;
     }
     #menuOverlay, #pauseOverlay, #gameOverOverlay {
       -webkit-overflow-scrolling: touch;
@@ -185,7 +116,7 @@
     }
     /* Compact short-landscape Title Screen tuning (e.g. 844x390 / 926x428 phones) */
     @media (max-height: 460px) {
-      #titleOverlay { padding: 0.45rem 0.9rem !important; }
+      #titleOverlay { padding: 0.45rem 0.95rem !important; }
       #titleLogoWrap { margin-top: -0.25rem !important; }
       #titleLogoMain { font-size: clamp(1.85rem, 6.5vw, 2.85rem) !important; }
       #titleSubPill { margin-top: 0.15rem !important; padding: 0.12rem 0.7rem !important; }
@@ -276,7 +207,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.2</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.3</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -319,54 +250,12 @@
   <div id="betaWelcomeToast" class="is-hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-teal-400/60 text-teal-200 text-xs font-extrabold shadow-xl whitespace-nowrap">
     ✨ Pase Beta activado • ¡Bienvenido!
   </div>
-  <div id="appShell" class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
-    <!-- Top Header -->
-    <header id="appHeader" class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-extrabold text-sm bg-amber-500/20 text-amber-500 border border-amber-500/30 shrink-0">
-          🐾
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight truncate">
-            PAWBEAT: KITSUNE SURVIVORS
-          </h1>
-          <p class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate">
-            Mundo infinito • 5 Campanas + 2 Mini-Jefes + Jefe 3 Fases • Tienda Furry y Jukebox
-          </p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1 sm:gap-2 text-[11px] sm:text-xs shrink-0">
-        <span id="coinBadge" class="px-2 py-1 rounded-md bg-amber-500/15 border border-amber-500/40 font-mono font-extrabold text-amber-400 tabular-nums">
-          🪙 80
-        </span>
-        <span id="bestBadge" class="hidden md:inline-block px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums text-[var(--muted-foreground)]">
-          Victorias: 0 • Mejor: 00:00
-        </span>
-        <button id="homeTitleBtn" type="button" class="px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-amber-500 font-semibold cursor-pointer">
-          Inicio
-        </button>
-        <button id="replayIntroBtn" type="button" class="px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-amber-500 font-semibold cursor-pointer">
-          Historia
-        </button>
-        <button id="audioBtn" type="button" class="px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold cursor-pointer">
-          Audio: ON
-        </button>
-        <button id="fullscreenBtn" type="button" title="Pantalla completa" class="px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-amber-500 font-bold cursor-pointer">
-          ⛶
-        </button>
-        <button id="pauseBtn" type="button" class="is-hidden px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-amber-500 font-semibold cursor-pointer">
-          Menú [ESC]
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Stage -->
-    <section id="gameStage" class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-lg">
+  <!-- PERMANENT FULLSCREEN GAME STAGE (No redundant outer header/footer!) -->
+  <section id="gameStage">
       <!-- ANIMATED TITLE / START SCREEN OVERLAY -->
-      <div id="titleOverlay" class="absolute inset-0 z-30 flex flex-col justify-between p-3.5 sm:p-6 bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85">
-        <!-- Top Row: Edition Pill, BETA Version Badge & Ambient Music Unlock -->
-        <div class="flex items-center justify-between gap-2 title-reveal-1">
+      <div id="titleOverlay" class="absolute inset-0 z-30 flex flex-col justify-between bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85">
+        <!-- Top Row: Edition Pill, BETA Version Badge & In-Game Audio / Fullscreen -->
+        <div class="flex items-center justify-between gap-2 title-reveal-1 w-full max-w-6xl mx-auto">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
             <span class="px-2.5 py-1 rounded-full bg-slate-950/75 border border-amber-400/45 text-amber-200 text-[10px] sm:text-[11px] font-extrabold tracking-wider sm:tracking-widest uppercase shadow whitespace-nowrap">
               🐾 RITMO<span class="hidden sm:inline"> • SANTUARIOS • FURRY</span>
@@ -375,12 +264,17 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.2</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.3</span>
             </span>
           </div>
-          <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
-            🔊 Activar música
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
+              🔊 Activar música
+            </button>
+            <button id="fullscreenBtn" type="button" title="Pantalla completa" class="hide-in-standalone shrink-0 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer flex items-center justify-center">
+              ⛶
+            </button>
+          </div>
         </div>
 
         <!-- Upper-Center Hero Logo (positioned cleanly above animated Torii & Furry Trio!) -->
@@ -418,7 +312,7 @@
             </span>
             <span class="text-slate-500">•</span>
             <span id="titleMetaLine" class="text-teal-300 font-mono">
-              Beta v0.9.2 • Santuarios: 0/3 • 🪙 80
+              Santuarios: 0/3 • 🪙 80
             </span>
           </div>
         </div>
@@ -581,32 +475,45 @@
       </button>
 
       <!-- SANCTUARY HUB OVERLAY (4 TABS: ROUTE MAP • GUARDIANS • WARDROBE • JUKEBOX) -->
-      <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between p-2.5 sm:p-5 bg-slate-950/94 text-amber-50 backdrop-blur-md overflow-hidden">
-        <!-- Hub Header, Golden Coins Wallet & Tabs (Scrollable inside exact screen height!) -->
-        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5">
+      <div id="menuOverlay" class="is-hidden absolute inset-0 z-20 flex flex-col justify-between bg-slate-950/95 text-amber-50 backdrop-blur-md overflow-hidden">
+        <!-- Hub Header, Golden Coins Wallet & Tabs (Scrollable inside exact fullscreen height!) -->
+        <div class="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5 w-full max-w-5xl mx-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10.5px] sm:text-xs font-extrabold">
+            <div class="min-w-0">
+              <div id="hubMissionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] sm:text-xs font-extrabold max-w-full truncate">
                 CAMPAÑA: 3 SANTUARIOS • RESTAURA I. SANTUARIO OTOÑAL
               </div>
               <h2 class="text-base sm:text-xl font-black tracking-tight mt-0.5 text-amber-50">Prepara a tu guardián furry</h2>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <!-- Prominent Golden Coins Wallet inside Hub -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <!-- Single In-Game Golden Coins Wallet -->
               <div id="hubCoinBadge" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/20 border-2 border-amber-400/75 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-sm">
                 <span>🪙</span>
                 <span id="hubCoinAmount">80</span>
-                <span class="text-[11px] font-sans font-bold opacity-90">Monedas</span>
+                <span class="hidden sm:inline text-[11px] font-sans font-bold opacity-90">Monedas</span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-lg border border-white/15 text-[10.5px] sm:text-xs font-bold max-w-full">
-                <button data-hub-tab="map" type="button" class="hub-tab px-2 sm:px-2.5 py-1.5 rounded-md cursor-pointer">🗺️ Mapa</button>
-                <button data-hub-tab="guardians" type="button" class="hub-tab px-2 sm:px-2.5 py-1.5 rounded-md cursor-pointer">🐾 Guardianes</button>
-                <button data-hub-tab="wardrobe" type="button" class="hub-tab px-2 sm:px-2.5 py-1.5 rounded-md cursor-pointer">🎩 Vestidor</button>
-                <button data-hub-tab="jukebox" type="button" class="hub-tab px-2 sm:px-2.5 py-1.5 rounded-md cursor-pointer">🎵 Jukebox</button>
+              <!-- Compact In-Game Utility Actions (No redundant outer header!) -->
+              <div class="flex items-center gap-1 text-xs">
+                <button id="homeTitleBtn" type="button" title="Pantalla de inicio" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer">
+                  🏠<span class="hidden md:inline ml-1">Inicio</span>
+                </button>
+                <button id="replayIntroBtn" type="button" title="Ver historia" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-amber-400/60 text-amber-100 font-bold cursor-pointer">
+                  📖<span class="hidden md:inline ml-1">Historia</span>
+                </button>
+                <button id="audioBtn" type="button" title="Silenciar o activar audio" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-teal-400/60 text-amber-100 font-bold cursor-pointer">
+                  🔊
+                </button>
               </div>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-white/15 text-[11px] sm:text-xs font-bold w-fit max-w-full">
+            <button data-hub-tab="map" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🗺️ Mapa</button>
+            <button data-hub-tab="guardians" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🐾 Guardianes</button>
+            <button data-hub-tab="wardrobe" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🎩 Vestidor</button>
+            <button data-hub-tab="jukebox" type="button" class="hub-tab px-2.5 py-1.5 rounded-md cursor-pointer">🎵 Jukebox</button>
           </div>
 
           <!-- TAB 0: INTERACTIVE 3-SANCTUARY ROUTE MAP -->
@@ -647,19 +554,19 @@
                   <button data-slot="scarf" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Bufanda / Capa</button>
                   <button data-slot="fur" type="button" class="slot-btn px-2.5 py-1 rounded-md border cursor-pointer">Pelaje y Aura</button>
                 </div>
-                <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[250px] overflow-y-auto pr-1"></div>
+                <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[300px] sm:max-h-[340px] overflow-y-auto pr-1"></div>
               </div>
             </div>
           </div>
 
           <!-- TAB 3: JUKEBOX MUSIC STORE (9 Tracks + Live Preview) -->
           <div id="tab-jukebox" class="hub-panel is-hidden">
-            <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 max-h-[305px] overflow-y-auto pr-1"></div>
+            <div id="jukeboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 max-h-[360px] sm:max-h-[420px] overflow-y-auto pr-1"></div>
           </div>
         </div>
 
-        <!-- Hub Footer Launch Bar (Always pinned and visible at bottom of mobile viewport!) -->
-        <div class="shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 mt-1.5 border-t border-white/15 bg-slate-950/90">
+        <!-- Hub Footer Launch Bar (Always pinned and visible at bottom of viewport!) -->
+        <div class="shrink-0 w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 mt-1.5 border-t border-white/15">
           <div id="hubLoadoutText" class="text-[11px] sm:text-xs text-slate-300 text-center sm:text-left">
             Listo para jugar • <strong>ESC:</strong> Menú en partida • <strong>ESPACIO:</strong> Dash al Ritmo
           </div>
@@ -777,16 +684,7 @@
           </button>
         </div>
       </div>
-    </section>
-
-    <!-- Bottom Strip -->
-    <footer id="appFooter" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <div id="buildStrip" class="flex flex-wrap items-center gap-1.5">
-        <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Sinergias: listas para la misión</span>
-      </div>
-      <span id="biomeBadge" class="font-medium">Zona: Santuario Otoñal • Mundo Infinito</span>
-    </footer>
-  </div>
+  </section>
 
   <script>
     (() => {
@@ -2450,7 +2348,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.2';
+      const GAME_VERSION = 'v0.9.3';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -2554,11 +2452,19 @@
       }
 
       function refreshHeaderStats() {
-        coinBadge.textContent = `🪙 ${profile.coins}`;
+        if (coinBadge) coinBadge.textContent = `🪙 ${profile.coins}`;
         if (hubCoinAmount) hubCoinAmount.textContent = String(profile.coins);
         const clearedCount = SANCTUARIES.filter((s) => profile.shrines[s.id]?.cleared).length;
-        bestBadge.textContent = `Santuarios: ${clearedCount}/3 • Victorias: ${profile.wins}`;
-        audioBtn.textContent = profile.settings.muted ? 'Audio: OFF' : 'Audio: ON';
+        if (bestBadge) bestBadge.textContent = `Santuarios: ${clearedCount}/3 • Victorias: ${profile.wins}`;
+        if (titleMetaLine) {
+          titleMetaLine.textContent = `Santuarios: ${clearedCount}/3 • Victorias: ${profile.wins} • 🪙 ${profile.coins}`;
+        }
+        if (audioBtn) audioBtn.textContent = profile.settings.muted ? '🔇' : '🔊';
+        if (titleAudioBtn) {
+          titleAudioBtn.textContent = profile.settings.muted
+            ? '🔇 Silencio'
+            : (audio.ctx && audio.ctx.state === 'running' ? '🎵 Música activa' : '🔊 Activar música');
+        }
         const ch = getCharById(profile.selectedChar);
         const sh = getSanctuaryById(profile.selectedShrine);
         const tr = profile.selectedTrack === 'auto_sanctuary' ? getTrackById(sh.trackId) : getTrackById(profile.selectedTrack);
@@ -2571,7 +2477,9 @@
             ? `Rejugar ${sh.roman}. ${sh.name} (Récord: ${fmtScore(rec.highScore)})`
             : `Restaurar ${sh.roman}. ${sh.name}`;
         }
-        hubLoadoutText.innerHTML = `<strong>${sh.roman}. ${sh.name}</strong> • <strong>${ch.name}</strong> • 🎵 <strong>${tr.name}</strong> (${tr.bpm} BPM) • <strong>ESC:</strong> Pausa`;
+        if (hubLoadoutText) {
+          hubLoadoutText.innerHTML = `<strong>${sh.roman}. ${sh.name}</strong> • <strong>${ch.name}</strong> • 🎵 <strong>${tr.name}</strong> (${tr.bpm} BPM)`;
+        }
       }
 
       function selectShrine(shrineId) {
@@ -3503,19 +3411,11 @@
         casinoSlot.classList.remove('jackpot-glow');
         pauseOverlay.classList.add('is-hidden');
         gameOverOverlay.classList.add('is-hidden');
-        pauseBtn.classList.add('is-hidden');
+        if (pauseBtn) pauseBtn.classList.add('is-hidden');
         mobileDashBtn.classList.add('is-hidden');
         if (titleStageLabel) titleStageLabel.textContent = GAME_STAGE_LABEL;
         if (titleVersionLabel) titleVersionLabel.textContent = GAME_VERSION;
-        if (titleMetaLine) {
-          const clearedCount = SANCTUARIES.filter((s) => profile.shrines[s.id] && profile.shrines[s.id].cleared).length;
-          titleMetaLine.textContent = `Beta ${GAME_VERSION} • Santuarios: ${clearedCount}/3 • 🪙 ${profile.coins}`;
-        }
-        if (titleAudioBtn) {
-          titleAudioBtn.textContent = (audio.ctx && audio.ctx.state === 'running' && !profile.settings.muted)
-            ? '🎵 Música activa'
-            : '🔊 Activar música';
-        }
+        refreshHeaderStats();
       }
 
       function drawTitleScreen(t) {
@@ -3814,7 +3714,7 @@
         casinoSlot.classList.remove('jackpot-glow');
         pauseOverlay.classList.add('is-hidden');
         gameOverOverlay.classList.add('is-hidden');
-        pauseBtn.classList.add('is-hidden');
+        if (pauseBtn) pauseBtn.classList.add('is-hidden');
         mobileDashBtn.classList.add('is-hidden');
         if (audio.ctx && audio.ctx.state === 'running') {
           introAudioHint.classList.add('is-hidden');
@@ -3853,7 +3753,7 @@
         casinoSlot.classList.remove('jackpot-glow');
         pauseOverlay.classList.add('is-hidden');
         gameOverOverlay.classList.add('is-hidden');
-        pauseBtn.classList.add('is-hidden');
+        if (pauseBtn) pauseBtn.classList.add('is-hidden');
         mobileDashBtn.classList.add('is-hidden');
         menuOverlay.classList.remove('is-hidden');
         const hasUnlockAnim = !!pendingPathUnlock;
@@ -4614,10 +4514,10 @@
         casinoSlot.classList.add('is-hidden');
         casinoSlot.classList.remove('jackpot-glow');
         hudBar.classList.remove('is-hidden');
-        pauseBtn.classList.remove('is-hidden');
+        if (pauseBtn) pauseBtn.classList.remove('is-hidden');
         mobileDashBtn.classList.remove('is-hidden');
         bossHud.classList.add('is-hidden');
-        bossHud.style.top = '72px';
+        bossHud.style.top = '';
         resetBellUI();
         refreshBuildStrip();
         addFloat(0, -68, `${shrine.roman}. ${shrine.name.toUpperCase()} (${shrine.difficulty})`, shrine.accent, 18);
@@ -4669,7 +4569,7 @@
       }
 
       function refreshBuildStrip() {
-        if (!state) return;
+        if (!state || !buildStrip) return;
         const chips = [];
         const w = state.weapons;
         if (w.foxfire.level > 0) chips.push(`Orbes Kitsune Nv.${w.foxfire.level}`);
@@ -4854,7 +4754,7 @@
           state.slotActive = null;
           casinoSlot.classList.add('is-hidden');
           casinoSlot.classList.remove('jackpot-glow');
-          bossHud.style.top = '72px';
+          bossHud.style.top = '';
           return;
         }
 
@@ -4905,7 +4805,9 @@
         slotResult.textContent = guaranteedGood ? '🏆 GIRO DE MINI-JEFE • ¡Girando premio!' : `NVL ${lvl} • ¡Girando rodillos al compás!`;
         slotResult.className = 'mt-1.5 text-center text-xs font-extrabold text-amber-200 truncate';
         casinoSlot.classList.remove('is-hidden', 'jackpot-glow');
-        if (state.bossSpawned || state.miniBossActive) bossHud.style.top = '196px';
+        if (state.bossSpawned || state.miniBossActive) {
+          bossHud.style.top = 'calc(var(--hud-bottom, 96px) + 124px)';
+        }
         slotReels.forEach((_, i) => setReelDom(i, pickRand(), false, false));
         audio.playSlotTick();
       }
@@ -6257,9 +6159,11 @@
         }
         document.getElementById('hudPulsePct').textContent = `${Math.floor(state.pulseProgress)}%`;
         document.getElementById('hudPulseBar').style.width = `${Math.min(100, state.pulseProgress)}%`;
-        const distMeters = Math.floor(Math.hypot(state.x, state.y) / 12);
-        const runTr = getActiveRunTrack(state.shrine);
-        biomeBadge.textContent = `${state.shrine.roman}. ${state.shrine.name} (${state.shrine.difficulty}) • ${distMeters}m • 🎵 ${runTr.name}`;
+        if (biomeBadge) {
+          const distMeters = Math.floor(Math.hypot(state.x, state.y) / 12);
+          const runTr = getActiveRunTrack(state.shrine);
+          biomeBadge.textContent = `${state.shrine.roman}. ${state.shrine.name} (${state.shrine.difficulty}) • ${distMeters}m • 🎵 ${runTr.name}`;
+        }
       }
 
       function draw() {
@@ -6966,15 +6870,20 @@
       if (titleAudioBtn) {
         titleAudioBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
+          const wasRunning = !!(audio.ctx && audio.ctx.state === 'running');
           audio.unlock();
           if (profile.settings.muted) {
             profile.settings.muted = false;
             audio.applyVolumes();
-            saveProfile();
-            refreshHeaderStats();
+            audio.playIntroActSfx(1);
+          } else if (wasRunning) {
+            profile.settings.muted = true;
+            audio.applyVolumes();
+          } else {
+            audio.playIntroActSfx(1);
           }
-          audio.playIntroActSfx(1);
-          titleAudioBtn.textContent = '🎵 Música activa';
+          saveProfile();
+          refreshHeaderStats();
         });
       }
       if (titlePlayBtn) {
@@ -7000,7 +6909,7 @@
         });
       }
 
-      // Fullscreen toggle (Native Fullscreen API + CSS viewport fallback for iOS Safari)
+      // Fullscreen toggle (Native Fullscreen API + CSS viewport fallback)
       const toggleFullscreenStage = async () => {
         const stage = document.getElementById('gameStage');
         if (!stage) return;
@@ -7009,12 +6918,8 @@
             await document.exitFullscreen();
           } else if (stage.requestFullscreen) {
             await stage.requestFullscreen();
-          } else {
-            document.body.classList.toggle('is-fullscreen-fallback');
           }
-        } catch (_err) {
-          document.body.classList.toggle('is-fullscreen-fallback');
-        }
+        } catch (_err) {}
         setTimeout(() => { resizeCanvas(); resizeRouteMapCanvas(); }, 80);
       };
       if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreenStage);
@@ -7031,25 +6936,27 @@
         audio.playIntroActSfx(introAct);
       });
       skipIntroBtn.addEventListener('click', openSanctuaryHub);
-      replayIntroBtn.addEventListener('click', startIntro);
+      if (replayIntroBtn) replayIntroBtn.addEventListener('click', startIntro);
 
-      // Hub & Header buttons
+      // Hub & Combat buttons
       startBtn.addEventListener('click', startRun);
       document.getElementById('retryBtn').addEventListener('click', () => openSanctuaryHub('map'));
       document.getElementById('retryQuickBtn').addEventListener('click', startRun);
-      audioBtn.addEventListener('click', () => {
-        audio.unlock();
-        profile.settings.muted = !profile.settings.muted;
-        audio.applyVolumes();
-        saveProfile();
-        refreshHeaderStats();
-      });
+      if (audioBtn) {
+        audioBtn.addEventListener('click', () => {
+          audio.unlock();
+          profile.settings.muted = !profile.settings.muted;
+          audio.applyVolumes();
+          saveProfile();
+          refreshHeaderStats();
+        });
+      }
       const togglePauseAction = (ev) => {
         if (ev) ev.stopPropagation();
         if (mode === 'playing') openPauseMenu();
         else if (mode === 'paused') closePauseMenu();
       };
-      pauseBtn.addEventListener('click', togglePauseAction);
+      if (pauseBtn) pauseBtn.addEventListener('click', togglePauseAction);
       if (hudPauseBtn) {
         hudPauseBtn.addEventListener('pointerdown', (ev) => {
           ev.preventDefault();
