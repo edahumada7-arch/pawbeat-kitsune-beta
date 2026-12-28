@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.8</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.9</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -90,7 +90,7 @@
     #bossHud {
       top: var(--hud-bottom, calc(max(0.45rem, env(safe-area-inset-top, 0px) + 0.35rem) + 76px)) !important;
     }
-    /* iOS Standalone PWA: exact visible WebView height & slim portrait status-bar clearance */
+    /* iOS Standalone PWA: exact visible WebView height & crisp portrait status-bar clearance */
     html.is-standalone .hide-in-standalone {
       display: none !important;
     }
@@ -98,15 +98,15 @@
       html.is-standalone #titleOverlay,
       html.is-standalone #introOverlay,
       html.is-standalone #menuOverlay {
-        padding-top: max(54px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+        padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
         padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
       }
       html.is-standalone #hudBar {
-        padding-top: max(48px, calc(env(safe-area-inset-top, 0px) + 4px)) !important;
+        padding-top: max(60px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
       }
       html.is-standalone #pauseOverlay,
       html.is-standalone #gameOverOverlay {
-        padding-top: max(58px, calc(env(safe-area-inset-top, 0px) + 12px)) !important;
+        padding-top: max(62px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
         padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
       }
     }
@@ -349,6 +349,20 @@
       transform: scale(0.97);
       filter: brightness(1.06);
     }
+    @keyframes bellIgnitePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.42); }
+      100% { transform: scale(1.06); }
+    }
+    .bell-lit {
+      opacity: 1 !important;
+      color: #fde047 !important;
+      font-weight: 900 !important;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.95), 0 0 14px rgba(245, 158, 11, 0.75);
+      filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.85));
+      display: inline-block;
+      animation: bellIgnitePop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -357,7 +371,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.8</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.9</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -414,7 +428,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.8</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.9</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -2522,7 +2536,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.8';
+      const GAME_VERSION = 'v0.9.9';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -5230,8 +5244,8 @@
         ['bell1', 'bell2', 'bell3', 'bell4', 'bell5'].forEach((id) => {
           const el = document.getElementById(id);
           if (!el) return;
-          el.classList.add('opacity-40');
-          el.classList.remove('text-amber-300', 'font-extrabold');
+          el.classList.add('opacity-35');
+          el.classList.remove('opacity-40', 'text-amber-300', 'font-extrabold', 'bell-lit');
         });
         const sh = state ? state.shrine : getSanctuaryById(profile.selectedShrine);
         document.getElementById('hudObjectiveLabel').textContent = `${sh.roman}. ${sh.name.toUpperCase()}`;
@@ -5252,7 +5266,10 @@
         audio.playSacredBell();
         if (profile.settings.shake) state.shake = 10;
         const el = document.getElementById(`bell${num}`);
-        if (el) { el.classList.remove('opacity-40'); el.classList.add('text-amber-300', 'font-extrabold'); }
+        if (el) {
+          el.classList.remove('opacity-35', 'opacity-40');
+          el.classList.add('text-amber-300', 'font-extrabold', 'bell-lit');
+        }
         addFloat(state.x, state.y - 56, `🔔 ¡CAMPANA ${ROMAN_BELLS[num]} ENCENDIDA! (+🪙${bellReward * multCurse} • +${fmtScore(bellPts)})`, '#fde047', 16);
         state.rings.push({ x: state.x, y: state.y, r: 20, maxR: 320, color: '#fde047', life: 0.55, maxLife: 0.55 });
         // Modest ritual heal (+14 HP) and local knockback wave (no free full-screen wipe or shield reset!)
