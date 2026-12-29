@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.16</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.17</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -30,7 +30,7 @@
         anonymize_ip: true,
         send_page_view: true,
         app_name: 'PawBeat: Kitsune Survivors',
-        app_version: 'v0.9.16'
+        app_version: 'v0.9.17'
       });
     })();
   </script>
@@ -408,7 +408,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.16</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.17</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -465,7 +465,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.16</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.17</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -1262,6 +1262,9 @@
         { id: 'head_samurai', slot: 'head', tier: 'ÉPICO', name: 'Yelmo Kabuto Carmesí', cost: 360, desc: 'Casco samurái legendario con media luna dorada.' },
         { id: 'head_halo', slot: 'head', tier: 'LEGENDARIO', name: 'Halo Celestial Kitsune', cost: 680, desc: 'Aureola dorada flotante con destello orbital vivo.' },
         { id: 'head_nine_crown', slot: 'head', tier: 'MÍTICO', name: 'Diadema de las Nueve Colas', cost: 1350, desc: 'Corona imperial con 3 llamas espectrales animadas.' },
+        { id: 'head_dragon_horns', slot: 'head', tier: 'DIVINO', name: 'Cuernos del Dragón Jade', cost: 3600, desc: 'Cuernos ancestrales de jade con perla espiritual levitando.' },
+        { id: 'head_eclipse_tiara', slot: 'head', tier: 'DIVINO', name: 'Corona del Eclipse Eterno', cost: 6800, desc: 'Media luna cósmica rodeada por anillos de plasma violeta.' },
+        { id: 'head_shogun_celestial', slot: 'head', tier: 'SUPREMO', name: 'Yelmo Shogun Supremo', cost: 15000, desc: 'Gran kabuto de oro puro con cuernos solares llameantes y rubí imperial.' },
         // FACE
         { id: 'face_none', slot: 'face', name: 'Rostro Natural', cost: 0, desc: 'Mirada clásica expresiva.' },
         { id: 'face_shades', slot: 'face', name: 'Lentes Neon Sunset', cost: 45, desc: 'Gafas oscuras con reflejo dorado.' },
@@ -1271,6 +1274,9 @@
         { id: 'face_oni_gold', slot: 'face', tier: 'ÉPICO', name: 'Máscara Oni Dorada', cost: 340, desc: 'Media máscara ceremonial de oro y colmillos.' },
         { id: 'face_monocle', slot: 'face', tier: 'LEGENDARIO', name: 'Monóculo del Eclipse', cost: 620, desc: 'Lente mágico flotante con runas turquesa giratorias.' },
         { id: 'face_spirit_flames', slot: 'face', tier: 'MÍTICO', name: 'Ojos de Fuego Espiritual', cost: 1100, desc: 'Llamas azules y doradas que arden al compás del beat.' },
+        { id: 'face_cyber_kitsune', slot: 'face', tier: 'DIVINO', name: 'Máscara Cyber-Kitsune Neon', cost: 3200, desc: 'Máscara holográfica negra y neón que pulsa con cada compás.' },
+        { id: 'face_solar_glasses', slot: 'face', tier: 'DIVINO', name: 'Lentes Estrella Supernova', cost: 5900, desc: 'Gafas estelares prismáticas con destello solar en vivo.' },
+        { id: 'face_astral_veil', slot: 'face', tier: 'SUPREMO', name: 'Ojos del Emperador Astral', cost: 12500, desc: 'Tercer ojo celestial y aura ocular de luz estelar suprema.' },
         // SCARF / CAPE / OUTFIT
         { id: 'scarf_classic', slot: 'scarf', name: 'Bufanda Clásica', cost: 0, desc: 'El color característico de tu guardián.' },
         { id: 'scarf_cape', slot: 'scarf', name: 'Capa Real Carmesí', cost: 80, desc: 'Capa ondulante roja con broche de oro.' },
@@ -1279,6 +1285,9 @@
         { id: 'scarf_kimono', slot: 'scarf', tier: 'ÉPICO', name: 'Haori Imperial de Oro', cost: 420, desc: 'Túnica ceremonial azul índigo con ribetes dorados y obi rojo.' },
         { id: 'scarf_wings', slot: 'scarf', tier: 'LEGENDARIO', name: 'Alas de Fénix Espiritual', cost: 850, desc: 'Alas ígneas animadas que aletean con cada pulso musical.' },
         { id: 'scarf_cloak_astral', slot: 'scarf', tier: 'MÍTICO', name: 'Manto del Eclipse Galáctico', cost: 1450, desc: 'Capa cósmica ondeante tejida con estrellas luminosas.' },
+        { id: 'scarf_crystal_wings', slot: 'scarf', tier: 'DIVINO', name: 'Alas de Cristal Lunar', cost: 4800, desc: 'Alas facetadas de zafiro y diamante que brillan al ritmo.' },
+        { id: 'scarf_shogun_armor', slot: 'scarf', tier: 'DIVINO', name: 'Armadura Samurái Dorada', cost: 8500, desc: 'Coraza de placas imperiales de oro, hombreras carmesí y estandarte.' },
+        { id: 'scarf_god_mantle', slot: 'scarf', tier: 'SUPREMO', name: 'Manto del Dios Kitsune', cost: 18000, desc: 'Bufanda divina flotante (Hagoromo) con 6 orbes dorados orbitales.' },
         // FUR PALETTE & AURA
         { id: 'fur_default', slot: 'fur', name: 'Pelaje Original', cost: 0, desc: 'Colores naturales de la especie.' },
         { id: 'fur_arctic', slot: 'fur', name: 'Pelaje Ártico', cost: 70, desc: 'Blanco invernal con acentos celestes.' },
@@ -1287,7 +1296,10 @@
         { id: 'fur_aura', slot: 'fur', name: 'Aura Estelar Dorada', cost: 140, desc: 'Chispas doradas orbitando a tu furry.' },
         { id: 'fur_eclipse', slot: 'fur', tier: 'ÉPICO', name: 'Pelaje Eclipse Violeta', cost: 480, desc: 'Pelaje índigo cósmico con órbita de motas astrales.' },
         { id: 'fur_golden_kitsune', slot: 'fur', tier: 'LEGENDARIO', name: 'Kitsune Dorado Solar', cost: 980, desc: 'Pelaje dorado puro con anillo solar y chispas de fuego.' },
-        { id: 'fur_nine_tails', slot: 'fur', tier: 'MÍTICO', name: 'Espíritu de las Nueve Colas', cost: 1950, desc: 'Premio máximo: abanico de colas luminosas + halo prismático.' },
+        { id: 'fur_nine_tails', slot: 'fur', tier: 'MÍTICO', name: 'Espíritu de las Nueve Colas', cost: 1950, desc: 'Abanico de colas luminosas + halo prismático animado.' },
+        { id: 'fur_jade_dragon', slot: 'fur', tier: 'DIVINO', name: 'Espíritu Dragón de Jade', cost: 5400, desc: 'Pelaje esmeralda radiante con anillo rúnico jade y chispas de tormenta.' },
+        { id: 'fur_supernova', slot: 'fur', tier: 'DIVINO', name: 'Pelaje Supernova Solar', cost: 11000, desc: 'Pelaje blanco incandescente y oro fundido con llamaradas orbitales.' },
+        { id: 'fur_celestial_emperor', slot: 'fur', tier: 'SUPREMO', name: 'Deidad Suprema de las 9 Colas', cost: 25000, desc: 'Trofeo definitivo: 9 colas divinas prismáticas, doble halo real y lluvia estelar.' },
       ];
 
       const TRACKS = [
@@ -1364,8 +1376,53 @@
           bpm: 136,
           cost: 1500,
           tier: 'MÍTICO',
-          vibe: 'Himno celestial definitivo con campanas astrales y coro épico',
+          vibe: 'Himno celestial con campanas astrales y coro épico',
           color: '#e879f9',
+        },
+        {
+          id: 'shogun_trap',
+          name: 'Shogun Koto Bass Trap',
+          bpm: 134,
+          cost: 2800,
+          tier: 'DIVINO',
+          vibe: 'Bajo 808 imperial + punteos pentatónicos estilo koto de templo',
+          color: '#ef4444',
+        },
+        {
+          id: 'neon_hyperpop',
+          name: 'Kitsune Hyperpop Rush',
+          bpm: 150,
+          cost: 4900,
+          tier: 'DIVINO',
+          vibe: 'Sintetizadores cristalinos a toda velocidad y drops neón',
+          color: '#22d3ee',
+        },
+        {
+          id: 'eclipse_dubstep',
+          name: 'Eclipse Astral Dubstep',
+          bpm: 140,
+          cost: 7800,
+          tier: 'DIVINO',
+          vibe: 'Drops pesados cósmicos con bajos resonantes y melodía lunar',
+          color: '#a855f7',
+        },
+        {
+          id: 'dragon_symphony',
+          name: 'Furia del Dragón de Jade',
+          bpm: 152,
+          cost: 13500,
+          tier: 'SUPREMO',
+          vibe: 'Power-synth orquestal imparable para dominar dificultad Pesadilla',
+          color: '#34d399',
+        },
+        {
+          id: 'eternal_kitsune_anthem',
+          name: 'Himno Eterno del Santuario',
+          bpm: 138,
+          cost: 22000,
+          tier: 'SUPREMO',
+          vibe: 'La joya definitiva del Jukebox: coro divino, arpegios dobles y gloria pura',
+          color: '#fde047',
         },
       ];
 
@@ -1598,6 +1655,96 @@
                 N.E6, N.Cs6, N.A5, N.E5, N.Gs5, N.B5, N.E6, N.Gs5, N.Fs6, 0, N.Cs6, N.A5, N.Fs5, 0, 0, 0,
               ],
             },
+            shogun_trap: {
+              roots: [[N.D2, N.D3, N.A2], [N.Eb3 * 0.5, N.Eb3, N.Bb2], [N.C2, N.C3, N.G2], [N.A2, N.A3, N.E3]],
+              bassGroove: [1, 0, 0, 1, 0, 0, 2, 0, 1, 0, 0, 3, 1, 0, 2, 0],
+              chords: [[N.D4, N.F4, N.A4, N.D5], [N.Eb4, N.G4, N.Bb4, N.D5], [N.C4, N.F4, N.G4, N.C5], [N.A3, N.Cs4, N.E4, N.A4]],
+              leadWave: 'triangle', chorusWave: 'sawtooth', bassWave: 'sine',
+              verse: [
+                N.D5, 0, N.Eb5, N.G5, N.A5, 0, N.G5, N.Eb5, N.D5, 0, N.A5, 0, N.Bb5, N.A5, N.G5, 0,
+                N.Eb5, 0, N.G5, N.Bb5, N.D6, 0, N.Bb5, N.G5, N.A5, 0, N.G5, N.F5, N.E5, 0, N.Cs5, 0,
+                N.D5, N.G5, N.A5, 0, N.D6, 0, N.Bb5, N.A5, N.G5, 0, N.Eb5, N.D5, N.C5, 0, N.G5, 0,
+                N.A5, 0, N.Bb5, N.A5, N.G5, N.F5, N.E5, N.Cs5, N.D5, 0, N.A4, 0, N.D5, 0, 0, 0,
+              ],
+              chorus: [
+                N.D6, 0, N.Bb5, N.A5, N.D6, 0, N.Eb6, N.D6, N.Bb5, 0, N.G5, N.A5, N.D6, 0, N.A5, 0,
+                N.C6, 0, N.Bb5, N.G5, N.A5, 0, N.G5, N.F5, N.E5, N.G5, N.A5, N.Cs6, N.D6, 0, N.A5, 0,
+                N.D6, N.Eb6, N.D6, N.Bb5, N.A5, 0, N.G5, N.A5, N.Bb5, 0, N.G5, N.Eb5, N.D5, 0, N.A5, 0,
+                N.C6, N.Bb5, N.A5, N.G5, N.A5, 0, N.Cs6, N.E6, N.D6, 0, N.A5, N.F5, N.D5, 0, 0, 0,
+              ],
+            },
+            neon_hyperpop: {
+              roots: [[N.C3, N.C4, N.G2], [N.G2, N.G3, N.D3], [N.A2, N.A3, N.E3], [N.F2, N.F3, N.C3]],
+              bassGroove: [1, 2, 0, 1, 1, 2, 3, 2, 1, 2, 0, 1, 3, 2, 1, 2],
+              chords: [[N.C4, N.E4, N.G4, N.B4], [N.G3, N.B3, N.D4, N.G4], [N.A3, N.C4, N.E4, N.G4], [N.F3, N.A3, N.C4, N.E4]],
+              leadWave: 'square', chorusWave: 'sawtooth', bassWave: 'sawtooth',
+              verse: [
+                N.E5, N.G5, N.C6, 0, N.B5, N.G5, N.E5, N.G5, N.D5, N.G5, N.B5, 0, N.A5, N.G5, N.D5, 0,
+                N.E5, N.A5, N.C6, 0, N.B5, N.A5, N.E5, N.G5, N.F5, N.A5, N.C6, N.D6, N.C6, 0, N.A5, 0,
+                N.E6, 0, N.D6, N.C6, N.G5, N.C6, N.E6, 0, N.D6, 0, N.B5, N.G5, N.D6, 0, N.B5, 0,
+                N.C6, N.B5, N.A5, N.E5, N.A5, N.B5, N.C6, 0, N.A5, N.C6, N.D6, N.E6, N.C6, 0, 0, 0,
+              ],
+              chorus: [
+                N.E6, N.D6, N.C6, N.G5, N.E6, 0, N.D6, N.C6, N.D6, N.B5, N.G5, N.B5, N.D6, 0, N.E6, 0,
+                N.E6, N.C6, N.A5, N.C6, N.E6, 0, N.D6, N.C6, N.C6, N.A5, N.F5, N.A5, N.C6, N.D6, N.E6, 0,
+                N.E6, 0, N.C6, N.G5, N.D6, 0, N.B5, N.G5, N.C6, 0, N.A5, N.E5, N.A5, N.B5, N.C6, 0,
+                N.D6, N.E6, N.D6, N.C6, N.B5, N.G5, N.A5, N.B5, N.C6, 0, N.G5, N.E5, N.C5, 0, 0, 0,
+              ],
+            },
+            eclipse_dubstep: {
+              roots: [[N.E2, N.E3, N.B2], [N.C2, N.C3, N.G2], [N.A2, N.A3, N.E3], [N.B2, N.B3, N.Fs3]],
+              bassGroove: [1, 0, 3, 2, 1, 1, 0, 2, 1, 0, 3, 2, 1, 3, 2, 1],
+              chords: [[N.E3, N.G3, N.B3, N.E4], [N.C4, N.E4, N.G4, N.B4], [N.A3, N.C4, N.E4, N.A4], [N.B3, N.D4, N.Fs4, N.B4]],
+              leadWave: 'sawtooth', chorusWave: 'square', bassWave: 'sawtooth',
+              verse: [
+                N.E5, 0, 0, N.G5, N.B5, 0, N.A5, N.G5, N.E5, 0, N.C5, 0, N.G5, 0, N.Fs5, 0,
+                N.E5, 0, N.A5, 0, N.C6, 0, N.B5, N.A5, N.B5, 0, N.Fs5, 0, N.B4, 0, N.D5, 0,
+                N.E5, N.G5, N.B5, 0, N.E6, 0, N.D6, N.B5, N.C6, 0, N.G5, N.E5, N.C5, 0, N.G5, 0,
+                N.A5, 0, N.E5, N.A5, N.B5, 0, N.Fs5, N.D5, N.E5, 0, 0, 0, N.B4, 0, N.E5, 0,
+              ],
+              chorus: [
+                N.E6, 0, N.B5, N.G5, N.E6, 0, N.D6, N.B5, N.C6, 0, N.G5, N.E5, N.C6, 0, N.D6, 0,
+                N.E6, 0, N.C6, N.A5, N.C6, 0, N.B5, N.A5, N.B5, 0, N.Fs5, N.D5, N.Fs5, N.B5, N.D6, 0,
+                N.E6, N.D6, N.B5, N.G5, N.A5, N.B5, N.E6, 0, N.C6, N.B5, N.G5, N.E5, N.G5, N.B5, N.C6, 0,
+                N.A5, N.C6, N.E6, N.C6, N.B5, N.Fs5, N.D5, N.Fs5, N.E5, 0, N.B5, N.G5, N.E5, 0, 0, 0,
+              ],
+            },
+            dragon_symphony: {
+              roots: [[N.G2, N.G3, N.D3], [N.Eb3 * 0.5, N.Eb3, N.Bb2], [N.F2, N.F3, N.C3], [N.D2, N.D3, N.A2]],
+              bassGroove: [1, 1, 2, 1, 1, 1, 3, 2, 1, 1, 2, 1, 3, 2, 1, 2],
+              chords: [[N.G3, N.Bb3, N.D4, N.G4], [N.Eb4, N.G4, N.Bb4, N.D5], [N.F3, N.A3, N.C4, N.F4], [N.D4, N.Fs4, N.A4, N.D5]],
+              leadWave: 'sawtooth', chorusWave: 'square', bassWave: 'sawtooth',
+              verse: [
+                N.G5, N.Bb5, N.D6, 0, N.C6, N.Bb5, N.A5, N.G5, N.Eb5, N.G5, N.Bb5, 0, N.D6, N.C6, N.Bb5, 0,
+                N.F5, N.A5, N.C6, 0, N.D6, N.C6, N.A5, N.F5, N.D5, N.Fs5, N.A5, N.D6, N.C6, 0, N.A5, 0,
+                N.G5, N.D6, N.C6, N.Bb5, N.A5, N.Bb5, N.C6, N.D6, N.Eb6, 0, N.D6, N.C6, N.Bb5, N.G5, N.Eb5, 0,
+                N.F5, N.C6, N.Bb5, N.A5, N.G5, N.A5, N.Bb5, N.C6, N.D6, 0, N.A5, N.Fs5, N.D5, 0, 0, 0,
+              ],
+              chorus: [
+                N.D6, N.Eb6, N.D6, N.Bb5, N.G5, N.Bb5, N.D6, 0, N.Eb6, N.D6, N.C6, N.Bb5, N.G5, N.Bb5, N.Eb6, 0,
+                N.C6, N.D6, N.C6, N.A5, N.F5, N.A5, N.C6, 0, N.D6, N.C6, N.A5, N.Fs5, N.A5, N.C6, N.D6, 0,
+                N.D6, 0, N.Bb5, N.G5, N.D6, 0, N.C6, N.Bb5, N.Eb6, 0, N.Bb5, N.G5, N.D6, 0, N.C6, 0,
+                N.C6, N.Bb5, N.A5, N.F5, N.D6, N.C6, N.A5, N.Fs5, N.G5, 0, N.D6, N.Bb5, N.G5, 0, 0, 0,
+              ],
+            },
+            eternal_kitsune_anthem: {
+              roots: [[N.D2, N.D3, N.A2], [N.B2, N.B3, N.Fs3], [N.G2, N.G3, N.D3], [N.A2, N.A3, N.E3]],
+              bassGroove: [1, 0, 2, 1, 1, 2, 0, 3, 1, 0, 2, 1, 3, 2, 1, 2],
+              chords: [[N.D4, N.Fs4, N.A4, N.D5], [N.B3, N.D4, N.Fs4, N.B4], [N.G3, N.B3, N.D4, N.G4], [N.A3, N.Cs4, N.E4, N.A4]],
+              leadWave: 'triangle', chorusWave: 'sawtooth', bassWave: 'triangle',
+              verse: [
+                N.D5, N.Fs5, N.A5, 0, N.D6, 0, N.Cs6, N.A5, N.B5, 0, N.Fs5, N.D5, N.B4, 0, N.Fs5, 0,
+                N.G5, N.B5, N.D6, 0, N.Cs6, N.B5, N.A5, N.G5, N.A5, 0, N.E5, N.Cs5, N.A4, 0, N.E5, 0,
+                N.Fs5, N.A5, N.D6, N.E6, N.D6, N.Cs6, N.B5, N.A5, N.B5, N.D6, N.Fs6, 0, N.E6, N.D6, N.B5, 0,
+                N.G5, N.B5, N.D6, N.B5, N.A5, N.Cs6, N.E6, N.Cs6, N.D6, 0, N.A5, N.Fs5, N.D5, 0, 0, 0,
+              ],
+              chorus: [
+                N.Fs6, 0, N.E6, N.D6, N.A5, N.D6, N.Fs6, 0, N.Fs6, N.E6, N.D6, N.B5, N.Fs5, N.B5, N.D6, 0,
+                N.D6, N.Cs6, N.B5, N.G5, N.B5, N.D6, N.E6, 0, N.E6, N.D6, N.Cs6, N.A5, N.Cs6, N.E6, N.Fs6, 0,
+                N.Fs6, N.D6, N.A5, N.D6, N.E6, N.D6, N.Cs6, N.A5, N.D6, N.B5, N.Fs5, N.B5, N.D6, N.E6, N.Fs6, 0,
+                N.D6, N.B5, N.G5, N.B5, N.E6, N.Cs6, N.A5, N.Cs6, N.D6, 0, N.Fs6, N.D6, N.D5, 0, 0, 0,
+              ],
+            },
           };
 
           this.bossLead = [
@@ -1710,16 +1857,22 @@
 
         applyVolumes() {
           if (!this.ctx || !this.musicGain || !this.sfxGain) return;
-          const m = profile.settings.muted ? 0 : profile.settings.musicVol;
+          const m = (profile.settings.muted || this.isPaused) ? 0 : profile.settings.musicVol;
           const s = profile.settings.muted ? 0 : profile.settings.sfxVol;
           const now = this.ctx.currentTime || 0;
           try {
-            this.musicGain.gain.setTargetAtTime(m * 0.85, now, 0.03);
-            this.sfxGain.gain.setTargetAtTime(s * 0.9, now, 0.03);
+            this.musicGain.gain.cancelScheduledValues(now);
+            this.musicGain.gain.setTargetAtTime(m * 0.85, now, 0.02);
+            this.sfxGain.gain.setTargetAtTime(s * 0.9, now, 0.02);
           } catch (_err) {
             this.musicGain.gain.value = m * 0.85;
             this.sfxGain.gain.value = s * 0.9;
           }
+        }
+
+        setPaused(paused) {
+          this.isPaused = !!paused;
+          this.applyVolumes();
         }
 
         setMuffled(muffled) {
@@ -2098,6 +2251,9 @@
         if (furId === 'fur_eclipse') return { primary: '#4c1d95', secondary: '#e9d5ff', ear: '#c084fc', eye: '#2dd4bf' };
         if (furId === 'fur_golden_kitsune') return { primary: '#f59e0b', secondary: '#fef9c3', ear: '#fde047', eye: '#ef4444' };
         if (furId === 'fur_nine_tails') return { primary: '#fffbeb', secondary: '#fef08a', ear: '#f472b6', eye: '#f97316' };
+        if (furId === 'fur_jade_dragon') return { primary: '#059669', secondary: '#d1fae5', ear: '#34d399', eye: '#fde047' };
+        if (furId === 'fur_supernova') return { primary: '#fef3c7', secondary: '#ffffff', ear: '#fb923c', eye: '#38bdf8' };
+        if (furId === 'fur_celestial_emperor') return { primary: '#ffffff', secondary: '#fef08a', ear: '#e879f9', eye: '#f59e0b' };
         return { primary: ch.furPrimary, secondary: ch.furSecondary, ear: ch.earInner, eye: ch.eye };
       }
 
@@ -2173,6 +2329,54 @@
               c.fillStyle = i % 2 === 0 ? '#fef08a' : `hsl(${(hue + i * 45) % 360}, 95%, 72%)`;
               c.beginPath(); c.arc(Math.cos(a) * 30, Math.sin(a) * 20 - 5, 2.8, 0, Math.PI * 2); c.fill();
             }
+          } else if (gear.fur === 'fur_jade_dragon') {
+            // Divine Emerald Jade Rune Aura + Storm Sparks
+            c.strokeStyle = `rgba(52, 211, 153, ${0.62 + effectiveBounce * 0.3})`;
+            c.lineWidth = 2.4;
+            c.beginPath(); c.arc(0, -2, 27 + effectiveBounce * 5, 0, Math.PI * 2); c.stroke();
+            for (let i = 0; i < 6; i++) {
+              const a = time * 3.6 + (i * Math.PI * 2) / 6;
+              c.fillStyle = i % 2 === 0 ? '#6ee7b7' : '#fde047';
+              c.beginPath(); c.arc(Math.cos(a) * 28, Math.sin(a) * 18 - 4, 2.6, 0, Math.PI * 2); c.fill();
+            }
+          } else if (gear.fur === 'fur_supernova') {
+            // Divine Solar Supernova Corona + Orbiting Plasma Flares
+            const sGrad = c.createRadialGradient(0, -3, 10, 0, -3, 34 + effectiveBounce * 6);
+            sGrad.addColorStop(0, 'rgba(254, 240, 138, 0.32)');
+            sGrad.addColorStop(0.65, 'rgba(249, 115, 22, 0.16)');
+            sGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            c.fillStyle = sGrad;
+            c.beginPath(); c.arc(0, -3, 34 + effectiveBounce * 6, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+            c.lineWidth = 2.2;
+            c.beginPath(); c.ellipse(0, -2, 29 + effectiveBounce * 5, 16, time * 0.9, 0, Math.PI * 2); c.stroke();
+            for (let i = 0; i < 8; i++) {
+              const a = time * 4.2 + (i * Math.PI * 2) / 8;
+              c.fillStyle = i % 2 === 0 ? '#ffffff' : '#fb923c';
+              c.beginPath(); c.arc(Math.cos(a) * 30, Math.sin(a) * 21 - 4, 2.7, 0, Math.PI * 2); c.fill();
+            }
+          } else if (gear.fur === 'fur_celestial_emperor') {
+            // SUPREME Trophy Aura: Double Radiant Imperial Halo + Starlight Orbit!
+            const hue = Math.floor(time * 135) % 360;
+            const cGrad = c.createRadialGradient(0, -3, 8, 0, -3, 38 + effectiveBounce * 7);
+            cGrad.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+            cGrad.addColorStop(0.6, 'rgba(232, 121, 249, 0.16)');
+            cGrad.addColorStop(1, 'rgba(232, 121, 249, 0)');
+            c.fillStyle = cGrad;
+            c.beginPath(); c.arc(0, -3, 38 + effectiveBounce * 7, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(253, 224, 71, 0.9)';
+            c.lineWidth = 2.5;
+            c.beginPath(); c.arc(0, -3, 28 + effectiveBounce * 5, 0, Math.PI * 2); c.stroke();
+            c.strokeStyle = `hsla(${hue}, 95%, 72%, 0.78)`;
+            c.lineWidth = 1.8;
+            c.setLineDash([6, 4]);
+            c.beginPath(); c.arc(0, -3, 34 + effectiveBounce * 6, time * 1.4, time * 1.4 + Math.PI * 2); c.stroke();
+            c.setLineDash([]);
+            for (let i = 0; i < 9; i++) {
+              const a = time * 3.8 + (i * Math.PI * 2) / 9;
+              c.fillStyle = i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? '#fde047' : `hsl(${(hue + i * 40) % 360}, 95%, 72%)`;
+              c.beginPath(); c.arc(Math.cos(a) * 33, Math.sin(a) * 23 - 5, 2.9, 0, Math.PI * 2); c.fill();
+            }
           }
         }
 
@@ -2246,11 +2450,90 @@
               c.beginPath(); c.arc(sx, sy + wave * 0.45, 1.4, 0, Math.PI * 2); c.fill();
             });
           }
+        } else if (gear.scarf === 'scarf_crystal_wings') {
+          // Divine Faceted Sapphire & Diamond Crystal Wings!
+          const flap = hasBeatClock ? (Math.cos(bp * Math.PI * 2) * 4 + hitPop * 5.5) : (Math.sin(time * 10) * 5 + beatBounce * 4);
+          c.save();
+          // Back crystal wing
+          c.fillStyle = 'rgba(56, 189, 248, 0.78)';
+          c.strokeStyle = '#e0f2fe';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(-4, 2);
+          c.lineTo(-27, -14 - flap);
+          c.lineTo(-32, 3 - flap * 0.4);
+          c.lineTo(-17, 14);
+          c.closePath();
+          c.fill(); c.stroke();
+          // Inner diamond facet
+          c.fillStyle = 'rgba(186, 230, 253, 0.85)';
+          c.beginPath();
+          c.moveTo(-6, 3);
+          c.lineTo(-20, -6 - flap * 0.65);
+          c.lineTo(-23, 5);
+          c.lineTo(-11, 10);
+          c.closePath();
+          c.fill();
+          // Front right crystal tip
+          c.fillStyle = 'rgba(125, 211, 252, 0.8)';
+          c.beginPath();
+          c.moveTo(6, 2);
+          c.lineTo(24, -10 - flap * 0.7);
+          c.lineTo(26, 4 - flap * 0.3);
+          c.lineTo(10, 10);
+          c.closePath();
+          c.fill(); c.stroke();
+          c.restore();
+        } else if (gear.scarf === 'scarf_shogun_armor') {
+          // Divine Imperial Shogun Sashimono War Banner behind back
+          const flutter = hasBeatClock ? Math.sin(beatPos * Math.PI * 2) * 2.5 : Math.sin(time * 9) * 2.5;
+          c.save();
+          c.strokeStyle = '#fde047';
+          c.lineWidth = 2;
+          c.beginPath(); c.moveTo(-11, 12); c.lineTo(-16, -24); c.stroke();
+          c.fillStyle = '#991b1b';
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(-16, -23);
+          c.lineTo(-28, -21 + flutter);
+          c.lineTo(-26, -3 + flutter);
+          c.lineTo(-13, -5);
+          c.closePath();
+          c.fill(); c.stroke();
+          c.fillStyle = '#fde047';
+          c.beginPath(); c.arc(-20, -13 + flutter * 0.6, 2.8, 0, Math.PI * 2); c.fill();
+          c.restore();
+        } else if (gear.scarf === 'scarf_god_mantle') {
+          // SUPREME Celestial Kitsune God Hagoromo Ribbon + 6 Floating Golden Orbs!
+          const wv = hasBeatClock ? Math.sin(beatPos * Math.PI * 2) * 3.5 : Math.sin(time * 8) * 3.5;
+          c.save();
+          c.strokeStyle = '#fde047';
+          c.lineWidth = 4.2;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(-24, 14 + wv);
+          c.bezierCurveTo(-28, -14 - wv, 28, -14 + wv, 24, 14 - wv);
+          c.stroke();
+          c.strokeStyle = '#fef9c3';
+          c.lineWidth = 1.6;
+          c.stroke();
+          for (let oi = 0; oi < 6; oi++) {
+            const oa = (oi / 5) * Math.PI - Math.PI;
+            const ox = Math.cos(oa) * 24;
+            const oy = Math.sin(oa) * 16 - 6 + Math.sin(time * 6 + oi) * 1.8;
+            c.fillStyle = '#fbbf24';
+            c.beginPath(); c.arc(ox, oy, 3.2, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff';
+            c.beginPath(); c.arc(ox - 0.8, oy - 0.8, 1.1, 0, Math.PI * 2); c.fill();
+          }
+          c.restore();
         }
 
         // Animated fluffy tail (or Mythic Nine-Tails Luminous Fan when fur_nine_tails is equipped!)
-        if (gear.fur === 'fur_nine_tails') {
-          const fanAngles = [-0.62, -0.32, 0, 0.32, 0.62];
+        if (gear.fur === 'fur_nine_tails' || gear.fur === 'fur_celestial_emperor') {
+          const isEmp = gear.fur === 'fur_celestial_emperor';
+          const fanAngles = isEmp ? [-0.78, -0.52, -0.26, 0, 0.26, 0.52, 0.78] : [-0.62, -0.32, 0, 0.32, 0.62];
           fanAngles.forEach((ang, ti) => {
             c.save();
             c.translate(-7, 10);
@@ -2258,7 +2541,7 @@
               ? Math.sin(beatPos * Math.PI + ti * 0.55) * 0.18
               : Math.sin(time * 9 + ti * 0.8) * 0.16;
             c.rotate(ang + sway);
-            c.fillStyle = showFlash ? '#ffffff' : (ti % 2 === 0 ? '#fffbeb' : '#fef08a');
+            c.fillStyle = showFlash ? '#ffffff' : (isEmp ? (ti % 2 === 0 ? '#ffffff' : '#fef08a') : (ti % 2 === 0 ? '#fffbeb' : '#fef08a'));
             c.beginPath();
             c.moveTo(0, 2);
             c.quadraticCurveTo(-22, -4, -18, -22);
@@ -2266,7 +2549,7 @@
             c.closePath();
             c.fill();
             if (!showFlash) {
-              c.fillStyle = ti === 2 ? '#f472b6' : '#f59e0b';
+              c.fillStyle = isEmp ? `hsl(${(Math.floor(time * 120) + ti * 48) % 360}, 95%, 68%)` : (ti === 2 ? '#f472b6' : '#f59e0b');
               c.beginPath(); c.arc(-16, -19, 3.6, 0, Math.PI * 2); c.fill();
             }
             c.restore();
@@ -2297,14 +2580,17 @@
           c.restore();
         }
 
-        // Body (or Imperial Gold Kimono Haori when scarf_kimono is equipped!)
-        c.fillStyle = showFlash ? '#ffffff' : (gear.scarf === 'scarf_kimono' ? '#1e3a8a' : fur.primary);
+        // Body (Kimono Haori or Golden Shogun Armor when equipped!)
+        c.fillStyle = showFlash ? '#ffffff' : (
+          gear.scarf === 'scarf_kimono' ? '#1e3a8a'
+          : gear.scarf === 'scarf_shogun_armor' ? '#b45309'
+          : fur.primary
+        );
         c.beginPath();
         c.roundRect(-10, 1, 20, 17, 7);
         c.fill();
         if (!showFlash) {
           if (gear.scarf === 'scarf_kimono') {
-            // Gold kimono lapels + crimson obi sash
             c.strokeStyle = '#fbbf24';
             c.lineWidth = 2.2;
             c.beginPath(); c.moveTo(-6, 2); c.lineTo(1, 11); c.lineTo(7, 2); c.stroke();
@@ -2312,6 +2598,16 @@
             c.fillRect(-10, 10, 20, 4);
             c.fillStyle = '#fde047';
             c.fillRect(-3, 10, 6, 4);
+          } else if (gear.scarf === 'scarf_shogun_armor') {
+            // Layered Golden Samurai Armor Plates + Crimson Pauldrons
+            c.fillStyle = '#fbbf24';
+            c.fillRect(-9, 4, 18, 3.5);
+            c.fillRect(-9, 9.5, 18, 3.5);
+            c.fillStyle = '#dc2626';
+            c.fillRect(-12, 1, 5, 6);
+            c.fillRect(7, 1, 5, 6);
+            c.fillStyle = '#fef08a';
+            c.beginPath(); c.arc(0, 6, 2.2, 0, Math.PI * 2); c.fill();
           } else {
             c.fillStyle = fur.secondary;
             c.beginPath();
@@ -2328,6 +2624,9 @@
         else if (gear.scarf === 'scarf_kimono') scarfCol = '#fbbf24';
         else if (gear.scarf === 'scarf_wings') scarfCol = '#f97316';
         else if (gear.scarf === 'scarf_cloak_astral') scarfCol = '#c084fc';
+        else if (gear.scarf === 'scarf_crystal_wings') scarfCol = '#38bdf8';
+        else if (gear.scarf === 'scarf_shogun_armor') scarfCol = '#dc2626';
+        else if (gear.scarf === 'scarf_god_mantle') scarfCol = '#fde047';
         else if (gear.scarf === 'scarf_rainbow') scarfCol = `hsl(${Math.floor(time * 140) % 360}, 90%, 58%)`;
 
         c.fillStyle = showFlash ? '#ffffff' : scarfCol;
@@ -2464,6 +2763,58 @@
               c.fillStyle = '#fef08a';
               c.beginPath(); c.arc(ex, ey, 2.3, 0, Math.PI * 2); c.fill();
             });
+          } else if (gear.face === 'face_cyber_kitsune') {
+            // Divine Holographic Neon Cyber-Kitsune Mask
+            c.fillStyle = '#0f172a';
+            c.strokeStyle = '#22d3ee';
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(-9, -15); c.lineTo(10, -15); c.lineTo(11, -7); c.lineTo(2, -3); c.lineTo(-8, -7);
+            c.closePath();
+            c.fill(); c.stroke();
+            c.fillStyle = '#f43f5e';
+            c.fillRect(-6, -12, 4, 2);
+            c.fillRect(3, -12, 4, 2);
+            c.strokeStyle = '#fde047';
+            c.lineWidth = 1.1;
+            c.beginPath(); c.moveTo(-5, -8); c.lineTo(-2, -6); c.moveTo(7, -8); c.lineTo(4, -6); c.stroke();
+          } else if (gear.face === 'face_solar_glasses') {
+            // Divine Prismatic Supernova Star Shades
+            const drawStar = (cx, cy, r) => {
+              c.beginPath();
+              for (let k = 0; k < 10; k++) {
+                const rad = k % 2 === 0 ? r : r * 0.48;
+                const ang = (k * Math.PI) / 5 - Math.PI / 2;
+                if (k === 0) c.moveTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+                else c.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+              }
+              c.closePath(); c.fill(); c.stroke();
+            };
+            c.fillStyle = `hsl(${Math.floor(time * 160) % 360}, 95%, 62%)`;
+            c.strokeStyle = '#fef08a';
+            c.lineWidth = 1.2;
+            drawStar(-3.5, -11, 5.2);
+            drawStar(5.8, -11, 5.2);
+            c.fillStyle = '#ffffff';
+            c.fillRect(-0.5, -12, 3, 1.5);
+          } else if (gear.face === 'face_astral_veil') {
+            // SUPREME Astral Emperor Eyes + Radiant Celestial Third Eye!
+            const pulse = 1 + effectiveBounce * 0.35;
+            [[-3.5, -11], [5.5, -11]].forEach(([ex, ey]) => {
+              c.fillStyle = 'rgba(253, 224, 71, 0.45)';
+              c.beginPath(); c.arc(ex, ey, 4.6 * pulse, 0, Math.PI * 2); c.fill();
+              c.fillStyle = '#ffffff';
+              c.beginPath(); c.arc(ex, ey, 2.2, 0, Math.PI * 2); c.fill();
+            });
+            // Glowing Third Eye on forehead
+            c.fillStyle = '#e879f9';
+            c.strokeStyle = '#fde047';
+            c.lineWidth = 1.2;
+            c.beginPath();
+            c.ellipse(1, -17.5, 4.2, 2.2, 0, 0, Math.PI * 2);
+            c.fill(); c.stroke();
+            c.fillStyle = '#ffffff';
+            c.beginPath(); c.arc(1, -17.5, 1.2, 0, Math.PI * 2); c.fill();
           }
 
           // HEAD COSMETICS
@@ -2561,6 +2912,60 @@
             });
             c.fillStyle = '#f43f5e';
             c.beginPath(); c.arc(0, -23.5, 2.4, 0, Math.PI * 2); c.fill();
+          } else if (gear.head === 'head_dragon_horns') {
+            // Divine Ancestral Jade Dragon Horns + Levitating Spirit Pearl
+            c.strokeStyle = '#34d399';
+            c.lineWidth = 3.2;
+            c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-7, -20); c.quadraticCurveTo(-17, -29, -13, -38); c.stroke();
+            c.beginPath(); c.moveTo(7, -20); c.quadraticCurveTo(17, -29, 13, -38); c.stroke();
+            c.strokeStyle = '#a7f3d0';
+            c.lineWidth = 1.2;
+            c.beginPath(); c.moveTo(-11, -28); c.lineTo(-17, -30); c.moveTo(11, -28); c.lineTo(17, -30); c.stroke();
+            const py = -31 - Math.sin(time * 5.5) * 2;
+            c.fillStyle = '#fde047';
+            c.beginPath(); c.arc(0, py, 3.6 + effectiveBounce * 0.9, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff';
+            c.beginPath(); c.arc(-1, py - 1, 1.3, 0, Math.PI * 2); c.fill();
+          } else if (gear.head === 'head_eclipse_tiara') {
+            // Divine Eternal Eclipse Crescent + Violet Plasma Ring
+            const cy = -31 - Math.sin(time * 4.5) * 1.8;
+            c.strokeStyle = 'rgba(192, 132, 252, 0.85)';
+            c.lineWidth = 1.8;
+            c.beginPath(); c.ellipse(0, cy + 2, 16, 4.5, 0, 0, Math.PI * 2); c.stroke();
+            c.fillStyle = '#fde047';
+            c.beginPath(); c.arc(0, cy, 7, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#1e1b4b';
+            c.beginPath(); c.arc(2.6, cy - 1, 5.5, 0, Math.PI * 2); c.fill();
+            const ga = time * 4;
+            c.fillStyle = '#2dd4bf';
+            c.beginPath(); c.arc(Math.cos(ga) * 16, cy + 2 + Math.sin(ga) * 4.5, 2.2, 0, Math.PI * 2); c.fill();
+          } else if (gear.head === 'head_shogun_celestial') {
+            // SUPREME Golden Shogun Kabuto with Blazing Solar Horns & Imperial Ruby!
+            c.fillStyle = '#d97706';
+            c.strokeStyle = '#fef08a';
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.arc(0, -17, 14.5, Math.PI, 0);
+            c.lineTo(18, -14.5); c.lineTo(-18, -14.5);
+            c.closePath();
+            c.fill(); c.stroke();
+            // Grand Flaming Golden Horns
+            c.strokeStyle = '#fde047';
+            c.lineWidth = 3.2;
+            c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-2, -23); c.quadraticCurveTo(-18, -28, -20, -40); c.stroke();
+            c.beginPath(); c.moveTo(2, -23); c.quadraticCurveTo(18, -28, 20, -40); c.stroke();
+            // Imperial Ruby Crest + Floating Crown Flame
+            c.fillStyle = '#f43f5e';
+            c.beginPath(); c.arc(0, -23, 3.4, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff';
+            c.beginPath(); c.arc(-0.8, -23.8, 1.2, 0, Math.PI * 2); c.fill();
+            const fy = -34 - effectiveBounce * 3.5;
+            c.fillStyle = '#f97316';
+            c.beginPath(); c.arc(0, fy, 3.6, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fef08a';
+            c.beginPath(); c.arc(0, fy + 0.8, 1.8, 0, Math.PI * 2); c.fill();
           }
         }
         c.restore();
@@ -2691,7 +3096,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.16';
+      const GAME_VERSION = 'v0.9.17';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -3053,12 +3458,16 @@
 
       function spawnWardrobeSparkles(tier) {
         wardrobeFx.ring = 1;
-        wardrobeFx.ringColor = tier === 'MÍTICO' ? '#e879f9' : tier === 'LEGENDARIO' ? '#fbbf24' : '#2dd4bf';
-        const palette = tier === 'MÍTICO'
-          ? ['#e879f9', '#fde047', '#fb7185']
-          : tier === 'LEGENDARIO'
-            ? ['#fde047', '#f59e0b', '#ffffff']
-            : ['#2dd4bf', '#fde047', '#38bdf8'];
+        wardrobeFx.ringColor = tier === 'SUPREMO' ? '#fde047' : tier === 'DIVINO' ? '#34d399' : tier === 'MÍTICO' ? '#e879f9' : tier === 'LEGENDARIO' ? '#fbbf24' : '#2dd4bf';
+        const palette = tier === 'SUPREMO'
+          ? ['#fde047', '#ffffff', '#f43f5e', '#e879f9']
+          : tier === 'DIVINO'
+            ? ['#34d399', '#22d3ee', '#fde047', '#ffffff']
+            : tier === 'MÍTICO'
+              ? ['#e879f9', '#fde047', '#fb7185']
+              : tier === 'LEGENDARIO'
+                ? ['#fde047', '#f59e0b', '#ffffff']
+                : ['#2dd4bf', '#fde047', '#38bdf8'];
         for (let i = 0; i < 18; i++) {
           const ang = (i * Math.PI * 2) / 18 + Math.random() * 0.3;
           const spd = 48 + Math.random() * 88;
@@ -3899,6 +4308,12 @@
       }
 
       function getRarityBadgeHtml(tier) {
+        if (tier === 'SUPREMO') {
+          return '<span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-yellow-300 via-amber-400 to-rose-500 text-slate-950 font-black text-[9px] tracking-wider shadow-[0_0_10px_rgba(253,224,71,0.5)]">♛ SUPREMO</span>';
+        }
+        if (tier === 'DIVINO') {
+          return '<span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400 via-cyan-300 to-teal-400 text-slate-950 font-black text-[9px] tracking-wider shadow">✧ DIVINO</span>';
+        }
         if (tier === 'MÍTICO') {
           return '<span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-fuchsia-500 via-amber-400 to-rose-500 text-slate-950 font-black text-[9px] tracking-wider shadow">✦ MÍTICO</span>';
         }
@@ -3948,13 +4363,17 @@
           const popCls = lastEquippedItemAnim === it.id ? 'select-spring' : '';
           const tierBorder = equipped
             ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
-            : it.tier === 'MÍTICO'
-              ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
-              : it.tier === 'LEGENDARIO'
-                ? 'border-amber-400/45 bg-slate-900/88'
-                : it.tier === 'ÉPICO'
-                  ? 'border-purple-400/40 bg-slate-900/85'
-                  : 'border-white/15 bg-slate-900/80';
+            : it.tier === 'SUPREMO'
+              ? 'border-yellow-300/75 bg-gradient-to-br from-amber-950/60 via-rose-950/45 to-slate-900/95 shadow-[0_0_16px_rgba(253,224,71,0.16)]'
+              : it.tier === 'DIVINO'
+                ? 'border-emerald-400/60 bg-gradient-to-br from-emerald-950/45 via-slate-900/90 to-cyan-950/40'
+                : it.tier === 'MÍTICO'
+                  ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
+                  : it.tier === 'LEGENDARIO'
+                    ? 'border-amber-400/45 bg-slate-900/88'
+                    : it.tier === 'ÉPICO'
+                      ? 'border-purple-400/40 bg-slate-900/85'
+                      : 'border-white/15 bg-slate-900/80';
 
           const card = document.createElement('div');
           card.className = `${popCls} p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 text-amber-50 cursor-pointer transition-all ${tierBorder}`;
@@ -4114,13 +4533,17 @@
             ? 'border-teal-400 bg-slate-900/95 ring-1 ring-teal-400/50 shadow-[0_0_20px_rgba(45,212,191,0.18)]'
             : equipped
               ? 'border-amber-400 bg-slate-900/95 ring-1 ring-amber-400/45 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
-              : tr.tier === 'MÍTICO'
-                ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
-                : tr.tier === 'LEGENDARIO'
-                  ? 'border-amber-400/45 bg-slate-900/88'
-                  : tr.tier === 'ÉPICO'
-                    ? 'border-purple-400/40 bg-slate-900/85'
-                    : 'border-white/15 bg-slate-900/80';
+              : tr.tier === 'SUPREMO'
+                ? 'border-yellow-300/75 bg-gradient-to-br from-amber-950/60 via-rose-950/45 to-slate-900/95 shadow-[0_0_18px_rgba(253,224,71,0.16)]'
+                : tr.tier === 'DIVINO'
+                  ? 'border-emerald-400/60 bg-gradient-to-br from-emerald-950/45 via-slate-900/90 to-cyan-950/40'
+                  : tr.tier === 'MÍTICO'
+                    ? 'border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/40 via-slate-900/90 to-amber-950/35'
+                    : tr.tier === 'LEGENDARIO'
+                      ? 'border-amber-400/45 bg-slate-900/88'
+                      : tr.tier === 'ÉPICO'
+                        ? 'border-purple-400/40 bg-slate-900/85'
+                        : 'border-white/15 bg-slate-900/80';
 
           // 3A) Single live equalizer: previewing track wins exclusively; otherwise equipped track animates
           const eqHtml = isPreviewing
@@ -5644,17 +6067,40 @@
           .join('');
       }
 
+      let pauseCalibrating = false;
+      let calTapSamples = [];
+
       function openPauseMenu() {
         if (mode !== 'playing') return;
         mode = 'paused';
-        audio.setMuffled(true);
+        pauseCalibrating = false;
+        calTapSamples = [];
+        pointerDrag = null;
+        Object.keys(keys).forEach((k) => { keys[k] = false; });
+        if (state) {
+          state.songAudioOrigin = null;
+          state.nextStepAudioTime = null;
+          state.dashBufferTimer = 0;
+        }
+        if (mobileDashBtn) {
+          mobileDashBtn.classList.remove('dash-on-beat', 'dash-perfect-hit');
+        }
+        audio.setPaused(true);
+        audio.setMuffled(false);
         syncPauseUI();
         pauseOverlay.classList.remove('is-hidden');
       }
 
       function closePauseMenu() {
         if (mode !== 'paused') return;
+        pauseCalibrating = false;
+        calTapSamples = [];
         mode = 'playing';
+        if (state) {
+          state.songAudioOrigin = null;
+          state.nextStepAudioTime = null;
+        }
+        audio.setPaused(false);
         audio.setMuffled(false);
         pauseOverlay.classList.add('is-hidden');
         try { canvas.focus(); } catch (_err) {}
@@ -5721,6 +6167,10 @@
       }
 
       function bankRunCoinsAndExit(restartImmediately = false) {
+        pauseCalibrating = false;
+        calTapSamples = [];
+        audio.setPaused(false);
+        audio.setMuffled(false);
         casinoSlot.classList.add('is-hidden');
         if (state) {
           let dirty = false;
@@ -6453,7 +6903,7 @@
           }
           return;
         }
-        if (!state || (mode !== 'playing' && mode !== 'paused')) return;
+        if (!state || (mode !== 'playing' && !(mode === 'paused' && pauseCalibrating))) return;
         const runTrack = getActiveRunTrack(state.shrine);
         const beatInt = 60 / runTrack.bpm;
         const stepInt = beatInt / 4;
@@ -7377,8 +7827,8 @@
         ctx.fillRect(0, 0, w, h);
         if (!state) return;
 
-        const sx = profile.settings.shake ? (Math.random() - 0.5) * state.shake : 0;
-        const sy = profile.settings.shake ? (Math.random() - 0.5) * state.shake : 0;
+        const sx = (mode === 'playing' && profile.settings.shake) ? (Math.random() - 0.5) * state.shake : 0;
+        const sy = (mode === 'playing' && profile.settings.shake) ? (Math.random() - 0.5) * state.shake : 0;
         const zoom = getCombatZoom();
         const halfWorldW = (w / 2) / zoom;
         const halfWorldH = (h / 2) / zoom;
@@ -8085,17 +8535,21 @@
         }
         ctx.restore();
 
-        // Instant zero-lag sync on Mobile Dash Pad (exact lockstep with beat window & cooldown!)
+        // Instant zero-lag sync on Mobile Dash Pad (frozen cleanly while paused!)
         if (mobileDashBtn && !mobileDashBtn.classList.contains('is-hidden')) {
-          const dashReady = state.dashCd <= 0;
-          const justPerfect = !!(judge && judge.perfect && judge.timer > 0.28);
-          mobileDashBtn.classList.toggle('dash-on-beat', isPerfectWin && dashReady && !justPerfect);
-          mobileDashBtn.classList.toggle('dash-perfect-hit', justPerfect);
-          if (dashReady) {
-            mobileDashBtn.style.opacity = '1';
+          if (mode !== 'playing') {
+            mobileDashBtn.classList.remove('dash-on-beat', 'dash-perfect-hit');
           } else {
-            const cdFrac = Math.min(1, state.dashCd / Math.max(0.1, state.dashCdMax || state.ch.dashCd));
-            mobileDashBtn.style.opacity = String((0.52 + (1 - cdFrac) * 0.34).toFixed(2));
+            const dashReady = state.dashCd <= 0;
+            const justPerfect = !!(judge && judge.perfect && judge.timer > 0.28);
+            mobileDashBtn.classList.toggle('dash-on-beat', isPerfectWin && dashReady && !justPerfect);
+            mobileDashBtn.classList.toggle('dash-perfect-hit', justPerfect);
+            if (dashReady) {
+              mobileDashBtn.style.opacity = '1';
+            } else {
+              const cdFrac = Math.min(1, state.dashCd / Math.max(0.1, state.dashCdMax || state.ch.dashCd));
+              mobileDashBtn.style.opacity = String((0.52 + (1 - cdFrac) * 0.34).toFixed(2));
+            }
           }
         }
 
@@ -8415,7 +8869,17 @@
       });
 
       // Rhythm Sync Calibration Controls (iOS Speaker / AirPods BT / 4-Tap Live Auto-Calibrate)
-      let calTapSamples = [];
+      const stopPauseCalibration = () => {
+        pauseCalibrating = false;
+        calTapSamples = [];
+        if (mode === 'paused') {
+          if (state) {
+            state.songAudioOrigin = null;
+            state.nextStepAudioTime = null;
+          }
+          audio.setPaused(true);
+        }
+      };
       const setAudioOffsetMs = (msVal, statusText = null) => {
         const clamped = Math.max(-150, Math.min(250, Math.round(msVal / 5) * 5));
         profile.settings.audioOffsetMs = clamped;
@@ -8427,7 +8891,7 @@
       const audioOffsetSliderEl = document.getElementById('audioOffsetSlider');
       if (audioOffsetSliderEl) {
         audioOffsetSliderEl.addEventListener('input', (e) => {
-          calTapSamples = [];
+          stopPauseCalibration();
           const val = Number(e.target.value) || 0;
           setAudioOffsetMs(val, val === 0
             ? 'Modo automático activo (compensa iOS por defecto).'
@@ -8437,7 +8901,7 @@
       const calSpeakerBtn = document.getElementById('calSpeakerBtn');
       if (calSpeakerBtn) {
         calSpeakerBtn.addEventListener('click', () => {
-          calTapSamples = [];
+          stopPauseCalibration();
           audio.unlock();
           audio.sfx(520, 760, 0.07, 'triangle', 0.08);
           setAudioOffsetMs(0, '📱 Calibrado para bocina / cable (Auto 0 ms).');
@@ -8446,7 +8910,7 @@
       const calBtBtn = document.getElementById('calBtBtn');
       if (calBtBtn) {
         calBtBtn.addEventListener('click', () => {
-          calTapSamples = [];
+          stopPauseCalibration();
           audio.unlock();
           audio.sfx(580, 880, 0.07, 'triangle', 0.08);
           setAudioOffsetMs(160, '🎧 Calibrado para AirPods / Bluetooth (+160 ms).');
@@ -8457,21 +8921,32 @@
         calTapBtn.addEventListener('pointerdown', (ev) => {
           ev.preventDefault();
           audio.unlock();
-          audio.setMuffled(false);
+          const st = document.getElementById('calTapStatus');
+          if (!pauseCalibrating) {
+            pauseCalibrating = true;
+            calTapSamples = [];
+            if (state) {
+              state.songAudioOrigin = null;
+              state.nextStepAudioTime = null;
+            }
+            audio.setPaused(false);
+            audio.setMuffled(false);
+            audio.sfx(660, 880, 0.06, 'sine', 0.08);
+            if (st) st.textContent = '🎵 Escucha el compás y toca 4 veces (0/4)…';
+            return;
+          }
           const timing = getBeatTiming();
           calTapSamples.push(timing.signedSec * 1000);
           audio.sfx(784, 1046, 0.06, 'sine', 0.09);
           haptic(10);
-          const st = document.getElementById('calTapStatus');
           if (calTapSamples.length < 4) {
             if (st) st.textContent = `🎵 Toca al golpe de la música: ${calTapSamples.length}/4…`;
           } else {
             const avgErr = calTapSamples.reduce((a, b) => a + b, 0) / calTapSamples.length;
             const nextMs = Math.max(-150, Math.min(250, Math.round(((Number(profile.settings.audioOffsetMs) || 0) + avgErr) / 5) * 5));
-            calTapSamples = [];
+            stopPauseCalibration();
             setAudioOffsetMs(nextMs, `✅ ¡Auto-calibrado a ${nextMs >= 0 ? '+' : ''}${nextMs} ms! Vuelve al juego.`);
             audio.playSacredBell();
-            if (mode === 'paused') setTimeout(() => { if (mode === 'paused') audio.setMuffled(true); }, 650);
           }
         });
       }
