@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.13</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.14</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -30,7 +30,7 @@
         anonymize_ip: true,
         send_page_view: true,
         app_name: 'PawBeat: Kitsune Survivors',
-        app_version: 'v0.9.13'
+        app_version: 'v0.9.14'
       });
     })();
   </script>
@@ -151,10 +151,19 @@
       #titleSubText { font-size: 0.7rem !important; letter-spacing: 0.18em !important; }
       #titlePlayBtn, #titleMapBtn { padding: 0.4rem 0.95rem !important; font-size: 0.76rem !important; }
     }
-    /* Ergonomic Beat-Pulse Dash Pad */
+    /* Ergonomic Beat-Pulse Dash Pad (instant frame-accurate sync, zero CSS lag) */
+    #mobileDashBtn {
+      transition: none !important;
+      will-change: transform, box-shadow;
+    }
     .dash-on-beat {
-      box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.95), 0 0 26px rgba(251, 191, 36, 0.9) !important;
-      transform: scale(1.06);
+      box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.98), 0 0 28px rgba(251, 191, 36, 0.95) !important;
+      filter: brightness(1.12);
+      transform: scale(1.07);
+    }
+    .dash-perfect-hit {
+      box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.98), 0 0 32px rgba(253, 224, 71, 1) !important;
+      transform: scale(0.95);
     }
     .card-hover {
       transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
@@ -399,7 +408,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.13</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.14</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -456,7 +465,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.13</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.14</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -1441,7 +1450,7 @@
             },
             bamboo_lofi: {
               roots: [[N.E2, N.E3, N.B2], [N.C3, N.C4, N.G2], [N.G2, N.G3, N.D3], [N.D2, N.D3, N.A2]],
-              bassGroove: [1, 0, 0, 1, 0, 0, 2, 0, 0, 1, 3, 0, 0, 2, 0, 0],
+              bassGroove: [1, 0, 0, 1, 0, 0, 2, 0, 1, 0, 3, 0, 0, 2, 0, 0],
               chords: [[N.E3, N.G3, N.B3, N.D4], [N.C4, N.E4, N.G4, N.B4], [N.G3, N.B3, N.D4, N.Fs4], [N.D4, N.Fs4, N.A4, N.C5]],
               leadWave: 'sine', chorusWave: 'triangle', bassWave: 'triangle',
               verse: [
@@ -1779,11 +1788,16 @@
           }
         }
 
-        playStep16(trackId = 'electro_shrine', groove = 1, isBoss = false, bossType = 'crow') {
-          if (profile.settings.muted || !this.ctx || !this.musicFilter) return;
+        playStep16(trackId = 'electro_shrine', groove = 1, isBoss = false, bossType = 'crow', scheduleTime = null) {
+          if (profile.settings.muted || !this.ctx || !this.musicFilter) {
+            this.step16 += 1;
+            return;
+          }
           try {
             const pat = this.patterns[trackId] || this.patterns.electro_shrine;
-            const t = this.ctx.currentTime;
+            const t = (typeof scheduleTime === 'number' && Number.isFinite(scheduleTime))
+              ? Math.max(this.ctx.currentTime, scheduleTime)
+              : this.ctx.currentTime;
             const step = this.step16;
             const inBar = step % 16;
             const barIdx = Math.floor(step / 16) % 16;
@@ -1791,31 +1805,51 @@
             const isChorus = barIdx >= 8;
             const dest = this.musicFilter;
 
-            // 1. Kick
-            const kickHit = trackId === 'bamboo_lofi'
-              ? (inBar === 0 || inBar === 7 || inBar === 10 || (isBoss && inBar === 14))
-              : (inBar % 4 === 0 || (isBoss && (inBar === 14 || (bossType === 'lunar' && inBar === 6))));
-            if (kickHit) {
+            // 1. Kick — Clear quarter-note pulse across all 3 Temples (syncopations use softer ghost gain!)
+            const isMainBeat = (inBar % 4 === 0);
+            const mainKickHit = trackId === 'bamboo_lofi'
+              ? (inBar === 0 || inBar === 8)
+              : isMainBeat;
+            const ghostKickHit = trackId === 'bamboo_lofi'
+              ? (inBar === 10 || (isBoss && inBar === 14))
+              : (isBoss && (inBar === 14 || (bossType === 'lunar' && inBar === 6)));
+            if (mainKickHit || ghostKickHit) {
               const osc = this.ctx.createOscillator();
               const g = this.ctx.createGain();
               osc.type = 'sine';
-              osc.frequency.setValueAtTime(trackId === 'lunar_chiptune' ? 190 : 158, t);
-              osc.frequency.exponentialRampToValueAtTime(44, t + 0.11);
-              g.gain.setValueAtTime(0.32, t);
-              g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+              const isGhost = !mainKickHit;
+              const startFreq = trackId === 'lunar_chiptune' ? 192 : trackId === 'bamboo_lofi' ? 148 : 162;
+              osc.frequency.setValueAtTime(isGhost ? startFreq * 0.88 : startFreq, t);
+              osc.frequency.exponentialRampToValueAtTime(44, t + (isGhost ? 0.08 : 0.11));
+              g.gain.setValueAtTime(isGhost ? 0.16 : 0.34, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + (isGhost ? 0.095 : 0.135));
               osc.connect(g).connect(dest);
-              osc.start(t); osc.stop(t + 0.14);
+              osc.start(t); osc.stop(t + (isGhost ? 0.105 : 0.145));
             }
 
-            // 2. Snare / Clap
+            // 1b. Temple II (bamboo_lofi) crisp bamboo woodblock beat-anchor on every quarter note (0, 4, 8, 12)
+            if (trackId === 'bamboo_lofi' && isMainBeat) {
+              const wb = this.ctx.createOscillator();
+              const wbg = this.ctx.createGain();
+              wb.type = 'triangle';
+              const accent = inBar === 0 || inBar === 8;
+              wb.frequency.setValueAtTime(accent ? 780 : 660, t);
+              wb.frequency.exponentialRampToValueAtTime(accent ? 520 : 460, t + 0.038);
+              wbg.gain.setValueAtTime(accent ? 0.062 : 0.048, t);
+              wbg.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+              wb.connect(wbg).connect(dest);
+              wb.start(t); wb.stop(t + 0.05);
+            }
+
+            // 2. Snare / Clap (Beats 2 & 4 — steps 4 and 12)
             if ((inBar === 4 || inBar === 12) && this.noiseBuf) {
               const src = this.ctx.createBufferSource();
               src.buffer = this.noiseBuf;
               const bp = this.ctx.createBiquadFilter();
               bp.type = 'bandpass';
-              bp.frequency.value = trackId === 'bamboo_lofi' ? 1200 : 1850;
+              bp.frequency.value = trackId === 'bamboo_lofi' ? 1450 : 1850;
               const ng = this.ctx.createGain();
-              ng.gain.setValueAtTime(trackId === 'bamboo_lofi' ? 0.11 : 0.16, t);
+              ng.gain.setValueAtTime(trackId === 'bamboo_lofi' ? 0.155 : 0.17, t);
               ng.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
               src.connect(bp).connect(ng).connect(dest);
               src.start(t); src.stop(t + 0.12);
@@ -1823,9 +1857,9 @@
               const body = this.ctx.createOscillator();
               const bg = this.ctx.createGain();
               body.type = 'triangle';
-              body.frequency.setValueAtTime(210, t);
+              body.frequency.setValueAtTime(215, t);
               body.frequency.exponentialRampToValueAtTime(110, t + 0.06);
-              bg.gain.setValueAtTime(0.1, t);
+              bg.gain.setValueAtTime(0.115, t);
               bg.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
               body.connect(bg).connect(dest);
               body.start(t); body.stop(t + 0.08);
@@ -2619,7 +2653,7 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.13';
+      const GAME_VERSION = 'v0.9.14';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
@@ -5271,6 +5305,33 @@
         return 60 / getActiveRunTrack().bpm;
       }
 
+      // Single source of truth for beat phase, signed timing error, and BPM-proportional perfect window
+      function getBeatTiming() {
+        const track = getActiveRunTrack();
+        const beatInt = 60 / track.bpm;
+        const pos = state ? state.songBeatPos : 0;
+        const beatPhase = pos - Math.floor(pos); // [0, 1), 0.000 = EXACT audio beat!
+        // Signed offset in beats: [-0.5, +0.5) (< 0 early, > 0 late, 0 exact)
+        const signedBeats = beatPhase >= 0.5 ? (beatPhase - 1) : beatPhase;
+        const signedSec = signedBeats * beatInt;
+        const absSec = Math.abs(signedSec);
+        const perfectWin = profile.settings.wideBeat
+          ? Math.min(beatInt * 0.34, 0.175)
+          : Math.min(beatInt * 0.27, 0.135);
+        return {
+          track,
+          bpm: track.bpm,
+          beatInt,
+          beatPhase,
+          signedBeats,
+          signedSec,
+          absSec,
+          perfectWin,
+          winRatio: perfectWin / beatInt,
+          isPerfect: absSec <= perfectWin,
+        };
+      }
+
       function spawnNextBell(num) {
         const sh = state.shrine;
         const baseA = (num - 1) * 1.48 + (Math.random() - 0.5) * 0.55;
@@ -5402,6 +5463,12 @@
           victory: false,
           beatAccum: 0,
           step16Accum: 0,
+          songBeatPos: 0,
+          songAudioOrigin: null,
+          nextStepAudioTime: null,
+          songTrackId: getActiveRunTrack(shrine).id,
+          lastTriggeredBeat: -1,
+          beatPulseFlash: 0,
           beatBounce: 0,
           groove: 1,
           grooveTimer: 0,
@@ -5412,6 +5479,9 @@
           beatShockRadius: 155,
           beatDamageBonus: 0.25,
           dashCd: 0,
+          dashCdMax: ch.dashCd,
+          dashBufferTimer: 0,
+          dashJudgement: null,
           dashActive: 0,
           invuln: 0.8,
           hurtFlash: 0,
@@ -5900,17 +5970,32 @@
         refreshBuildStrip();
       }
 
-      function tryDash() {
-        if (mode !== 'playing' || !state || state.dashCd > 0) return;
+      function tryDash(fromBuffer = false) {
+        if (mode !== 'playing' || !state) return;
+        if (state.dashCd > 0) {
+          // 85ms input buffer so tapping just before cooldown finishes fires immediately!
+          if (!fromBuffer) state.dashBufferTimer = 0.085;
+          return;
+        }
+        state.dashBufferTimer = 0;
         audio.unlock();
-        const beatInt = currentTrackBeatInterval();
-        const distBeat = Math.min(state.beatAccum, beatInt - state.beatAccum);
-        const perfectWindow = profile.settings.wideBeat ? 0.2 : 0.145;
-        const perfect = distBeat <= perfectWindow;
+        const timing = getBeatTiming();
+        const perfect = timing.isPerfect;
 
-        state.dashCd = state.ch.dashCd;
+        // Beat-synced cooldown: keeps character differences while ALWAYS ready before Beat +2's Perfect Window in every temple!
+        const beatTwoSafeCd = Math.max(0.32, timing.beatInt * 1.58 - timing.perfectWin - 0.03);
+        const charRatio = state.ch.dashCd / 0.88;
+        state.dashCdMax = Math.min(state.ch.dashCd, beatTwoSafeCd * (0.9 + 0.1 * charRatio));
+        state.dashCd = state.dashCdMax;
         state.dashActive = 0.18;
         state.invuln = 0.36;
+        state.dashJudgement = {
+          perfect,
+          signedBeats: timing.signedBeats,
+          label: perfect ? '⚡ ¡PERFECTO!' : (timing.signedBeats < 0 ? '⏱ PRONTO' : '⏱ TARDE'),
+          timer: 0.48,
+          maxTimer: 0.48,
+        };
 
         if (perfect) {
           state.groove = Math.min(8, state.groove * 2);
@@ -5967,7 +6052,7 @@
           });
         } else {
           audio.sfx(300, 170, 0.12, 'sine', 0.1);
-          addFloat(state.x, state.y - 30, 'DASH', '#94a3b8', 12);
+          addFloat(state.x, state.y - 30, timing.signedBeats < 0 ? 'DASH (PRONTO)' : 'DASH (TARDE)', '#94a3b8', 12);
         }
       }
 
@@ -6327,16 +6412,59 @@
         const runTrack = getActiveRunTrack(state.shrine);
         const beatInt = 60 / runTrack.bpm;
         const stepInt = beatInt / 4;
-        state.step16Accum += rawDt;
-        while (state.step16Accum >= stepInt) {
-          state.step16Accum -= stepInt;
-          audio.playStep16(runTrack.id, state.groove, state.bossSpawned && !state.bossDefeated, state.shrine.bossType);
+        if (state.songTrackId !== runTrack.id) {
+          state.songTrackId = runTrack.id;
+          audio.step16 = 0;
+          state.songBeatPos = 0;
+          state.songAudioOrigin = null;
+          state.nextStepAudioTime = null;
+          state.lastTriggeredBeat = -1;
         }
-        state.beatAccum += rawDt;
-        if (state.beatAccum >= beatInt) {
-          state.beatAccum -= beatInt;
+
+        if (audio.ctx && audio.ctx.state === 'running') {
+          const now = audio.ctx.currentTime;
+          if (state.songAudioOrigin === null || state.nextStepAudioTime === null) {
+            const startAt = now + 0.035;
+            state.songAudioOrigin = startAt - state.songBeatPos * beatInt;
+            const nextStepIdx = Math.max(0, Math.ceil(state.songBeatPos * 4 - 1e-6));
+            audio.step16 = nextStepIdx;
+            state.nextStepAudioTime = state.songAudioOrigin + nextStepIdx * stepInt;
+          }
+          // Tab-switch / sleep recovery without bursting stacked notes
+          if (state.nextStepAudioTime < now - 0.25) {
+            const catchupStep = Math.max(0, Math.ceil(((now + 0.02) - state.songAudioOrigin) / stepInt));
+            audio.step16 = catchupStep;
+            state.nextStepAudioTime = state.songAudioOrigin + catchupStep * stepInt;
+          }
+          const lookahead = 0.1;
+          while (state.nextStepAudioTime <= now + lookahead) {
+            audio.playStep16(
+              runTrack.id,
+              state.groove,
+              state.bossSpawned && !state.bossDefeated,
+              state.shrine.bossType,
+              state.nextStepAudioTime
+            );
+            state.nextStepAudioTime += stepInt;
+          }
+          // Compensate hardware audio output latency so visual beat & dash window match what hits the player's ears!
+          const outputLag = Math.min(0.08, Math.max(0, (audio.ctx.outputLatency || audio.ctx.baseLatency || 0)));
+          const heardTime = now - outputLag;
+          state.songBeatPos = Math.max(0, (heardTime - state.songAudioOrigin) / beatInt);
+        } else {
+          state.songAudioOrigin = null;
+          state.nextStepAudioTime = null;
+          state.songBeatPos += rawDt / beatInt;
+        }
+
+        const curBeatFloor = Math.floor(state.songBeatPos);
+        if (curBeatFloor > state.lastTriggeredBeat) {
+          state.lastTriggeredBeat = curBeatFloor;
           state.beatBounce = 1;
+          state.beatPulseFlash = 1;
         }
+        const beatPhase = state.songBeatPos - curBeatFloor;
+        state.beatAccum = beatPhase * beatInt;
       }
 
       let previewClock = 0;
@@ -6389,8 +6517,17 @@
       function stepWorld(dt) {
         state.elapsed += dt;
         state.beatBounce = Math.max(0, state.beatBounce - dt * 4.5);
+        state.beatPulseFlash = Math.max(0, state.beatPulseFlash - dt * 4.2);
         state.shake = Math.max(0, state.shake - dt * 28);
         state.dashCd = Math.max(0, state.dashCd - dt);
+        if (state.dashBufferTimer > 0) {
+          state.dashBufferTimer = Math.max(0, state.dashBufferTimer - dt);
+          if (state.dashCd <= 0) tryDash(true);
+        }
+        if (state.dashJudgement) {
+          state.dashJudgement.timer -= dt;
+          if (state.dashJudgement.timer <= 0) state.dashJudgement = null;
+        }
         state.dashActive = Math.max(0, state.dashActive - dt);
         state.invuln = Math.max(0, state.invuln - dt);
         state.hurtFlash = Math.max(0, state.hurtFlash - dt);
@@ -7363,14 +7500,14 @@
           }
         });
 
-        // Beat pulse ring
-        const beatInt = currentTrackBeatInterval();
-        const beatPhase = state.beatAccum / beatInt;
-        const win = profile.settings.wideBeat ? 0.2 : 0.145;
-        const isPerfectWin = Math.min(state.beatAccum, beatInt - state.beatAccum) <= win;
-        ctx.strokeStyle = state.feverTimer > 0 ? 'rgba(253, 224, 71, 0.95)' : isPerfectWin ? 'rgba(251, 191, 36, 0.9)' : 'rgba(20, 184, 166, 0.35)';
+        // Beat pulse ring (100% locked to Web Audio clock via getBeatTiming!)
+        const timing = getBeatTiming();
+        const beatInt = timing.beatInt;
+        const beatPhase = timing.beatPhase;
+        const isPerfectWin = timing.isPerfect;
+        ctx.strokeStyle = state.feverTimer > 0 ? 'rgba(253, 224, 71, 0.95)' : isPerfectWin ? 'rgba(251, 191, 36, 0.92)' : 'rgba(20, 184, 166, 0.35)';
         ctx.lineWidth = isPerfectWin || state.feverTimer > 0 ? 3.2 : 1.5;
-        ctx.beginPath(); ctx.arc(state.x, state.y, 26 + (1 - beatPhase) * 24, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(state.x, state.y, 24 + (1 - beatPhase) * 26, 0, Math.PI * 2); ctx.stroke();
 
         // Spirit Shield glowing halo when ready!
         if (state.shieldReady) {
@@ -7749,56 +7886,142 @@
           }
         }
 
-        // 1B) Compact, lifted, non-clipping Rhythm Sync Bar aligned harmoniously beside Dash Pad!
+        // Hardware-synced Rhythm Sync Bar with exact Perfect Zone, center beat burst & live Dash timing feedback!
         const isNarrowMobile = w < 560;
-        const bw = isNarrowMobile ? Math.min(176, Math.max(132, w - 138)) : 220;
+        const bw = isNarrowMobile ? Math.min(184, Math.max(140, w - 134)) : 236;
         const bx = isNarrowMobile ? Math.max(bw / 2 + 16, (w - 96) / 2) : w / 2;
         const by = isNarrowMobile
           ? h - Math.max(52, cachedSab + 38)
           : h - Math.max(28, cachedSab + 20);
+        const halfTrack = bw / 2 - 14;
+        const winPx = Math.max(12, Math.min(halfTrack - 6, timing.winRatio * halfTrack));
+        const templeAccent = state.shrine ? state.shrine.accent : '#f59e0b';
+        const judge = state.dashJudgement;
+        const judgePerf = !!(judge && judge.perfect);
+        const judgeMiss = !!(judge && !judge.perfect);
+
         ctx.save();
-        if (isPerfectWin) {
-          ctx.shadowColor = 'rgba(253, 224, 71, 0.72)';
-          ctx.shadowBlur = 14;
+        if (isPerfectWin || judgePerf) {
+          ctx.shadowColor = judgePerf ? 'rgba(94, 234, 212, 0.85)' : 'rgba(253, 224, 71, 0.75)';
+          ctx.shadowBlur = judgePerf ? 18 : 13;
         }
-        ctx.fillStyle = isLightTheme ? 'rgba(255, 251, 235, 0.92)' : 'rgba(9, 14, 28, 0.88)';
-        ctx.strokeStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.95)' : 'rgba(245, 158, 11, 0.48)';
-        ctx.lineWidth = isPerfectWin ? 2.2 : 1.5;
+        ctx.fillStyle = isLightTheme ? 'rgba(255, 251, 235, 0.92)' : 'rgba(9, 14, 28, 0.9)';
+        ctx.strokeStyle = judgePerf
+          ? 'rgba(94, 234, 212, 0.98)'
+          : judgeMiss
+            ? 'rgba(251, 113, 133, 0.85)'
+            : isPerfectWin
+              ? 'rgba(253, 224, 71, 0.98)'
+              : templeAccent;
+        ctx.lineWidth = (isPerfectWin || judgePerf) ? 2.2 : 1.5;
         ctx.beginPath();
-        ctx.roundRect(bx - bw / 2, by - 12, bw, 24, 12);
+        ctx.roundRect(bx - bw / 2, by - 13, bw, 26, 13);
         ctx.fill();
         ctx.stroke();
         ctx.shadowBlur = 0;
 
-        // Subtle center guide tick & golden beat target orb
-        ctx.fillStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.28)' : 'rgba(245, 158, 11, 0.14)';
+        // Subtle track baseline
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(bx, by, isPerfectWin ? 11 : 8, 0, Math.PI * 2);
+        ctx.moveTo(bx - halfTrack, by);
+        ctx.lineTo(bx + halfTrack, by);
+        ctx.stroke();
+
+        // Exact Golden Perfect Window Zone (visual pixel width matches actual tryDash perfectWin!)
+        ctx.fillStyle = isPerfectWin ? 'rgba(253, 224, 71, 0.28)' : 'rgba(245, 158, 11, 0.13)';
+        ctx.beginPath();
+        ctx.roundRect(bx - winPx, by - 8, winPx * 2, 16, 8);
         ctx.fill();
-        ctx.fillStyle = isPerfectWin ? '#fef08a' : '#f59e0b';
+        ctx.strokeStyle = isPerfectWin ? 'rgba(254, 240, 138, 0.85)' : 'rgba(251, 191, 36, 0.38)';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(bx, by, isPerfectWin ? 7.2 : 5.2, 0, Math.PI * 2);
+        ctx.moveTo(bx - winPx, by - 7); ctx.lineTo(bx - winPx, by + 7);
+        ctx.moveTo(bx + winPx, by - 7); ctx.lineTo(bx + winPx, by + 7);
+        ctx.stroke();
+
+        // Expanding impact halo right at center when the musical beat strikes (beatPhase wraps 1 -> 0)
+        if (state.beatPulseFlash > 0.02) {
+          const p = 1 - state.beatPulseFlash;
+          ctx.save();
+          ctx.globalAlpha = state.beatPulseFlash * 0.85;
+          ctx.strokeStyle = '#fef08a';
+          ctx.lineWidth = 2.4 * state.beatPulseFlash + 0.8;
+          ctx.beginPath();
+          ctx.arc(bx, by, 6 + p * Math.min(18, winPx * 0.85), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Center beat target orb
+        const orbR = isPerfectWin ? 6.8 + state.beatPulseFlash * 1.8 : 4.8 + state.beatPulseFlash * 1.6;
+        ctx.fillStyle = judgePerf ? '#5eead4' : isPerfectWin ? '#fef08a' : templeAccent;
+        ctx.beginPath();
+        ctx.arc(bx, by, orbR, 0, Math.PI * 2);
         ctx.fill();
 
-        const off = (1 - beatPhase) * (bw / 2 - 14);
-        ctx.fillStyle = isPerfectWin ? '#5eead4' : '#14b8a6';
+        // Smooth approaching beat markers (fade in gently at outer edge -> zero visual teleport!)
+        const off = (1 - beatPhase) * halfTrack;
+        const enterAlpha = Math.min(1, beatPhase * 5.2);
+        const insideZone = off <= winPx;
+        ctx.save();
+        ctx.globalAlpha = enterAlpha;
+        ctx.fillStyle = insideZone ? '#fef08a' : '#2dd4bf';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1;
+        const dotR = insideZone ? 4.8 : 4.1;
         ctx.beginPath();
-        ctx.arc(bx - off, by, 4.4, 0, Math.PI * 2);
-        ctx.arc(bx + off, by, 4.4, 0, Math.PI * 2);
+        ctx.arc(bx - off, by, dotR, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(bx + off, by, dotR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
 
-        if (isPerfectWin) {
-          ctx.font = '900 8.5px system-ui, sans-serif';
-          ctx.textAlign = 'center';
+        // Live Dash timing tick mark (shows exact early/late/perfect offset right on the bar!)
+        if (judge) {
+          const jAlpha = Math.min(1, judge.timer / judge.maxTimer * 1.5);
+          const tickX = bx + Math.max(-halfTrack, Math.min(halfTrack, judge.signedBeats * halfTrack));
+          ctx.save();
+          ctx.globalAlpha = jAlpha;
+          ctx.strokeStyle = judge.perfect ? '#5eead4' : '#fb7185';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(tickX, by - 10);
+          ctx.lineTo(tickX, by + 10);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Top status caption above bar: Dash judgement > active Perfect Beat > subtle temple BPM
+        ctx.font = '900 8.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        if (judge) {
+          ctx.fillStyle = judge.perfect ? '#5eead4' : '#fda4af';
+          ctx.fillText(judge.label, bx, by - 17);
+        } else if (isPerfectWin) {
           ctx.fillStyle = '#fde047';
           ctx.fillText('⚡ RITMO', bx, by - 17);
+        } else {
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.58)';
+          ctx.fillText(`♪ ${timing.bpm} BPM`, bx, by - 17);
         }
         ctx.restore();
 
-        // Sync Mobile Dash Pad visual beat glow when on perfect rhythm window
+        // Instant zero-lag sync on Mobile Dash Pad (exact lockstep with beat window & cooldown!)
         if (mobileDashBtn && !mobileDashBtn.classList.contains('is-hidden')) {
-          mobileDashBtn.classList.toggle('dash-on-beat', isPerfectWin && state.dashCd <= 0);
-          mobileDashBtn.style.opacity = state.dashCd > 0 ? '0.62' : '1';
+          const dashReady = state.dashCd <= 0;
+          const justPerfect = !!(judge && judge.perfect && judge.timer > 0.28);
+          mobileDashBtn.classList.toggle('dash-on-beat', isPerfectWin && dashReady && !justPerfect);
+          mobileDashBtn.classList.toggle('dash-perfect-hit', justPerfect);
+          if (dashReady) {
+            mobileDashBtn.style.opacity = '1';
+          } else {
+            const cdFrac = Math.min(1, state.dashCd / Math.max(0.1, state.dashCdMax || state.ch.dashCd));
+            mobileDashBtn.style.opacity = String((0.52 + (1 - cdFrac) * 0.34).toFixed(2));
+          }
         }
 
         // Floating Multitouch Virtual Joystick (clamped thumb knob + directional ring)
