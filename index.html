@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="PawBeat Beta" />
-  <title>PawBeat: Kitsune Survivors • Beta v0.9.15</title>
+  <title>PawBeat: Kitsune Survivors • Beta v0.9.16</title>
   <meta name="description" content="Beta cerrada móvil y web de PawBeat: Kitsune Survivors." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -30,7 +30,7 @@
         anonymize_ip: true,
         send_page_view: true,
         app_name: 'PawBeat: Kitsune Survivors',
-        app_version: 'v0.9.15'
+        app_version: 'v0.9.16'
       });
     })();
   </script>
@@ -408,7 +408,7 @@
     <div id="betaGateCard" class="w-full max-w-md rounded-2xl bg-slate-900/95 border border-fuchsia-400/40 shadow-[0_0_50px_rgba(232,121,249,0.22)] p-6 text-center flex flex-col items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600/90 via-rose-500/90 to-amber-500/90 border border-fuchsia-300/70 text-white text-[11px] font-black tracking-widest uppercase shadow">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.15</span></span>
+        <span>🔒 BETA PRIVADA • <span id="betaGateVersion">v0.9.16</span></span>
       </div>
       <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-3xl shadow-inner">
         🦊
@@ -465,7 +465,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
               <span id="titleStageLabel">BETA</span>
               <span class="opacity-70">•</span>
-              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.15</span>
+              <span id="titleVersionLabel" class="font-mono text-amber-100">v0.9.16</span>
             </span>
           </div>
           <button id="titleAudioBtn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors">
@@ -841,6 +841,29 @@
                 <input id="sfxVolSlider" type="range" min="0" max="100" value="85" class="accent-teal-400 w-full cursor-pointer" />
               </label>
 
+              <!-- Rhythm Sync Calibrator (Speaker / AirPods Bluetooth / 4-Tap Auto) -->
+              <div class="rounded-lg bg-slate-900/80 border border-amber-400/25 p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-amber-200">🎚️ Calibración de Ritmo</span>
+                  <span id="audioOffsetVal" class="font-mono font-bold text-teal-300">Auto (0 ms)</span>
+                </div>
+                <input id="audioOffsetSlider" type="range" min="-150" max="250" step="5" value="0" class="accent-teal-400 w-full cursor-pointer" />
+                <div class="grid grid-cols-3 gap-1.5 text-[10.5px]">
+                  <button id="calSpeakerBtn" type="button" class="py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-white/15 text-amber-100 font-bold cursor-pointer">
+                    📱 Bocina
+                  </button>
+                  <button id="calBtBtn" type="button" class="py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-white/15 text-sky-200 font-bold cursor-pointer">
+                    🎧 BT +160
+                  </button>
+                  <button id="calTapBtn" type="button" class="py-1 px-1.5 rounded bg-teal-500/25 hover:bg-teal-500/40 border border-teal-400/50 text-teal-200 font-extrabold cursor-pointer">
+                    👆 Calibrar
+                  </button>
+                </div>
+                <div id="calTapStatus" class="text-[10px] text-slate-400 leading-tight">
+                  Si la barra va adelantada al sonido, sube ms (o usa 🎧 BT con AirPods).
+                </div>
+              </div>
+
               <div class="flex items-center justify-between gap-2 pt-1">
                 <span>Calidad Gráfica</span>
                 <div class="flex gap-1">
@@ -1125,6 +1148,7 @@
           shake: true,
           wideBeat: false,
           reduceFlash: false,
+          audioOffsetMs: 0,
         },
       };
 
@@ -2230,7 +2254,10 @@
           fanAngles.forEach((ang, ti) => {
             c.save();
             c.translate(-7, 10);
-            c.rotate(ang + Math.sin(time * 9 + ti * 0.8) * 0.16);
+            const sway = hasBeatClock
+              ? Math.sin(beatPos * Math.PI + ti * 0.55) * 0.18
+              : Math.sin(time * 9 + ti * 0.8) * 0.16;
+            c.rotate(ang + sway);
             c.fillStyle = showFlash ? '#ffffff' : (ti % 2 === 0 ? '#fffbeb' : '#fef08a');
             c.beginPath();
             c.moveTo(0, 2);
@@ -2294,7 +2321,7 @@
         }
 
         // Scarf / Stole / Collar
-        const scarfWave = Math.sin(time * 12) * 3;
+        const scarfWave = hasBeatClock ? Math.sin(beatPos * Math.PI * 2) * 3 : Math.sin(time * 12) * 3;
         let scarfCol = ch.scarf;
         if (gear.scarf === 'scarf_cape') scarfCol = '#fbbf24';
         else if (gear.scarf === 'scarf_lunar') scarfCol = '#818cf8';
@@ -2316,7 +2343,7 @@
         c.fill();
 
         // Pointed furry ears
-        const earTwitch = beatBounce * 2;
+        const earTwitch = effectiveBounce * 2.4;
         const drawEar = (bx, tipX, tipY) => {
           c.fillStyle = showFlash ? '#ffffff' : fur.primary;
           c.beginPath();
@@ -2664,12 +2691,14 @@
       const rmCtx = routeMapCanvas.getContext('2d');
 
       const GAME_STAGE_LABEL = 'BETA';
-      const GAME_VERSION = 'v0.9.15';
+      const GAME_VERSION = 'v0.9.16';
       const BETA_GATE_ENABLED = true;
       const BETA_INVITE_CODE = 'KITSUNE26';
       const BETA_PASS_STORAGE_KEY = 'pawbeat_beta_pass_v1';
       let betaLocked = BETA_GATE_ENABLED;
       const GA4_MEASUREMENT_ID = 'G-QXZND154HJ';
+      const isIosDevice = /iPad|iPhone|iPod/.test(navigator.userAgent || '')
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const COIN_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.5" stroke="#b45309" stroke-width="1.5"/></svg>';
       const NOTE_SVG = '<svg class="w-3.5 h-3.5 inline-block align-[-2px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
       const isIosStandalone = Boolean(window.navigator && window.navigator.standalone)
@@ -5636,6 +5665,11 @@
         document.getElementById('musicVolVal').textContent = `${Math.round(profile.settings.musicVol * 100)}%`;
         document.getElementById('sfxVolSlider').value = Math.round(profile.settings.sfxVol * 100);
         document.getElementById('sfxVolVal').textContent = `${Math.round(profile.settings.sfxVol * 100)}%`;
+        const offMs = Math.round(Number(profile.settings.audioOffsetMs) || 0);
+        const offSlider = document.getElementById('audioOffsetSlider');
+        const offVal = document.getElementById('audioOffsetVal');
+        if (offSlider) offSlider.value = offMs;
+        if (offVal) offVal.textContent = offMs === 0 ? 'Auto (0 ms)' : `${offMs > 0 ? '+' : ''}${offMs} ms`;
         document.getElementById('shakeToggle').checked = !!profile.settings.shake;
         document.getElementById('wideBeatToggle').checked = !!profile.settings.wideBeat;
         document.getElementById('reduceFlashToggle').checked = !!profile.settings.reduceFlash;
@@ -6458,9 +6492,13 @@
             );
             state.nextStepAudioTime += stepInt;
           }
-          // Compensate hardware audio output latency so visual beat & dash window match what hits the player's ears!
-          const outputLag = Math.min(0.08, Math.max(0, (audio.ctx.outputLatency || audio.ctx.baseLatency || 0)));
-          const heardTime = now - outputLag;
+          // Compensate iOS CoreAudio / Bluetooth output latency + user calibration offset!
+          const nativeLag = (audio.ctx.outputLatency && audio.ctx.outputLatency > 0)
+            ? audio.ctx.outputLatency
+            : (isIosDevice ? 0.038 : (audio.ctx.baseLatency || 0));
+          const userOffsetSec = (Number(profile.settings.audioOffsetMs) || 0) / 1000;
+          const totalLag = Math.max(-0.2, Math.min(0.35, nativeLag + userOffsetSec));
+          const heardTime = now - totalLag;
           state.songBeatPos = Math.max(0, (heardTime - state.songAudioOrigin) / beatInt);
         } else {
           state.songAudioOrigin = null;
@@ -8375,6 +8413,68 @@
         saveProfile();
         refreshHeaderStats();
       });
+
+      // Rhythm Sync Calibration Controls (iOS Speaker / AirPods BT / 4-Tap Live Auto-Calibrate)
+      let calTapSamples = [];
+      const setAudioOffsetMs = (msVal, statusText = null) => {
+        const clamped = Math.max(-150, Math.min(250, Math.round(msVal / 5) * 5));
+        profile.settings.audioOffsetMs = clamped;
+        saveProfile();
+        syncPauseUI();
+        const st = document.getElementById('calTapStatus');
+        if (st && statusText) st.textContent = statusText;
+      };
+      const audioOffsetSliderEl = document.getElementById('audioOffsetSlider');
+      if (audioOffsetSliderEl) {
+        audioOffsetSliderEl.addEventListener('input', (e) => {
+          calTapSamples = [];
+          const val = Number(e.target.value) || 0;
+          setAudioOffsetMs(val, val === 0
+            ? 'Modo automático activo (compensa iOS por defecto).'
+            : `Ajuste manual: ${val > 0 ? '+' : ''}${val} ms aplicado al ritmo.`);
+        });
+      }
+      const calSpeakerBtn = document.getElementById('calSpeakerBtn');
+      if (calSpeakerBtn) {
+        calSpeakerBtn.addEventListener('click', () => {
+          calTapSamples = [];
+          audio.unlock();
+          audio.sfx(520, 760, 0.07, 'triangle', 0.08);
+          setAudioOffsetMs(0, '📱 Calibrado para bocina / cable (Auto 0 ms).');
+        });
+      }
+      const calBtBtn = document.getElementById('calBtBtn');
+      if (calBtBtn) {
+        calBtBtn.addEventListener('click', () => {
+          calTapSamples = [];
+          audio.unlock();
+          audio.sfx(580, 880, 0.07, 'triangle', 0.08);
+          setAudioOffsetMs(160, '🎧 Calibrado para AirPods / Bluetooth (+160 ms).');
+        });
+      }
+      const calTapBtn = document.getElementById('calTapBtn');
+      if (calTapBtn) {
+        calTapBtn.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault();
+          audio.unlock();
+          audio.setMuffled(false);
+          const timing = getBeatTiming();
+          calTapSamples.push(timing.signedSec * 1000);
+          audio.sfx(784, 1046, 0.06, 'sine', 0.09);
+          haptic(10);
+          const st = document.getElementById('calTapStatus');
+          if (calTapSamples.length < 4) {
+            if (st) st.textContent = `🎵 Toca al golpe de la música: ${calTapSamples.length}/4…`;
+          } else {
+            const avgErr = calTapSamples.reduce((a, b) => a + b, 0) / calTapSamples.length;
+            const nextMs = Math.max(-150, Math.min(250, Math.round(((Number(profile.settings.audioOffsetMs) || 0) + avgErr) / 5) * 5));
+            calTapSamples = [];
+            setAudioOffsetMs(nextMs, `✅ ¡Auto-calibrado a ${nextMs >= 0 ? '+' : ''}${nextMs} ms! Vuelve al juego.`);
+            audio.playSacredBell();
+            if (mode === 'paused') setTimeout(() => { if (mode === 'paused') audio.setMuffled(true); }, 650);
+          }
+        });
+      }
       document.querySelectorAll('.qual-btn').forEach((b) => {
         b.addEventListener('click', () => {
           profile.settings.quality = b.dataset.qual;
@@ -8679,7 +8779,7 @@
 
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => { try { reg.update(); } catch (_e) {} }).catch(() => {});
         });
       }
 
